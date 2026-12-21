@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>イラスト依頼キャパ・納期・単価プランナー</title>
+<title>イラスト依頼プランナー（受けられる件数・納期・単価）</title>
 <style>:root{
   --ink:#17233f; --ink2:#24365e; --paper:#fff8ec; --card:#ffffff;
   --muted:#5d6a84; --line:#e4ddcf;
@@ -62,7 +62,7 @@ header h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
 .hero-chips span:nth-child(3){background:var(--mint)}
 .hero-card{position:relative;background:rgba(255,255,255,.97);color:var(--ink);
   border-radius:26px;padding:22px 22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.6deg)}
-.hero-card::before{content:"架空サンプル";position:absolute;top:-14px;right:20px;
+.hero-card::before{content:"例の数字";position:absolute;top:-14px;right:20px;
   background:var(--coral);color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;
   padding:5px 13px;border-radius:999px;transform:rotate(3deg);box-shadow:0 8px 18px rgba(217,74,56,.4)}
 .hero-card h2{margin:2px 0 14px;font-size:15px;letter-spacing:.1em;color:var(--muted)}
@@ -238,16 +238,22 @@ label span{font-size:12.5px;line-height:1.5}
   .actions button{flex:1 1 44%}
   section{padding:22px 15px 16px}
 }
+
+/* 空欄＋例placeholder: うっすらグレーで表示 */
+input::placeholder,textarea::placeholder{color:#a9b2c6;opacity:1;font-weight:500}
+/* 入力欄の下の説明・結果カードの一言説明 */
+.field-help{display:block;color:var(--muted);font-weight:500;font-size:12.5px;line-height:1.5;margin-top:5px}
+.kpi .kpi-help{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.5}
+.kpi.hero-kpi .kpi-help{color:#dbe6ff}
 </style>
 </head>
 <body>
 <div id="howto-3steps" style="max-width:760px;margin:14px auto;padding:16px 18px;background:#fff0c2;border:2px solid #f2b705;border-radius:16px;font-size:16px;line-height:1.7;color:#17233f">
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
-① 数字を自分のものに変える（サンプルが入っています）<br>
-② 結果は自動で変わります。計算ボタンはありません<br>
-③ 入力はこの端末の中だけに保存されます。登録はいりません
+① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
+② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
+③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
 </div>
-
 <style>
 #unlock-gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#17233f,#24365e);color:#fff8ec;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
 #unlock-gate .ug-card{background:#fff;color:#17233f;border-radius:22px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -324,26 +330,26 @@ label span{font-size:12.5px;line-height:1.5}
 })();
 </script>
 
-<div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
+<div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリで開いただけの表示画面では、この道具は動きません。PC／Macのブラウザ（SafariやChromeなど）で開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header>
   <div class="hero">
     <div>
       <div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="頒布価格の実験室"><path d="M14 6h24l20 20-26 26a6 6 0 0 1-8.5 0L6 34.5A6 6 0 0 1 6 26V12a6 6 0 0 1 6-6z" fill="#ffc94d" transform="rotate(8 32 32)"/><circle cx="20" cy="20" r="5" fill="#17233f"/><path d="M28 24h10l3 9a8 8 0 0 1-7.6 10h-.8A8 8 0 0 1 25 33z" fill="#12a594"/><circle cx="31" cy="37" r="2.4" fill="#fff"/><circle cx="37" cy="33" r="1.7" fill="#fff"/></svg><div>頒布価格の実験室<small>DOUJIN PRICE LAB</small></div></div>
-      <span class="badge"><i></i>有料版 ／ オフライン動作・外部送信なし</span>
+      <span class="badge"><i></i>有料版 ／ インターネットなしで使える・外に送りません</span>
       <h1>その依頼、<br><span class="hl">受けて</span>大丈夫？</h1>
-      <p class="hero-sub">イラスト依頼キャパ・納期・単価プランナー</p>
-      <p class="hero-desc">稼働時間、修正、連絡、手数料まで入れて、受付枠・最短納品日・実質時給を先に出す。受けすぎて詰まる前に見るための道具です。</p>
-      <div class="hero-chips"><span>メニュー6件比較</span><span>納期判定</span><span>急ぎ料金・文面集</span><span>JSON / CSV / 印刷</span></div>
+      <p class="hero-sub">イラスト依頼プランナー（受けられる件数・納期・単価）</p>
+      <p class="hero-desc">働ける時間、修正、連絡、手数料まで入れて、月に受けられる件数・いちばん早く渡せる日・本当の時給（実質時給）を先に出す。受けすぎて詰まる前に見るための道具です。</p>
+      <div class="hero-chips"><span>メニュー6件を比べられる</span><span>納期に間に合うか</span><span>急ぎ料金・文面のひな形</span><span>保存・表・印刷</span></div>
     </div>
     <div class="hero-card" aria-hidden="true">
       <h2>全身イラスト 15,000円の場合</h2>
       <div class="hero-kpis">
-        <div><b>12.5h</b><span>実質時間</span></div>
-        <div><b>1,079円</b><span>実質時給</span></div>
-        <div><b>月4件</b><span>受付上限</span></div>
+        <div><b>12.5h</b><span>本当にかかる時間</span></div>
+        <div><b>1,079円</b><span>本当の時給</span></div>
+        <div><b>月4件</b><span>月に受けられる件数</span></div>
       </div>
-      <div class="hero-bar"><i style="width:72%"></i><b>週12hの枠に、1件で12.5h</b></div>
-      <p class="hero-loss">時給2,000円にするなら価格は27,793円必要（試算）</p>
+      <div class="hero-bar"><i style="width:72%"></i><b>週12h使える時間に、1件で12.5h</b></div>
+      <p class="hero-loss">時給2,000円にするなら価格は27,793円必要（計算の例です）</p>
       <div class="hero-goods">
 <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="6" fill="#bfe9e1" stroke="#0b7c70" stroke-width="3"/><line x1="10" y1="20" x2="54" y2="20" stroke="#0b7c70" stroke-width="3"/><circle cx="22" cy="33" r="4" fill="#ff6b57"/><circle cx="35" cy="33" r="4" fill="#ffc94d"/><circle cx="22" cy="45" r="4" fill="#12a594"/><circle cx="35" cy="45" r="4" fill="#fff" stroke="#0b7c70" stroke-width="2"/></svg>
 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 52 L44 12 l8 8 L22 60 l-11 3z" fill="#ff8a5c" stroke="#d94a38" stroke-width="3" stroke-linejoin="round"/><path d="M38 18 l8 8" stroke="#fff" stroke-width="3"/></svg>
@@ -353,16 +359,16 @@ label span{font-size:12.5px;line-height:1.5}
 </header>
 <nav class="stepnav" aria-label="入力ステップ">
   <ol>
-    <li><a href="#step1"><span class="n">1</span>稼働条件</a></li>
+    <li><a href="#step1"><span class="n">1</span>働ける時間</a></li>
     <li><a href="#step2"><span class="n">2</span>依頼メニュー</a></li>
-    <li><a href="#step3"><span class="n">3</span>受注キュー</a></li>
+    <li><a href="#step3"><span class="n">3</span>待ちの依頼一覧</a></li>
     <li><a href="#results"><span class="n">4</span>結果</a></li>
-    <li><a href="#scenario"><span class="n">5</span>追加受付</a></li>
+    <li><a href="#scenario"><span class="n">5</span>追加の予想</a></li>
   </ol>
 </nav>
 <main id="app"></main>
 <div id="print-area" aria-hidden="true"></div>
-<footer>頒布価格の実験室｜外部送信なし。入力はこのブラウザ内に保存されます。手数料は公式情報で再確認してください。収入の保証や税務・法律の助言ではありません。</footer>
+<footer>頒布価格の実験室｜外に送りません。入力はこのブラウザ（SafariやChromeなど）の中に保存されます。手数料の割合は公式ページで再確認してください。収入の保証や、税金・法律についてのアドバイスではありません。</footer>
 <script>window.APP_CONFIG={edition:"paid"};</script>
 <script>const CommissionCore = (() => {
   'use strict';
@@ -403,7 +409,7 @@ label span{font-size:12.5px;line-height:1.5}
     return Math.round((to.getTime() - from.getTime()) / 86400000);
   }
 
-  // 実働枠: 週の稼働時間 × 稼働率（体調・私用・連絡待ちで削れる分を除く）
+  // 実際に使える時間: 1週間に働ける時間 × 働ける時間の割合（体調・私用・連絡待ちで削れる分を除く）
   function weeklyCapacity(settings) {
     return nonNeg(settings.weeklyHours) * clamp(num(settings.utilization, 100), 0, 100) / 100;
   }
@@ -429,7 +435,7 @@ label span{font-size:12.5px;line-height:1.5}
     const net = price - fee - nonNeg(type.otherCost);
     const hourly = effHours > 0 ? net / effHours : null;
 
-    // 目標時給に必要な価格（手数料の切り上げまで含めて解く）
+    // 目標の時給に必要な価格（手数料の切り上げまで含めて解く）
     const targetHourly = nonNeg(settings.targetHourly);
     let neededPrice = null;
     if (effHours > 0 && targetHourly > 0 && feeRate < 100) {
@@ -441,18 +447,18 @@ label span{font-size:12.5px;line-height:1.5}
       neededPrice = p;
     }
 
-    // 急ぎ料金込み価格と手取り
+    // 急ぎ料金込みの価格と、手元に残る額
     const rushRate = clamp(num(settings.rushRate), 0, 300);
     const rushPrice = ceilYen(price * (1 + rushRate / 100));
     const rushFee = ceilYen(rushPrice * feeRate / 100) + nonNeg(type.feeFixed);
     const rushNet = rushPrice - rushFee - nonNeg(type.otherCost);
 
-    // 追加修正1回あたりの手取りと時給換算
+    // 追加修正1回あたり手元に残る額と、時給に直した額
     const extraFee = nonNeg(type.extraRevisionFee);
     const extraNet = extraFee - ceilYen(extraFee * feeRate / 100);
     const extraHourly = nonNeg(type.revisionHours) > 0 ? extraNet / (nonNeg(type.revisionHours) * (1 + bufferRate / 100)) : null;
 
-    // 月キャパと目標月収
+    // 月に受けられる件数と目標の月収
     const monthHours = monthlyCapacity(settings);
     const maxJobsPerMonth = effHours > 0 ? Math.floor(monthHours / effHours + EPS) : 0;
     const maxNetPerMonth = maxJobsPerMonth * net;
@@ -471,7 +477,7 @@ label span{font-size:12.5px;line-height:1.5}
     };
   }
 
-  // 受注キュー1件（数量・進捗・急ぎ込み）
+  // 待ちの依頼1件（点数・進み具合・急ぎ料金込み）
   function calcJob(job, typeCalc, settings) {
     const qty = Math.max(0, Math.floor(num(job.quantity, 1)));
     const progress = clamp(num(job.progress), 0, 100);
@@ -488,7 +494,7 @@ label span{font-size:12.5px;line-height:1.5}
     };
   }
 
-  // キュー全体の納期判定（締切順に積み上げて、各締切までに枠が足りるか見る）
+  // 待ちの依頼全体の納期チェック（納期の早い順に足して、各納期までに時間が足りるか見る）
   function calcQueue(state) {
     const settings = state.settings || {};
     const start = parseDate(settings.startDate);
@@ -520,7 +526,7 @@ label span{font-size:12.5px;line-height:1.5}
     return { rows, doneCount: jobs.length - active.length, totalRemaining, totalNet, freeDate, typeCalcs };
   }
 
-  // シナリオ: 追加でN件受けたらどうなるか（価格変更%・希望納期日数込み）
+  // 予想: 追加でN件受けたらどうなるか（価格の変更%・希望の納期までの日数込み）
   function calcScenario(state) {
     const settings = state.settings || {};
     const scenario = state.scenario || {};
@@ -553,23 +559,23 @@ label span{font-size:12.5px;line-height:1.5}
     const errors = [];
     const warnings = [];
     const s = state.settings || {};
-    if (nonNeg(s.weeklyHours) <= 0) errors.push('週の稼働時間が0です。実際に絵に使える時間を入れてください。');
-    if (num(s.utilization, 100) <= 0) errors.push('稼働率が0%です。50〜90%くらいが現実的です。');
-    if (!parseDate(s.startDate)) warnings.push('開始日が未入力です。納期判定と最短納品日が出ません。');
+    if (nonNeg(s.weeklyHours) <= 0) errors.push('1週間に働ける時間が0です。実際に絵に使える時間を入れてください。');
+    if (num(s.utilization, 100) <= 0) errors.push('働ける時間の割合が0%です。50〜90%くらいが現実的です。');
+    if (!parseDate(s.startDate)) warnings.push('開始日が未入力です。納期に間に合うかと、いちばん早く渡せる日が出ません。');
     (state.types || []).forEach((t, i) => {
       const label = t.name || `メニュー${i + 1}`;
-      if (nonNeg(t.workHours) <= 0) warnings.push(`「${label}」の制作時間が0です。実質時給が実際より高く出ます。`);
-      if (num(t.feeRate) >= 100) errors.push(`「${label}」の手数料率が100%以上です。価格をいくら上げても手元に残りません。`);
+      if (nonNeg(t.workHours) <= 0) warnings.push(`「${label}」の制作時間が0です。本当の時給（実質時給）が実際より高く出ます。`);
+      if (num(t.feeRate) >= 100) errors.push(`「${label}」の手数料の割合が100%以上です。価格をいくら上げても手元に残りません。`);
       const tc = calcType(t, s);
-      if (tc.net <= 0 && nonNeg(t.price) > 0) warnings.push(`「${label}」は手数料と経費を引くと手取りが0円以下です。`);
+      if (tc.net <= 0 && nonNeg(t.price) > 0) warnings.push(`「${label}」は手数料と費用を引くと、手元に残る額が0円以下です。`);
       if (tc.hourly !== null && nonNeg(s.targetHourly) > 0 && tc.hourly < nonNeg(s.targetHourly)) {
-        warnings.push(`「${label}」の実質時給は目標を下回っています。価格か作業時間の見直し候補です。`);
+        warnings.push(`「${label}」の本当の時給（実質時給）は目標を下回っています。価格か作業時間の見直し候補です。`);
       }
     });
     const typeIds = new Set((state.types || []).map((t) => t.id));
     (state.jobs || []).forEach((j, i) => {
-      if (!typeIds.has(j.typeId)) errors.push(`キュー${i + 1}件目のメニューが見つかりません。メニューを選び直してください。`);
-      if (j.status !== 'done' && j.deadline && !parseDate(j.deadline)) warnings.push(`キュー${i + 1}件目の納期の日付形式が不正です。`);
+      if (!typeIds.has(j.typeId)) errors.push(`待ちの依頼一覧の${i + 1}件目のメニューが見つかりません。メニューを選び直してください。`);
+      if (j.status !== 'done' && j.deadline && !parseDate(j.deadline)) warnings.push(`待ちの依頼一覧の${i + 1}件目の納期の日付の書き方が正しくありません。`);
     });
     return { errors, warnings };
   }
@@ -584,7 +590,7 @@ label span{font-size:12.5px;line-height:1.5}
     const settings = state.settings || {};
     const queue = calcQueue(state);
     const lines = [];
-    lines.push(['区分', '名前', '価格(円)', '実質時間(h)', '手取り(円)', '実質時給(円)', '目標時給に必要な価格(円)', '月に受けられる件数', '急ぎ料金込み価格(円)'].map(csvEscape).join(','));
+    lines.push(['区分', '名前', '価格(円)', '本当にかかる時間(h)', '手元に残る額(円)', '本当の時給(円)', '目標の時給に必要な価格(円)', '月に受けられる件数', '急ぎ料金込みの価格(円)'].map(csvEscape).join(','));
     (state.types || []).forEach((t) => {
       const tc = calcType(t, settings);
       lines.push(['メニュー', tc.name, tc.price, round2(tc.effHours), Math.round(tc.net),
@@ -593,10 +599,10 @@ label span{font-size:12.5px;line-height:1.5}
         tc.maxJobsPerMonth, tc.rushPrice].map(csvEscape).join(','));
     });
     lines.push([]);
-    lines.push(['区分', '依頼名', '納期', '残り時間(h)', '累計時間(h)', '納期までの枠(h)', '余り(h)', '判定', '手取り(円)'].map(csvEscape).join(','));
-    const verdictJa = { ok: '余裕あり', tight: 'ぎりぎり', over: '枠不足', unknown: '判定不可' };
+    lines.push(['区分', '依頼名', '納期', '残り時間(h)', 'ここまでの合計(h)', '納期までに使える時間(h)', '余る時間(h)', '間に合うか', '手元に残る額(円)'].map(csvEscape).join(','));
+    const verdictJa = { ok: '余裕あり', tight: 'ぎりぎり', over: '時間が足りない', unknown: 'チェックできません' };
     queue.rows.forEach((r) => {
-      lines.push(['キュー', r.label, r.deadline, round2(r.remainingHours), round2(r.cumulativeHours),
+      lines.push(['待ちの依頼', r.label, r.deadline, round2(r.remainingHours), round2(r.cumulativeHours),
         r.availableHours === null ? '' : round2(r.availableHours),
         r.slackHours === null ? '' : round2(r.slackHours),
         verdictJa[r.verdict] || r.verdict, Math.round(r.net)].map(csvEscape).join(','));
@@ -643,7 +649,7 @@ label span{font-size:12.5px;line-height:1.5}
   }
 
   function normalizeState(raw) {
-    if (!raw || typeof raw !== 'object') throw new Error('データ形式が不正です');
+    if (!raw || typeof raw !== 'object') throw new Error('入力データの形が正しくありません');
     const base = defaultState();
     const settings = { ...base.settings, ...(raw.settings || {}) };
     const types = Array.isArray(raw.types) && raw.types.length
@@ -679,7 +685,51 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
   const STORAGE_KEY = paid ? 'commission-planner-paid-v1' : 'commission-planner-free-v1';
   const app = document.getElementById('app');
 
-  let state = load() || C.defaultState();
+  // 空欄＋placeholder方式: 初期表示は空欄で、うっすらグレーの「例」を表示する。
+  // 空欄の項目は例の数字で計算し、入力したらその数字で計算する。
+  // localStorageに保存済みの入力がある場合はそちらを優先する。
+  const EXAMPLE = C.defaultState();
+  const SETTING_FIELDS = ['weeklyHours', 'utilization', 'bufferRate', 'startDate', 'targetMonthly', 'targetHourly', 'rushRate'];
+  const TYPE_FIELDS = ['name', 'price', 'workHours', 'adminHours', 'revisionsIncluded', 'revisionHours', 'expectedExtraRevisions', 'extraRevisionFee', 'feeRate', 'feeFixed', 'otherCost'];
+  const JOB_FIELDS = ['label', 'quantity', 'deadline', 'progress'];
+  const SCENARIO_FIELDS = ['extraJobs', 'priceDelta', 'deadlineDays'];
+  const isBlank = (v) => v === '' || v === null || v === undefined;
+  function exType(t, i) {
+    const k = t && Number.isInteger(t._ex) ? t._ex : i;
+    return EXAMPLE.types[k] || EXAMPLE.types[0];
+  }
+  function exJob(j, i) {
+    const k = j && Number.isInteger(j._ex) ? j._ex : i;
+    return EXAMPLE.jobs[k] || { ...EXAMPLE.jobs[0], label: `依頼${i + 1}（架空）` };
+  }
+  function blankState() {
+    const st = C.defaultState();
+    SETTING_FIELDS.forEach((f) => { st.settings[f] = ''; });
+    st.types.forEach((t, i) => { t._ex = i; TYPE_FIELDS.forEach((f) => { t[f] = ''; }); });
+    st.jobs.forEach((j, i) => { j._ex = i; JOB_FIELDS.forEach((f) => { j[f] = ''; }); });
+    SCENARIO_FIELDS.forEach((f) => { st.scenario[f] = ''; });
+    return st;
+  }
+  // 計算用: 空欄の項目だけ例の値で補う（0と入力した場合は0のまま）
+  function effectiveState() {
+    const settings = { ...state.settings };
+    SETTING_FIELDS.forEach((f) => { if (isBlank(settings[f])) settings[f] = EXAMPLE.settings[f]; });
+    const types = state.types.map((t, i) => {
+      const ex = exType(t, i); const o = { ...t };
+      TYPE_FIELDS.forEach((f) => { if (isBlank(o[f])) o[f] = ex[f]; });
+      return o;
+    });
+    const jobs = state.jobs.map((j, i) => {
+      const ex = exJob(j, i); const o = { ...j };
+      JOB_FIELDS.forEach((f) => { if (isBlank(o[f])) o[f] = ex[f]; });
+      return o;
+    });
+    const scenario = { ...state.scenario };
+    SCENARIO_FIELDS.forEach((f) => { if (isBlank(scenario[f])) scenario[f] = EXAMPLE.scenario[f]; });
+    return { version: state.version, settings, types, jobs, scenario };
+  }
+
+  let state = load() || blankState();
   if (!paid) {
     state.types = state.types.slice(0, LIMITS.types);
     state.jobs = state.jobs.filter((j) => j.typeId === state.types[0].id).slice(0, LIMITS.jobs);
@@ -709,49 +759,60 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${w}）`;
   };
 
+  // 説明は入力欄の下に置く（何を入れる欄か＋具体例）
   function field(label, hint, attrs) {
-    return `<label>${esc(label)}${hint ? `<span>${esc(hint)}</span>` : ''}<input ${attrs}></label>`;
+    return `<label>${esc(label)}<input ${attrs}>${hint ? `<span class="field-help">${esc(hint)}</span>` : ''}</label>`;
   }
-  const numAttrs = (path, value, step = 'any', min = '0') =>
-    `type="number" inputmode="decimal" step="${step}" min="${min}" data-path="${path}" value="${esc(value)}"`;
+  function selectField(label, hint, attrs, options) {
+    return `<label>${esc(label)}<select ${attrs}>${options}</select><span class="field-help">${esc(hint)}</span></label>`;
+  }
+  const numAttrs = (path, value, step = 'any', min = '0', example) =>
+    `type="number" inputmode="decimal" step="${step}" min="${min}" data-path="${path}" value="${esc(isBlank(value) ? '' : value)}"${example === undefined ? '' : ` placeholder="例：${esc(example)}"`}`;
+  const textAttrs = (path, value, example) =>
+    `type="text" data-path="${path}" value="${esc(isBlank(value) ? '' : value)}" maxlength="40" placeholder="例：${esc(example)}"`;
+  const dateAttrs = (path, value, example) =>
+    `type="date" data-path="${path}" value="${esc(isBlank(value) ? '' : value)}" placeholder="例：${esc(example)}"`;
 
   function settingsHtml() {
     const s = state.settings;
+    const ex = EXAMPLE.settings;
+    const eff = effectiveState().settings;
     return `
     <section class="step-section" data-step="1" id="step1">
-      <h2>稼働条件</h2>
-      <p class="small">「週に何時間、絵に使えるか」から始めます。ここを盛ると全部の判定が甘くなるので、少し辛めがおすすめです。</p>
+      <h2>働ける時間の条件</h2>
+      <p class="small">「1週間に何時間、絵に使えるか」から始めます。ここを多めに入れると全部の結果が甘くなるので、少し少なめがおすすめです。</p>
       <div class="grid">
-        ${field('週の稼働時間（時間）', '本業・学校・家事を除いた、依頼に使える時間', numAttrs('settings.weeklyHours', s.weeklyHours, '0.5'))}
-        ${field('稼働率（%）', '体調・私用・連絡待ちで削れる分。目安70〜90%', numAttrs('settings.utilization', s.utilization, '1'))}
-        ${field('バッファ率（%）', '見積もりより長引く分。目安10〜25%', numAttrs('settings.bufferRate', s.bufferRate, '1'))}
-        ${field('開始日', '今日から数える場合は今日の日付', `type="date" data-path="settings.startDate" value="${esc(s.startDate)}"`)}
-        ${field('目標月収（円）', '手取りで月いくらほしいか', numAttrs('settings.targetMonthly', s.targetMonthly, '1000'))}
-        ${field('目標時給（円）', 'これを下回ったら価格見直しの目安', numAttrs('settings.targetHourly', s.targetHourly, '100'))}
-        ${paid ? field('急ぎ料金の上乗せ率（%）', '短納期のときに価格へ足す割合', numAttrs('settings.rushRate', s.rushRate, '5')) : ''}
+        ${field('1週間に働ける時間（時間）', '本業・学校・家事を除き、依頼に使える時間です。例：平日の夜2時間×5日なら10', numAttrs('settings.weeklyHours', s.weeklyHours, '0.5', '0', ex.weeklyHours))}
+        ${field('働ける時間の割合（%）', '体調不良や連絡待ちで使えない分を引いた割合です。例：だいたい8割使えるなら80（目安70〜90）', numAttrs('settings.utilization', s.utilization, '1', '0', ex.utilization))}
+        ${field('余裕の時間（%）', '予想より長引く分として、時間に足す割合です。例：1割長引くと思ったら10（目安10〜25）', numAttrs('settings.bufferRate', s.bufferRate, '1', '0', ex.bufferRate))}
+        ${field('開始日', `計算を始める日です。例：今日から数えるなら今日の日付（空欄のままなら例：${ex.startDate}で計算します）`, dateAttrs('settings.startDate', s.startDate, ex.startDate))}
+        ${field('目標の月収（円）', '手元に残したい1か月の金額です。例：月に6万円ほしいなら60000', numAttrs('settings.targetMonthly', s.targetMonthly, '1000', '0', ex.targetMonthly))}
+        ${field('目標の時給（円）', 'これより下がったら価格を見直したい時給です。例：時給2,000円を守りたいなら2000', numAttrs('settings.targetHourly', s.targetHourly, '100', '0', ex.targetHourly))}
+        ${paid ? field('急ぎ料金で上乗せする割合（%）', '納期が短いときに価格へ足す割合です。例：3割増しにするなら30', numAttrs('settings.rushRate', s.rushRate, '5', '0', ex.rushRate)) : ''}
       </div>
-      <p class="notice">実働枠は <strong>週${hrs(C.weeklyCapacity(s))}</strong>（月換算 ${hrs(C.monthlyCapacity(s))}）として計算します。手数料率は利用するサービスの公式情報で確認して、メニュー側に入力してください。</p>
+      <p class="notice">実際に使える時間は <strong>週${hrs(C.weeklyCapacity(eff))}</strong>（1か月では約${hrs(C.monthlyCapacity(eff))}）として計算します。手数料の割合は、使うサービスの公式ページで確認して、下のメニューに入力してください。</p>
     </section>`;
   }
 
   function typeHtml(t, i) {
     const p = `types.${i}`;
+    const ex = exType(t, i);
     return `
     <div class="item">
       <div class="item-head"><h3>メニュー${i + 1}</h3>
       ${paid && state.types.length > 1 ? `<button type="button" class="danger" data-action="del-type" data-index="${i}">削除</button>` : ''}</div>
       <div class="grid">
-        ${field('メニュー名', '', `type="text" data-path="${p}.name" value="${esc(t.name)}" maxlength="40"`)}
-        ${field('価格（円）', '依頼者に出している金額', numAttrs(`${p}.price`, t.price, '100'))}
-        ${field('制作時間（時間）', 'ラフ〜納品まで。盛らずに実測寄りで', numAttrs(`${p}.workHours`, t.workHours, '0.25'))}
-        ${field('連絡・事務時間（時間）', 'DM、確認、入金・納品対応など', numAttrs(`${p}.adminHours`, t.adminHours, '0.25'))}
-        ${field('込みの修正回数', '価格に含まれている修正', numAttrs(`${p}.revisionsIncluded`, t.revisionsIncluded, '1'))}
-        ${field('修正1回の時間', '', numAttrs(`${p}.revisionHours`, t.revisionHours, '0.25'))}
-        ${field('追加修正の見込み回数', '平均で何回増えるか。0.5回でもOK', numAttrs(`${p}.expectedExtraRevisions`, t.expectedExtraRevisions, '0.1'))}
-        ${field('追加修正1回の料金（円）', '', numAttrs(`${p}.extraRevisionFee`, t.extraRevisionFee, '100'))}
-        ${field('手数料率（%）', '利用サービスの料率を公式で確認', numAttrs(`${p}.feeRate`, t.feeRate, '0.1'))}
-        ${field('固定手数料（円）', '1件ごとに引かれる固定額', numAttrs(`${p}.feeFixed`, t.feeFixed, '10'))}
-        ${field('その他経費（円）', '素材・印刷・発送など1件分', numAttrs(`${p}.otherCost`, t.otherCost, '10'))}
+        ${field('メニュー名', '依頼の種類の名前です。例：全身イラスト、アイコン', textAttrs(`${p}.name`, t.name, ex.name))}
+        ${field('価格（円）', '依頼者に伝えている金額です。例：15,000円で受けているなら15000', numAttrs(`${p}.price`, t.price, '100', '0', ex.price))}
+        ${field('制作時間（時間）', 'ラフから完成まで、絵を描く時間です。例：2日で合計8時間かかるなら8', numAttrs(`${p}.workHours`, t.workHours, '0.25', '0', ex.workHours))}
+        ${field('連絡・手続きの時間（時間）', 'DMのやり取りや入金確認など、絵以外にかかる時間です。例：合計1時間なら1', numAttrs(`${p}.adminHours`, t.adminHours, '0.25', '0', ex.adminHours))}
+        ${field('料金に含まれる修正の回数', 'この料金の中で無料で直す回数です。例：2回まで無料なら2', numAttrs(`${p}.revisionsIncluded`, t.revisionsIncluded, '1', '0', ex.revisionsIncluded))}
+        ${field('修正1回にかかる時間（時間）', '修正を1回するのにかかる時間です。例：45分なら0.75', numAttrs(`${p}.revisionHours`, t.revisionHours, '0.25', '0', ex.revisionHours))}
+        ${field('追加修正が起きそうな回数', '無料の回数を超えて修正が増えそうな回数の平均です。例：2件に1回増えるなら0.5', numAttrs(`${p}.expectedExtraRevisions`, t.expectedExtraRevisions, '0.1', '0', ex.expectedExtraRevisions))}
+        ${field('追加修正1回の料金（円）', '無料の回数を超えた修正1回の料金です。例：1回2,000円なら2000', numAttrs(`${p}.extraRevisionFee`, t.extraRevisionFee, '100', '0', ex.extraRevisionFee))}
+        ${field('手数料の割合（%）', '使うサービスに引かれる割合です。公式ページで確認してください。例：10%引かれるなら10', numAttrs(`${p}.feeRate`, t.feeRate, '0.1', '0', ex.feeRate))}
+        ${field('毎回引かれる固定の手数料（円）', '1件ごとに決まった額で引かれる手数料です。例：毎回100円引かれるなら100、なければ0', numAttrs(`${p}.feeFixed`, t.feeFixed, '10', '0', ex.feeFixed))}
+        ${field('その他の費用（円）', '素材代や発送代など、1件分にかかる費用です。例：素材に500円かかるなら500、なければ0', numAttrs(`${p}.otherCost`, t.otherCost, '10', '0', ex.otherCost))}
       </div>
     </div>`;
   }
@@ -760,15 +821,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     return `
     <section class="step-section" data-step="2" id="step2">
       <h2>依頼メニュー</h2>
-      <p class="small">${paid ? '最大6メニューまで並べて比べられます。' : '無料版は1メニューまで。'}修正と連絡の時間まで入れるのが、この道具の肝です。</p>
+      <p class="small">${paid ? '最大6メニューまで並べて比べられます。' : '無料版は1メニューまでです。'}修正と連絡の時間まで入れるのが、この道具の大事なところです。</p>
       <div class="grid2">${state.types.map(typeHtml).join('')}</div>
       ${paid ? `<div class="actions"><button type="button" class="secondary" data-action="add-type" ${state.types.length >= LIMITS.types ? 'disabled' : ''}>メニューを追加</button></div>` : ''}
     </section>`;
   }
 
-  function jobHtml(j, i) {
+  function jobHtml(j, i, effTypes) {
     const p = `jobs.${i}`;
-    const typeOptions = state.types.map((t) =>
+    const ex = exJob(j, i);
+    const typeOptions = effTypes.map((t) =>
       `<option value="${esc(t.id)}" ${t.id === j.typeId ? 'selected' : ''}>${esc(t.name || '（無名）')}</option>`).join('');
     const statusOptions = [['queue', '未着手'], ['doing', '作業中'], ['done', '完了']]
       .map(([v, label]) => `<option value="${v}" ${j.status === v ? 'selected' : ''}>${label}</option>`).join('');
@@ -777,15 +839,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       <div class="item-head"><h3>依頼${i + 1}</h3>
       <button type="button" class="danger" data-action="del-job" data-index="${i}">削除</button></div>
       <div class="grid">
-        ${field('依頼名', '本名は入れず、自分が分かる呼び方で', `type="text" data-path="${p}.label" value="${esc(j.label)}" maxlength="40"`)}
-        <label>メニュー<select data-path="${p}.typeId">${typeOptions}</select></label>
-        ${field('数量', '同じメニューを何点か', numAttrs(`${p}.quantity`, j.quantity, '1', '1'))}
-        ${field('納期', '', `type="date" data-path="${p}.deadline" value="${esc(j.deadline)}"`)}
-        ${field('進捗（%）', '終わっている割合。未着手は0', numAttrs(`${p}.progress`, j.progress, '5'))}
-        <label>状態<select data-path="${p}.status">${statusOptions}</select></label>
-        ${paid ? `<label>急ぎ料金<span>上乗せ率を価格に足して計算</span><select data-path="${p}.rush">
-          <option value="false" ${!j.rush ? 'selected' : ''}>通常</option>
-          <option value="true" ${j.rush ? 'selected' : ''}>急ぎ料金あり</option></select></label>` : ''}
+        ${field('依頼名', '自分が分かる呼び方です。本名は入れないでください。例：依頼A、アイコンの人', textAttrs(`${p}.label`, j.label, ex.label))}
+        ${selectField('メニュー', 'この依頼がどの種類か選んでください。例：全身イラストの依頼なら「全身イラスト」', `data-path="${p}.typeId"`, typeOptions)}
+        ${field('点数', '同じメニューを何点頼まれたかです。例：アイコン2点なら2', numAttrs(`${p}.quantity`, j.quantity, '1', '1', ex.quantity))}
+        ${field('納期（渡す約束の日）', `依頼者に渡すと約束した日です。例：1月5日に渡すならその日付（空欄のままなら例：${ex.deadline}で計算します）`, dateAttrs(`${p}.deadline`, j.deadline, ex.deadline))}
+        ${field('進み具合（%）', '終わっている割合です。例：半分終わったら50、まだ始めていないなら0', numAttrs(`${p}.progress`, j.progress, '5', '0', ex.progress))}
+        ${selectField('状態', '今の状態を選んでください。例：まだ始めていないなら「未着手」', `data-path="${p}.status"`, statusOptions)}
+        ${paid ? selectField('急ぎ料金', '納期が短くて急ぎ料金をもらう場合は「急ぎ料金あり」です。例：通常の納期なら「通常」', `data-path="${p}.rush"`, `<option value="false" ${!j.rush ? 'selected' : ''}>通常</option><option value="true" ${j.rush ? 'selected' : ''}>急ぎ料金あり</option>`) : ''}
       </div>
     </div>`;
   }
@@ -793,9 +853,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
   function jobsHtml() {
     return `
     <section class="step-section" data-step="3" id="step3">
-      <h2>受注キュー</h2>
-      <p class="small">受けている依頼を納期順に積み上げて、各納期までに枠が足りるかを見ます。${paid ? '最大30件まで。' : '無料版は5件まで。'}</p>
-      ${state.jobs.length ? `<div class="grid2">${state.jobs.map(jobHtml).join('')}</div>` : '<p class="notice">キューは空です。依頼を追加すると納期判定が出ます。</p>'}
+      <h2>待ちの依頼一覧</h2>
+      <p class="small">受けている依頼を納期の早い順に並べて、それぞれの納期までに時間が足りるかを見ます。${paid ? '最大30件まで入れられます。' : '無料版は5件まで入れられます。'}</p>
+      ${state.jobs.length ? `<div class="grid2">${state.jobs.map((j, i) => jobHtml(j, i, effectiveState().types)).join('')}</div>` : '<p class="notice">待ちの依頼はまだありません。依頼を追加すると、納期に間に合うかが出ます。</p>'}
       <div class="actions"><button type="button" class="secondary" data-action="add-job" ${state.jobs.length >= LIMITS.jobs ? 'disabled' : ''}>依頼を追加</button></div>
     </section>`;
   }
@@ -803,33 +863,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
   const verdictPill = (v) => ({
     ok: '<span class="pill ok">余裕あり</span>',
     tight: '<span class="pill warn">ぎりぎり</span>',
-    over: '<span class="pill bad">枠不足</span>',
-    unknown: '<span class="pill warn">判定不可</span>',
+    over: '<span class="pill bad">時間が足りない</span>',
+    unknown: '<span class="pill warn">チェックできません</span>',
   }[v] || '');
 
   function resultsHtml() {
-    const s = state.settings;
-    const queue = C.calcQueue(state);
-    const { errors, warnings } = C.validate(state);
-    const typeRows = state.types.map((t) => {
+    const eff = effectiveState();
+    const s = eff.settings;
+    const queue = C.calcQueue(eff);
+    const { errors, warnings } = C.validate(eff);
+    const typeRows = eff.types.map((t) => {
       const tc = C.calcType(t, s);
       const hourlyClass = tc.hourly !== null && C.num(s.targetHourly) > 0
         ? (tc.hourly >= C.num(s.targetHourly) ? 'pos' : 'neg') : '';
       return `<tr>
         <td><strong>${esc(tc.name || '（無名）')}</strong><br><span class="small">${yen(tc.price)}／手数料 ${yen(tc.fee)}</span></td>
-        <td>${hrs(tc.effHours)}<br><span class="small">修正込み ${hrs(tc.baseHours)}</span></td>
+        <td>${hrs(tc.effHours)}<br><span class="small">余裕の時間を足す前 ${hrs(tc.baseHours)}</span></td>
         <td>${yen(tc.net)}</td>
         <td class="${hourlyClass}">${tc.hourly === null ? '—' : `${yen(tc.hourly)}/h`}</td>
         <td>${tc.neededPrice === null ? '—' : yen(tc.neededPrice)}</td>
-        <td>${tc.maxJobsPerMonth}件<br><span class="small">上限 ${yen(tc.maxNetPerMonth)}</span></td>
-        ${paid ? `<td>${tc.jobsForTarget === null ? '—' : `${tc.jobsForTarget}件`}<br><span class="small">${tc.targetFeasible === null ? '' : tc.targetFeasible ? '枠内' : '枠オーバー'}</span></td>
-        <td>${yen(tc.rushPrice)}<br><span class="small">手取り ${yen(tc.rushNet)}</span></td>
-        <td>${yen(tc.extraNet)}<br><span class="small">${tc.extraHourly === null ? '' : `${yen(tc.extraHourly)}/h換算`}</span></td>` : ''}
+        <td>${tc.maxJobsPerMonth}件<br><span class="small">月に最大で手元に残る額 ${yen(tc.maxNetPerMonth)}</span></td>
+        ${paid ? `<td>${tc.jobsForTarget === null ? '—' : `${tc.jobsForTarget}件`}<br><span class="small">${tc.targetFeasible === null ? '' : tc.targetFeasible ? '時間内に収まります' : '時間が足りません'}</span></td>
+        <td>${yen(tc.rushPrice)}<br><span class="small">手元に残る額 ${yen(tc.rushNet)}</span></td>
+        <td>${yen(tc.extraNet)}<br><span class="small">${tc.extraHourly === null ? '' : `時給に直すと${yen(tc.extraHourly)}/h`}</span></td>` : ''}
       </tr>`;
     }).join('');
 
     const queueRows = queue.rows.map((r) => `<tr>
-      <td><strong>${esc(r.label || '（無名）')}</strong>${r.rush ? ' <span class="pill warn">急ぎ</span>' : ''}<br><span class="small">進捗${r.progress}%・${r.quantity}点</span></td>
+      <td><strong>${esc(r.label || '（無名）')}</strong>${r.rush ? ' <span class="pill warn">急ぎ</span>' : ''}<br><span class="small">進み具合${r.progress}%・${r.quantity}点</span></td>
       <td>${dateJa(r.deadline)}</td>
       <td>${hrs(r.remainingHours)}</td>
       <td>${hrs(r.cumulativeHours)}</td>
@@ -842,12 +903,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
 
     const overCount = queue.rows.filter((r) => r.verdict === 'over').length;
     const verdict = queue.rows.length === 0
-      ? '<div class="verdict ok">キューは空です。新しい依頼を受ける余地があります。</div>'
+      ? '<div class="verdict ok">待ちの依頼はありません。新しい依頼を受ける余地があります。</div>'
       : overCount > 0
-        ? `<div class="verdict bad">納期までに枠が足りない依頼が${overCount}件あります。納期交渉・急ぎ料金・受付停止のどれかが必要です。</div>`
+        ? `<div class="verdict bad">納期までに時間が足りない依頼が${overCount}件あります。納期を延ばしてもらう・急ぎ料金をもらう・受けるのを止める、のどれかが必要です。</div>`
         : queue.rows.some((r) => r.verdict === 'tight')
-          ? '<div class="verdict warn">全部入りはしますが、ぎりぎりの納期があります。追加受付は慎重に。</div>'
-          : '<div class="verdict ok">今のキューは納期に収まる見込みです。</div>';
+          ? '<div class="verdict warn">全部入りはしますが、ぎりぎりの納期があります。追加で受けるのは慎重にしてください。</div>'
+          : '<div class="verdict ok">今待っている依頼は、納期に収まる予想です。</div>';
 
     return `
     <section class="step-section results" data-step="4" id="results">
@@ -855,78 +916,82 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       ${errors.length ? `<div class="errors"><strong>直してほしい入力</strong><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
       ${warnings.length ? `<div class="warnings"><strong>気づき</strong><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="kpis">
-        <div class="kpi hero-kpi"><span>実質時給（${esc(state.types[0] ? (state.types[0].name || 'メニュー') : 'メニュー')}）</span><b>${state.types[0] && C.calcType(state.types[0], s).hourly !== null ? yen(C.calcType(state.types[0], s).hourly) + '/h' : '—'}</b></div>
-        <div class="kpi good"><span>月に受けられる件数</span><b>${state.types[0] ? C.calcType(state.types[0], s).maxJobsPerMonth + '件' : '—'}</b></div>
-        <div class="kpi"><span>キューの残り時間</span><b>${hrs(queue.totalRemaining)}</b></div>
-        <div class="kpi"><span>手が空く最短日</span><b>${dateJa(queue.freeDate)}</b></div>
+        <div class="kpi hero-kpi"><span>本当の時給（実質時給）・${esc(eff.types[0] ? (eff.types[0].name || 'メニュー') : 'メニュー')}</span><b>${eff.types[0] && C.calcType(eff.types[0], s).hourly !== null ? yen(C.calcType(eff.types[0], s).hourly) + '/h' : '—'}</b><span class="kpi-help">連絡や修正の時間まで入れた時給です</span></div>
+        <div class="kpi good"><span>月に受けられる件数</span><b>${eff.types[0] ? C.calcType(eff.types[0], s).maxJobsPerMonth + '件' : '—'}</b><span class="kpi-help">今の働ける時間で、1か月に無理なく受けられる件数です</span></div>
+        <div class="kpi"><span>待ちの依頼の残り時間</span><b>${hrs(queue.totalRemaining)}</b><span class="kpi-help">受けている依頼を全部終わらせるのに、あと必要な時間です</span></div>
+        <div class="kpi"><span>手が空くいちばん早い日</span><b>${dateJa(queue.freeDate)}</b><span class="kpi-help">待ちの依頼が全部終わる予想の日です</span></div>
       </div>
       ${verdict}
-      <h3>メニュー別：実質時給と必要な価格</h3>
+      <h3>メニューごと：本当の時給と必要な価格</h3>
+      <p class="small">「本当にかかる時間」は連絡・修正・余裕の時間まで入れた時間、「手元に残る額」は手数料と費用を引いた額、「必要な価格」は目標の時給になる価格です。</p>
       <div class="table-wrap"><table>
-        <thead><tr><th>メニュー</th><th>実質時間</th><th>手取り</th><th>実質時給</th><th>目標時給に必要な価格</th><th>月に受けられる件数</th>
-        ${paid ? '<th>目標月収に必要な件数</th><th>急ぎ料金込み</th><th>追加修正1回</th>' : ''}</tr></thead>
+        <thead><tr><th>メニュー</th><th>本当にかかる時間</th><th>手元に残る額</th><th>本当の時給</th><th>目標の時給に必要な価格</th><th>月に受けられる件数</th>
+        ${paid ? '<th>目標の月収に必要な件数</th><th>急ぎ料金込みの価格</th><th>追加修正1回で手元に残る額</th>' : ''}</tr></thead>
         <tbody>${typeRows}</tbody>
       </table></div>
-      <p class="small">実質時間には連絡・事務、込みの修正、追加修正の見込み、バッファ率まで入っています。「必要な価格」は目標時給から逆算した目安で、その価格で売れる保証ではありません。</p>
-      <h3>キュー別：納期に間に合うか</h3>
+      <p class="small">本当にかかる時間には、連絡・手続き、料金に含まれる修正、追加修正が起きそうな分、余裕の時間まで入っています。「必要な価格」は目標の時給から計算した目安で、その価格で売れる保証ではありません。</p>
+      <h3>待ちの依頼ごと：納期に間に合うか</h3>
+      <p class="small">「ここまでの合計」は、その依頼までに必要な時間の合計です。「納期までに使える時間」と比べて、余る時間か足りない時間かを見ます。</p>
       ${queue.rows.length ? `<div class="table-wrap"><table>
-        <thead><tr><th>依頼</th><th>納期</th><th>残り</th><th>累計</th><th>納期までの枠</th><th>余り</th><th>終わる見込み</th><th>判定</th><th>手取り</th></tr></thead>
+        <thead><tr><th>依頼</th><th>納期</th><th>残り時間</th><th>ここまでの合計</th><th>納期までに使える時間</th><th>余る時間</th><th>終わる予想の日</th><th>間に合うか</th><th>手元に残る額</th></tr></thead>
         <tbody>${queueRows}</tbody></table></div>
-      <p class="small">納期順に積み上げた累計時間と、その納期までの実働枠を比べています。途中の依頼が遅れると、後ろ全部がずれます。</p>`
-      : '<p class="small">未完了の依頼がありません。</p>'}
+      <p class="small">納期の早い順に時間を足していき、その納期までに実際に使える時間と比べています。途中の依頼が遅れると、後ろ全部がずれます。</p>`
+      : '<p class="small">まだ終わっていない依頼はありません。</p>'}
     </section>`;
   }
 
   function scenarioHtml() {
-    const sc = C.calcScenario(state);
-    const typeOptions = state.types.map((t) =>
+    const eff = effectiveState();
+    const sc = C.calcScenario(eff);
+    const typeOptions = eff.types.map((t) =>
       `<option value="${esc(t.id)}" ${state.scenario.typeId === t.id ? 'selected' : ''}>${esc(t.name || '（無名）')}</option>`).join('');
     const meterPct = sc && sc.availableHours > 0 ? Math.min(100, sc.totalHours / sc.availableHours * 100) : 0;
     return `
     <section class="step-section" data-step="5" id="scenario">
-      <h2>追加で受けたらどうなるか</h2>
-      <p class="small">新しい依頼の打診が来たときに、その場で受ける・断る・納期をずらす判断をするための試算です。</p>
+      <h2>追加で受けたらどうなるか（予想）</h2>
+      <p class="small">新しい依頼の相談が来たときに、その場で受ける・断る・納期をずらす、を決めるための予想です。</p>
       <div class="grid">
-        <label>メニュー<select data-path="scenario.typeId">${typeOptions}</select></label>
-        ${field('追加で受ける件数', '', numAttrs('scenario.extraJobs', state.scenario.extraJobs, '1'))}
-        ${field('価格の変更（%）', '値上げ・値引きの試算。0で現行価格', numAttrs('scenario.priceDelta', state.scenario.priceDelta, '5', '-90'))}
-        ${field('希望納期までの日数', '開始日から何日後までに納めるか', numAttrs('scenario.deadlineDays', state.scenario.deadlineDays, '1', '1'))}
+        ${selectField('メニュー', '追加で受ける依頼の種類です。例：全身イラストを増やすなら「全身イラスト」', 'data-path="scenario.typeId"', typeOptions)}
+        ${field('追加で受ける件数', 'あと何件受けるかの予想です。例：あと2件受けるなら2', numAttrs('scenario.extraJobs', state.scenario.extraJobs, '1', '0', EXAMPLE.scenario.extraJobs))}
+        ${field('価格の変更（%）', '価格を変えた場合の予想です。例：2割値上げなら20、変えないなら0', numAttrs('scenario.priceDelta', state.scenario.priceDelta, '5', '-90', EXAMPLE.scenario.priceDelta))}
+        ${field('希望の納期までの日数', '開始日から何日後までに渡す約束かです。例：3週間後なら21', numAttrs('scenario.deadlineDays', state.scenario.deadlineDays, '1', '1', EXAMPLE.scenario.deadlineDays))}
       </div>
       ${sc ? `
       <div class="kpis">
-        <div class="kpi"><span>追加分の時間</span><b>${hrs(sc.addedHours)}</b></div>
-        <div class="kpi good"><span>追加分の手取り</span><b>${yen(sc.addedNet)}</b></div>
-        <div class="kpi"><span>追加分の実質時給</span><b>${sc.addedHourly === null ? '—' : `${yen(sc.addedHourly)}/h`}</b></div>
-        <div class="kpi ${sc.feasible ? '' : 'bad-kpi'}"><span>全部終わる見込み</span><b>${dateJa(sc.finishDate)}</b></div>
+        <div class="kpi"><span>追加分の時間</span><b>${hrs(sc.addedHours)}</b><span class="kpi-help">追加で受けた分だけにかかる時間です（連絡・修正・余裕の時間込み）</span></div>
+        <div class="kpi good"><span>追加分で手元に残る額</span><b>${yen(sc.addedNet)}</b><span class="kpi-help">手数料を引いた後、追加分で手元に残るお金です</span></div>
+        <div class="kpi"><span>追加分の本当の時給</span><b>${sc.addedHourly === null ? '—' : `${yen(sc.addedHourly)}/h`}</b><span class="kpi-help">追加分だけの、連絡や修正まで入れた時給です</span></div>
+        <div class="kpi ${sc.feasible ? '' : 'bad-kpi'}"><span>全部終わる予想の日</span><b>${dateJa(sc.finishDate)}</b><span class="kpi-help">待ちの依頼と追加分を全部終わらせる予想の日です</span></div>
       </div>
-      <p class="small">今のキュー ${hrs(sc.queueHours)} ＋ 追加 ${hrs(sc.addedHours)} ＝ ${hrs(sc.totalHours)}。${sc.deadlineDays}日間の実働枠は ${hrs(sc.availableHours)}。</p>
+      <p class="small">今待っている依頼 ${hrs(sc.queueHours)} ＋ 追加分 ${hrs(sc.addedHours)} ＝ ${hrs(sc.totalHours)}。${sc.deadlineDays}日間に実際に使える時間は ${hrs(sc.availableHours)}です。</p>
       <div class="meter ${sc.feasible ? '' : 'over'}"><i style="width:${meterPct.toFixed(1)}%"></i></div>
       <div class="verdict ${sc.feasible ? 'ok' : 'bad'}">${sc.feasible
-        ? `枠に収まります。余りは約${hrs(sc.slackHours)}です。`
-        : `この納期では約${hrs(Math.abs(sc.slackHours))}足りません。納期を延ばすか、急ぎ料金（${C.num(state.settings.rushRate)}%上乗せで ${yen(C.calcType(state.types.find((t) => t.id === sc.typeId) || state.types[0], state.settings, sc.adjustedPrice).rushPrice)}）を提示するか、断る判断が必要です。`}</div>`
+        ? `使える時間に収まります。余る時間は約${hrs(sc.slackHours)}です。`
+        : `この納期では約${hrs(Math.abs(sc.slackHours))}足りません。納期を延ばすか、急ぎ料金（${C.num(eff.settings.rushRate)}%上乗せで ${yen(C.calcType(eff.types.find((t) => t.id === sc.typeId) || eff.types[0], eff.settings, sc.adjustedPrice).rushPrice)}）を伝えるか、断るか決める必要があります。`}</div>`
       : '<p class="notice">メニューがありません。</p>'}
     </section>`;
   }
 
   function templatesHtml() {
-    const s = state.settings;
-    const queue = C.calcQueue(state);
+    const eff = effectiveState();
+    const s = eff.settings;
+    const queue = C.calcQueue(eff);
     const first = queue.rows[0];
-    const type = state.types[0];
+    const type = eff.types[0];
     const tc = type ? C.calcType(type, s) : null;
     const label = first ? (first.label || 'ご依頼') : 'ご依頼';
     const deadline = first ? dateJa(first.deadline) : '○月○日';
     const free = dateJa(queue.freeDate);
     const templates = [
-      ['受付・納期の確認', `ご依頼ありがとうございます。\n内容を確認しました。「${type ? type.name : 'メニュー名'}」で、納期は${deadline}を予定しています。\n修正は${type ? type.revisionsIncluded : '○'}回まで料金に含まれます。それ以降の修正は1回${type ? yen(type.extraRevisionFee) : '○○円'}で承ります。\nこの内容で進めてよければ、ご返信ください。`],
-      ['納期をずらしたいとき', `ご連絡ありがとうございます。\n現在の受注状況だと、${deadline}の納期は難しい見込みです。\n最短で${free}以降の納品であればお受けできます。\nご都合に合うか、ご確認いただけますか。`],
-      ['急ぎ料金の案内', `短納期でのご依頼ありがとうございます。\n通常の枠では難しいため、急ぎ料金として通常価格の${C.num(s.rushRate)}%上乗せ（${tc ? yen(tc.rushPrice) : '○○円'}）であれば、${deadline}納品でお受けできます。\nご検討ください。`],
+      ['受けること・納期の確認', `ご依頼ありがとうございます。\n内容を確認しました。「${type ? type.name : 'メニュー名'}」で、納期は${deadline}を予定しています。\n修正は${type ? type.revisionsIncluded : '○'}回まで料金に含まれます。それ以降の修正は1回${type ? yen(type.extraRevisionFee) : '○○円'}で承ります。\nこの内容で進めてよければ、ご返信ください。`],
+      ['納期をずらしたいとき', `ご連絡ありがとうございます。\n現在の依頼の状況だと、${deadline}の納期は難しい予想です。\n最短で${free}以降の納品であればお受けできます。\nご都合に合うか、ご確認いただけますか。`],
+      ['急ぎ料金の案内', `短納期でのご依頼ありがとうございます。\n通常の予定では難しいため、急ぎ料金として通常価格の${C.num(s.rushRate)}%上乗せ（${tc ? yen(tc.rushPrice) : '○○円'}）であれば、${deadline}納品でお受けできます。\nご検討ください。`],
       ['追加修正の案内', `修正のご依頼ありがとうございます。\n料金に含まれる修正回数を超えるため、今回の修正は追加料金${type ? yen(type.extraRevisionFee) : '○○円'}となります。\nこの内容で進めてよければ、ご返信ください。`],
     ];
     return `
     <section id="templates">
-      <h2>連絡文テンプレート</h2>
-      <p class="small">数字は今の入力から自動で入ります。送る前に、名前・日付・金額を必ず自分の目で確認してください。契約や権利まわりの文面は含みません。</p>
+      <h2>連絡文のひな形</h2>
+      <p class="small">数字は今の入力から自動で入ります。送る前に、名前・日付・金額を必ず自分の目で確認してください。契約や権利についての文面は含みません。</p>
       <div class="grid2">
         ${templates.map(([title, body], i) => `
         <div class="item template-box">
@@ -941,19 +1006,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
   function dataHtml() {
     return `
     <section id="data">
-      <h2>データと書き出し</h2>
-      <p class="small">入力はこのブラウザ内にだけ保存され、外部へ送信されません。端末やブラウザを変えると引き継がれないので、${paid ? 'JSONバックアップを時々書き出してください。' : '大事な数字は別に控えてください。'}</p>
+      <h2>入力の保存と印刷</h2>
+      <p class="small">入力はこのブラウザ（SafariやChromeなど）の中だけに保存され、外に送られません。スマホやパソコンを変えると引き継がれないので、${paid ? '保存ファイル（JSON）を時々作っておいてください。' : '大事な数字は別に控えてください。'}</p>
       <div class="actions">
-        <button type="button" class="secondary" data-action="sample">架空サンプルに戻す</button>
+        <button type="button" class="secondary" data-action="sample">例の数字を入力する</button>
         <button type="button" class="secondary" data-action="clear">入力を空にする</button>
         ${paid ? `
-        <button type="button" data-action="export-json">JSONバックアップ</button>
-        <button type="button" class="secondary" data-action="import-json">JSONを読み込む</button>
-        <button type="button" class="secondary" data-action="export-csv">CSV書き出し</button>
-        <button type="button" class="secondary" data-action="print">印刷用サマリー</button>
+        <button type="button" data-action="export-json">保存ファイルを作る（JSON）</button>
+        <button type="button" class="secondary" data-action="import-json">保存ファイルを読み込む</button>
+        <button type="button" class="secondary" data-action="export-csv">表のファイルを作る（CSV）</button>
+        <button type="button" class="secondary" data-action="print">印刷用のまとめ</button>
         <input type="file" id="import-file" accept="application/json,.json" hidden>` : ''}
       </div>
-      <p class="small">バージョン ${C.APP_VERSION}／データ形式 v${C.DATA_VERSION}。サンプルの数字はすべて架空です。収入や受注を保証するものではなく、税務・法律の助言でもありません。</p>
+      <p class="small">バージョン ${C.APP_VERSION}。例の数字はすべて作り話です。収入や依頼が来ることを保証するものではなく、税金や法律についてのアドバイスでもありません。</p>
     </section>`;
   }
 
@@ -961,8 +1026,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     app.innerHTML = `
       <section class="intro">
         <h2>受けすぎて詰まる前に、数字で見る</h2>
-        <p>制作時間だけ見ると割に合って見える依頼でも、連絡・修正・手数料を入れると実質時給はだいぶ下がります。ここでは稼働時間から受付枠と最短納品日を出し、「受けてよいか」「いくらなら割に合うか」を先に決められるようにします。</p>
-        <p class="small">入力するたびに自動で再計算・保存されます。${paid ? '' : '無料版は1メニュー・キュー5件まで。複数メニュー比較、シナリオ、文面集、JSON／CSV／印刷は有料版です。'}</p>
+        <p>制作時間だけ見ると割に合って見える依頼でも、連絡・修正・手数料を入れると本当の時給（実質時給）はだいぶ下がります。ここでは働ける時間から、月に受けられる件数といちばん早く渡せる日を出し、「受けてよいか」「いくらなら割に合うか」を先に決められるようにします。</p>
+        <p class="small">入力欄は最初は空欄で、うっすらグレーの「例：…」が入っています。空欄の項目はその例の数字で計算しているので、自分の数字を入れるとその値で計算し直します。</p>
+        <p class="small">入力するたびに自動で再計算・保存されます。${paid ? '' : '無料版は1メニュー・待ちの依頼5件までです。複数メニューの比較、追加で受けた場合の予想、連絡文のひな形、保存ファイル・表のファイル・印刷は有料版です。'}</p>
       </section>
       ${settingsHtml()}
       ${typesHtml()}
@@ -1014,7 +1080,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
           state = C.normalizeState(JSON.parse(String(reader.result)));
           render();
         } catch (err) {
-          alert('JSONを読み込めませんでした。ファイルの中身を確認してください。');
+          alert('保存ファイルを読み込めませんでした。ファイルの中身を確認してください。');
         }
       };
       reader.readAsText(el.files[0]);
@@ -1038,7 +1104,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     const action = btn.dataset.action;
     const index = Number(btn.dataset.index);
     if (action === 'add-type' && state.types.length < LIMITS.types) {
-      state.types.push(C.defaultType({ name: `メニュー${state.types.length + 1}` }));
+      const t = C.defaultType();
+      t._ex = state.types.length;
+      TYPE_FIELDS.forEach((f) => { t[f] = ''; });
+      state.types.push(t);
       render();
     } else if (action === 'del-type' && state.types.length > 1) {
       const removed = state.types.splice(index, 1)[0];
@@ -1047,8 +1116,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       render();
     } else if (action === 'add-job' && state.jobs.length < LIMITS.jobs) {
       state.jobs.push({
-        id: C.uid('job'), label: '', typeId: state.types[0].id, quantity: 1,
-        deadline: state.settings.startDate || '', progress: 0, status: 'queue', rush: false,
+        id: C.uid('job'), _ex: state.jobs.length, label: '', typeId: state.types[0].id, quantity: '',
+        deadline: '', progress: '', status: 'queue', rush: false,
       });
       render();
     } else if (action === 'del-job') {
@@ -1062,15 +1131,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       }
       render();
     } else if (action === 'clear') {
-      if (confirm('入力をすべて空にしますか？')) {
-        const keep = C.defaultState();
-        state = {
-          version: C.DATA_VERSION,
-          settings: { ...keep.settings, targetMonthly: 0, targetHourly: 0 },
-          types: [C.defaultType({ name: '', price: 0, workHours: 0, adminHours: 0, revisionsIncluded: 0, revisionHours: 0, expectedExtraRevisions: 0, extraRevisionFee: 0, feeRate: 0 })],
-          jobs: [],
-          scenario: keep.scenario,
-        };
+      if (confirm('入力をすべて空にしますか？（空欄の項目は例の数字で計算されます）')) {
+        state = blankState();
+        state.types = state.types.slice(0, 1);
+        state.jobs = [];
         state.scenario.typeId = state.types[0].id;
         render();
       }
@@ -1079,7 +1143,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     } else if (action === 'import-json') {
       document.getElementById('import-file').click();
     } else if (action === 'export-csv') {
-      download('commission-planner.csv', C.buildCsv(state), 'text/csv;charset=utf-8');
+      download('commission-planner.csv', C.buildCsv(effectiveState()), 'text/csv;charset=utf-8');
     } else if (action === 'copy-template') {
       const ta = document.getElementById(`template-${index}`);
       if (ta) {
@@ -1090,21 +1154,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
         } else if (document.execCommand) document.execCommand('copy');
       }
     } else if (action === 'print') {
-      const queue = C.calcQueue(state);
-      const s = state.settings;
-      const typeRows = state.types.map((t) => {
+      const eff = effectiveState();
+      const queue = C.calcQueue(eff);
+      const s = eff.settings;
+      const typeRows = eff.types.map((t) => {
         const tc = C.calcType(t, s);
         return `<tr><td>${esc(tc.name)}</td><td>${yen(tc.price)}</td><td>${hrs(tc.effHours)}</td><td>${yen(tc.net)}</td><td>${tc.hourly === null ? '—' : `${yen(tc.hourly)}/h`}</td><td>${tc.maxJobsPerMonth}件</td></tr>`;
       }).join('');
       const queueRows = queue.rows.map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(r.deadline)}</td><td>${hrs(r.remainingHours)}</td><td>${esc(r.finishDate)}</td><td>${yen(r.net)}</td></tr>`).join('');
       document.getElementById('print-area').innerHTML = `
-        <h1>イラスト依頼キャパ・納期・単価プランナー サマリー</h1>
-        <p>開始日 ${esc(s.startDate)}／週の実働枠 ${hrs(C.weeklyCapacity(s))}／キューの残り ${hrs(queue.totalRemaining)}／手が空く最短日 ${esc(queue.freeDate)}／手取り合計 ${yen(queue.totalNet)}</p>
+        <h1>イラスト依頼プランナー（受けられる件数・納期・単価） まとめ</h1>
+        <p>開始日 ${esc(s.startDate)}／1週間に実際に使える時間 ${hrs(C.weeklyCapacity(s))}／待ちの依頼の残り ${hrs(queue.totalRemaining)}／手が空くいちばん早い日 ${esc(queue.freeDate)}／手元に残る額の合計 ${yen(queue.totalNet)}</p>
         <h2>メニュー</h2>
-        <div class="table-wrap"><table><thead><tr><th>名前</th><th>価格</th><th>実質時間</th><th>手取り</th><th>実質時給</th><th>月上限</th></tr></thead><tbody>${typeRows}</tbody></table></div>
-        <h2>キュー</h2>
-        <div class="table-wrap"><table><thead><tr><th>依頼</th><th>納期</th><th>残り</th><th>終わる見込み</th><th>手取り</th></tr></thead><tbody>${queueRows}</tbody></table></div>
-        <p>頒布価格の実験室／試算であり、収入や納期を保証しません。</p>`;
+        <div class="table-wrap"><table><thead><tr><th>名前</th><th>価格</th><th>本当にかかる時間</th><th>手元に残る額</th><th>本当の時給</th><th>月に受けられる件数</th></tr></thead><tbody>${typeRows}</tbody></table></div>
+        <h2>待ちの依頼一覧</h2>
+        <div class="table-wrap"><table><thead><tr><th>依頼</th><th>納期</th><th>残り時間</th><th>終わる予想の日</th><th>手元に残る額</th></tr></thead><tbody>${queueRows}</tbody></table></div>
+        <p>頒布価格の実験室／計算の目安であり、収入や納期を保証しません。</p>`;
       window.print();
     }
   });

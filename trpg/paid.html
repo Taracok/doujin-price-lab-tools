@@ -52,15 +52,24 @@ label{font-size:14px;font-weight:700}
   .row button{flex:1 1 40%}
   .item{flex-wrap:wrap}
 }
+
+/* 空欄＋うっすらグレーの例表示 2026-12-21 */
+input::placeholder,textarea::placeholder{color:#b0a184;opacity:1}
+.ghost-example{opacity:.58;filter:grayscale(.45);border-style:dashed!important;color:#7d7261}
+.ghost-example .kpi{background:#f3efe4;border-style:dashed}
+.ghost-text{color:#8a7d68;font-style:italic}
+.tag.ex{background:#9a8d74}
+@media print{.ghost-example,.ghost-text,#exampleNote{display:none!important}}
+.hint{display:block;font-size:12.5px;color:#7a6a4d;line-height:1.55;margin:4px 0 2px;font-weight:400}
+p.hint{margin:6px 0 10px}
 </style></head>
 <body>
 <div id="howto-3steps" style="max-width:760px;margin:14px auto;padding:16px 18px;background:#fff0c2;border:2px solid #f2b705;border-radius:16px;font-size:16px;line-height:1.7;color:#17233f">
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
-① 数字を自分のものに変える（サンプルが入っています）<br>
-② 結果は自動で変わります。計算ボタンはありません<br>
-③ 入力はこの端末の中だけに保存されます。登録はいりません
+① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
+② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
+③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
 </div>
-
 <style>
 #unlock-gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#17233f,#24365e);color:#fff8ec;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
 #unlock-gate .ug-card{background:#fff;color:#17233f;border-radius:22px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -136,79 +145,82 @@ label{font-size:14px;font-weight:700}
   });
 })();
 </script>
+
 <div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header><h1>GMの頭の中を空ける TRPGセッション進行キット<span class="badge" id="planBadge"></span></h1>
-<p>場面・手がかり・NPC・ハンドアウト・行動順を、準備から記録まで1か所で。入力はブラウザ内だけに保存され、外部に送信されません。</p></header>
+<p>進行役（GM／ゲームによってはKP＝キーパーとも呼びます）が、1回分の遊び（セッション）の場面・手がかり・登場人物（NPC）・配る資料（ハンドアウト）・行動順（誰から動くかの順番）を、準備から記録まで1か所でまとめられます。入力はブラウザ内だけに保存され、外部に送信されません。</p></header>
 <main>
-<section class="card no-print" id="sessionBar"><h2>セッション</h2>
+<section class="card no-print" id="sessionBar"><h2>セッション（1回分の遊び）</h2>
 <div class="row"><select id="sessionSel" style="flex:1"></select>
-<button id="newSession">新規</button><button class="ghost" id="dupSession">複製</button><button class="danger" id="delSession">削除</button></div></section>
+<button id="newSession">新規</button><button class="ghost" id="dupSession">複製</button><button class="danger" id="delSession">削除</button></div><small class="hint">保存した回（セッション）を切り替える欄です。「新規」は空の回を追加、「複製」は今の回をコピー、「削除」は今の回を消します。</small></section>
 
-<section class="card"><h2>セッション概要</h2>
-<div class="grid"><div><label>タイトル</label><input id="title"></div>
-<div><label>開催日</label><input id="date" placeholder="例：12/25 21:00"></div></div>
-<label>このセッションのゴール</label><input id="goal" placeholder="例：嵐の夜明けまでに灯台へ火を戻す">
+<section class="card"><h2>セッション概要（この回のまとめ）</h2>
+<div class="grid"><div><label>タイトル</label><input id="title" placeholder="例：霧の港町と消えた灯台守"><small class="hint no-print">この回の名前です。例のように物語の題名でも、「12/25の回」のような日付でもOKです。</small></div>
+<div><label>開催日</label><input id="date" placeholder="例：12/25 21:00"><small class="hint no-print">集まる日時です。例：12/25 21:00。空欄のままでも使えます。</small></div></div>
+<label>この回（セッション）の目標（ゴール）</label><input id="goal" placeholder="例：灯台守の行方を追い、嵐の夜明けまでに灯台へ火を戻す"><small class="hint no-print">この回で達成したいことです。例：夜明けまでに灯台へ火を戻す。</small>
+<p class="note" id="exampleNote" style="display:none"></p>
 <div class="kpis" id="kpis" style="margin-top:14px"></div>
 <div class="bar" style="margin-top:12px"><i id="barFill"></i></div>
 <p id="nextScene"></p><div class="warn" id="clueWarn" style="display:none"></div>
-<div class="row no-print"><button class="ghost" id="loadSample">架空サンプルを読み込む</button>
-<button class="danger" id="clearAll">このセッションを空にする</button></div></section>
+<p class="hint no-print">「残り目安」は、まだ終わっていない場面の目安時間を足したものです（場面にチェックを入れると減ります）。緑のバーは終わった場面の割合、「次の場面」はチェックが付いていない最初の場面です。警告は、「重要」にした手がかりをまだ参加者に見せていないときに出ます。</p>
+<div class="row no-print"><button class="ghost" id="loadSample">架空の例（サンプル）を全部読み込む</button>
+<button class="danger" id="clearAll">この回（セッション）を空にする</button></div></section>
 
-<section class="card"><h2>場面カード</h2><div id="scenes"></div>
-<div class="grid no-print"><div><label>場面名</label><input id="scTitle" placeholder="例：灯台守の小屋を調べる"></div>
-<div><label>場所</label><input id="scPlace"></div>
-<div><label>目的・出す情報</label><input id="scPurpose"></div>
-<div><label>目安（分）</label><input id="scMinutes" type="number" min="0" value="30"></div></div>
+<section class="card"><h2>場面カード</h2><p class="hint no-print">終わった場面に左のチェックを入れると、上の「残り目安」と「次の場面」が自動で更新されます。</p><div id="scenes"></div>
+<div class="grid no-print"><div><label>場面名</label><input id="scTitle" placeholder="例：灯台守の小屋を調べる"><small class="hint no-print">これから起きる場面の名前です。例：酒場で依頼を受ける。「場面を追加」を押すと上のリストに入ります。</small></div>
+<div><label>場所</label><input id="scPlace" placeholder="例：岬の小屋"><small class="hint no-print">その場面の場所です。例：酒場「錨亭」、岬の小屋。</small></div>
+<div><label>目的・出す情報</label><input id="scPurpose" placeholder="例：手がかり2つを出す"><small class="hint no-print">その場面で参加者に伝えたいことです。例：依頼の内容と報酬を伝える。</small></div>
+<div><label>目安（分）</label><input id="scMinutes" type="number" min="0" placeholder="例：30（空欄なら30分）"><small class="hint no-print">その場面にかかる予想時間（分）です。例：30。上の「残り目安」の計算に使います。</small></div></div>
 <div class="row no-print"><button id="addScene">場面を追加</button></div></section>
 
-<section class="card"><h2>手がかり開示チェック</h2><div id="clues"></div>
-<div class="grid no-print"><div><label>手がかり</label><input id="clText"></div>
-<div><label>出す場面</label><input id="clScene"></div></div>
-<label class="no-print"><input type="checkbox" id="clImportant" style="width:auto"> 重要な手がかり（出し忘れ警告の対象）</label>
+<section class="card"><h2>手がかりを見せたかチェック（開示チェック）</h2><p class="hint no-print">参加者に見せたら左のチェックを入れます。「重要」の手がかりが残っていると、上の概要に警告が出ます。</p><div id="clues"></div>
+<div class="grid no-print"><div><label>手がかり</label><input id="clText" placeholder="例：小屋の机に、濡れた海図と新しいロウソク"><small class="hint no-print">参加者に見せる情報そのものです。例：机の上に濡れた海図がある。</small></div>
+<div><label>出す場面</label><input id="clScene" placeholder="例：灯台守の小屋を調べる"><small class="hint no-print">どの場面で見せるかです。例：小屋を調べる場面。場面名とそろえると探しやすくなります。</small></div></div>
+<label class="no-print"><input type="checkbox" id="clImportant" style="width:auto"> 重要な手がかり（出し忘れ警告の対象）</label><small class="hint no-print">物語に欠かせない手がかりならチェックしてください。例：犯人につながる海図。見せ忘れると上の概要で警告が出ます。</small>
 <div class="row no-print"><button id="addClue">手がかりを追加</button></div></section>
 
-<section class="card"><h2>NPCメモ</h2><div id="npcs"></div>
-<div class="grid no-print"><div><label>名前</label><input id="npcName"></div>
-<div><label>役割</label><input id="npcRole" placeholder="依頼人／目撃者など"></div>
-<div><label>態度</label><input id="npcAttitude"></div>
-<div><label>秘密・隠し事</label><input id="npcSecret"></div></div>
-<div class="row no-print"><button id="addNpc">NPCを追加</button></div></section>
+<section class="card"><h2>NPCメモ（登場人物メモ）</h2><p class="hint no-print">進行役が演じる登場人物のメモです。「秘密」は参加者に見せない情報として書いてください。</p><div id="npcs"></div>
+<div class="grid no-print"><div><label>名前</label><input id="npcName" placeholder="例：マレア（酒場の主人）"><small class="hint no-print">進行役が演じる登場人物の名前です。例：マレア（酒場の主人）。</small></div>
+<div><label>役割</label><input id="npcRole" placeholder="例：依頼人／目撃者など"><small class="hint no-print">物語での立場です。例：依頼人、目撃者、店主。</small></div>
+<div><label>態度</label><input id="npcAttitude" placeholder="例：協力的"><small class="hint no-print">参加者への接し方です。例：協力的、警戒している、おびえている。</small></div>
+<div><label>秘密・隠し事</label><input id="npcSecret" placeholder="例：灯台守に昔の借りがある"><small class="hint no-print">参加者にはまだ言わないことです。例：灯台守に昔の借りがある。</small></div></div>
+<div class="row no-print"><button id="addNpc">登場人物（NPC）を追加</button></div></section>
 
-<section class="card"><h2>ハンドアウト</h2><div id="handouts"></div>
-<div class="grid no-print"><div><label>タイトル</label><input id="hoTitle"></div>
-<div><label>渡す相手・タイミング</label><input id="hoRecipient"></div></div>
-<div class="row no-print"><button id="addHo">ハンドアウトを追加</button></div></section>
+<section class="card"><h2>ハンドアウト（参加者に配る資料）</h2><p class="hint no-print">資料を渡したら左のチェックを入れます。誰に渡すかは各行の下に表示されます。</p><div id="handouts"></div>
+<div class="grid no-print"><div><label>タイトル</label><input id="hoTitle" placeholder="例：依頼の手紙"><small class="hint no-print">配る資料の名前です。例：依頼の手紙、濡れた海図の写し。</small></div>
+<div><label>渡す相手・タイミング</label><input id="hoRecipient" placeholder="例：全員／小屋を調べた人"><small class="hint no-print">誰に・いつ渡すかです。例：全員に最初に／小屋を調べた人にその場で。</small></div></div>
+<div class="row no-print"><button id="addHo">配る資料（ハンドアウト）を追加</button></div></section>
 
-<section class="card"><h2>行動順・HP</h2><div id="order"></div>
-<div class="grid no-print"><div><label>名前</label><input id="ordName"></div>
-<div><label>先制値</label><input id="ordInit" type="number" value="10"></div>
-<div><label>HP（最大）</label><input id="ordHp" type="number" value="10"></div></div>
+<section class="card"><h2>行動順（誰から動くか）・HP（体力）</h2><p class="hint no-print">行動順の数（先制）が大きい順に自動で並びます。HP（体力）は右のボタンで1ずつ増減できます。</p><div id="order"></div>
+<div class="grid no-print"><div><label>名前</label><input id="ordName" placeholder="例：PC1（参加者のキャラクター）"><small class="hint no-print">動く順番に入れる人や敵の名前です。例：PC1（参加者）、洞窟の番人。</small></div>
+<div><label>先制値（行動順を決める数・大きい人から動きます）</label><input id="ordInit" type="number" placeholder="例：10（空欄なら10）"><small class="hint no-print">順番を決める数です。大きい人から上に並びます。例：15の人は10の人より先に動きます。</small></div>
+<div><label>HP（体力・最大）</label><input id="ordHp" type="number" placeholder="例：10（空欄なら10）"><small class="hint no-print">体力の最大値です。例：20。あとで右のHP-1／HP+1ボタンで増減できます。</small></div></div>
 <div class="row no-print"><button id="addOrder">追加</button></div></section>
 
-<section class="card"><h2>任意カウンター</h2><div id="counters"></div>
-<div class="grid no-print"><div><label>名前</label><input id="cntName" placeholder="例：嵐までの残り時間"></div>
-<div><label>初期値</label><input id="cntValue" type="number" value="0"></div></div>
+<section class="card"><h2>任意カウンター（数を数えるメモ）</h2><p class="hint no-print">残り時間や燃料など、増えたり減ったりする数を右のボタンで記録します。</p><div id="counters"></div>
+<div class="grid no-print"><div><label>名前</label><input id="cntName" placeholder="例：嵐までの残り時間"><small class="hint no-print">数えたいものの名前です。例：嵐までの残り時間、灯台の燃料。</small></div>
+<div><label>初期値</label><input id="cntValue" type="number" placeholder="例：0（空欄なら0）"><small class="hint no-print">最初の数です。例：6。あとで右の-1／+1ボタンで増減できます。</small></div></div>
 <div class="row no-print"><button id="addCounter">カウンターを追加</button></div></section>
 
 <section class="card no-print"><h2>タイマー</h2><div class="timer" id="timer">00:00</div>
 <div class="row" style="justify-content:center"><button id="timerStart">開始</button>
-<button class="ghost" id="timerStop">停止</button><button class="ghost" id="timerReset">リセット</button></div></section>
+<button class="ghost" id="timerStop">停止</button><button class="ghost" id="timerReset">リセット</button></div><small class="hint">「開始」で経過時間を数えます。例：目安30分の場面に実際は何分かかったか測るときに使います。</small></section>
 
-<section class="card"><h2>セッション記録</h2>
-<label>終わった後のメモ（次回への引き継ぎ、PLの反応、残した伏線）</label>
-<textarea id="log" rows="6"></textarea></section>
+<section class="card"><h2>セッション記録（終わった後のメモ）</h2>
+<label>終わった後のメモ（次回への引き継ぎ、参加者（PL）の反応、残した伏線＝あとで回収する仕掛け）</label>
+<textarea id="log" rows="6" placeholder="例：参加者（PC）が漁師トビを疑っている。次回は洞窟入口の跡から再開。伏線（あとで回収する仕掛け）：海図のロウソクは未回収。"></textarea><small class="hint no-print">終わった後に書く引き継ぎメモです。例：次回は洞窟入口から再開。参加者はトビを疑っている。</small></section>
 
-<section class="card no-print" id="ioCard"><h2>印刷シート・入出力（有料版）</h2>
+<section class="card no-print" id="ioCard"><h2>印刷シート・データの出し入れ（有料版）</h2>
 <div class="row"><button id="printSheets">印刷シートを開く</button>
 <button class="ghost" id="exportJson">JSON書き出し</button>
 <button class="ghost" id="exportCsv">CSV書き出し</button></div>
-<label>JSON読み込み</label><input type="file" id="importFile" accept=".json,application/json">
-<p class="note">印刷では準備・場面・手がかり・NPC・行動順・記録がシートとして出ます。</p></section>
+<label>保存したデータ（JSON）の読み込み</label><input type="file" id="importFile" accept=".json,application/json"><small class="hint no-print">前に「JSON書き出し」で保存したファイルを選びます。選ぶと今の内容と置き換わります（例：別のパソコンへ移すとき）。</small>
+<p class="note">印刷では準備・場面・手がかり・登場人物（NPC）・行動順・記録がシートとして出ます。JSONはまるごと保存・復元用、CSVは表計算アプリで開ける表のファイルです。</p></section>
 
 <section class="card no-print" id="freeNote"><h2>無料版について</h2>
-<p>無料版は1セッション、場面10件・手がかり20件まで実際に進行に使えます。複数セッション保存、印刷シート一式、JSON/CSV入出力は有料版（1,280円・買い切り、月額なし）です。</p></section>
+<p>無料版は1回分（1セッション）、場面10件・手がかり20件まで実際に進行に使えます。複数回分（複数セッション）の保存、印刷シート一式、データの出し入れ（JSON/CSV）は有料版（1,280円・買い切り、月額なし）です。</p></section>
 
-<p class="note">特定のTRPGシステムのルールやシナリオ本文は含みません。サンプルは架空です。頒布価格の実験室</p>
+<p class="note">TRPG（みんなで物語を進めるゲーム）の特定のルールや、シナリオ（物語の台本）の本文は含みません。例（サンプル）は架空です。頒布価格の実験室</p>
 </main>
 <script>window.__PLAN__="paid";</script>
 <script>// TRPG GMセッション進行キット core (pure logic, testable)
@@ -232,7 +244,7 @@ label{font-size:14px;font-weight:700}
 
   function emptySession(title) {
     return {
-      id: uid('session'), title: str(title, '新しいセッション'), date: '', goal: '',
+      id: uid('session'), title: str(title, ''), date: '', goal: '',
       scenes: [], clues: [], npcs: [], handouts: [], order: [], counters: [], log: ''
     };
   }
@@ -245,7 +257,7 @@ label{font-size:14px;font-weight:700}
       { id: uid('sc'), title: '灯台守の小屋を調べる', place: '岬の小屋', purpose: '手がかり2つを出す', minutes: 30, done: false },
       { id: uid('sc'), title: '漁師たちへの聞き込み', place: '魚市場', purpose: '目撃証言と噂を分ける', minutes: 25, done: false },
       { id: uid('sc'), title: '干潟の洞窟へ', place: '干潮の洞窟', purpose: '危険な探索と救出', minutes: 45, done: false },
-      { id: uid('sc'), title: '嵐の中で灯台へ', place: '灯台', purpose: 'クライマックスと結末', minutes: 40, done: false }
+      { id: uid('sc'), title: '嵐の中で灯台へ', place: '灯台', purpose: '山場（クライマックス）と結末', minutes: 40, done: false }
     ];
     s.clues = [
       { id: uid('cl'), text: '小屋の机に、濡れた海図と新しいロウソク', scene: '灯台守の小屋を調べる', disclosed: false, important: true },
@@ -262,8 +274,8 @@ label{font-size:14px;font-weight:700}
       { id: uid('ho'), title: '濡れた海図の写し', recipient: '小屋を調べた人', given: false }
     ];
     s.order = [
-      { id: uid('ord'), name: 'PC1', init: 15, hp: 20, maxHp: 20 },
-      { id: uid('ord'), name: 'PC2', init: 12, hp: 16, maxHp: 16 },
+      { id: uid('ord'), name: 'PC1（参加者）', init: 15, hp: 20, maxHp: 20 },
+      { id: uid('ord'), name: 'PC2（参加者）', init: 12, hp: 16, maxHp: 16 },
       { id: uid('ord'), name: '洞窟の番人', init: 10, hp: 24, maxHp: 24 }
     ];
     s.counters = [
@@ -276,7 +288,7 @@ label{font-size:14px;font-weight:700}
 
   function normalizeSession(raw) {
     const r = (raw && typeof raw === 'object') ? raw : {};
-    const s = emptySession(str(r.title, '新しいセッション'));
+    const s = emptySession(str(r.title, ''));
     s.id = str(r.id, s.id); s.date = str(r.date); s.goal = str(r.goal); s.log = str(r.log);
     s.scenes = arr(r.scenes).map(x => ({ id: str(x.id, uid('sc')), title: str(x.title), place: str(x.place), purpose: str(x.purpose), minutes: Math.max(0, num(x.minutes)), done: bool(x.done) }));
     s.clues = arr(r.clues).map(x => ({ id: str(x.id, uid('cl')), text: str(x.text), scene: str(x.scene), disclosed: bool(x.disclosed), important: bool(x.important) }));
@@ -291,7 +303,8 @@ label{font-size:14px;font-weight:700}
     const lim = LIMITS[plan] || LIMITS.free;
     const r = (raw && typeof raw === 'object') ? raw : {};
     let sessions = arr(r.sessions).map(normalizeSession).slice(0, lim.sessions);
-    if (!sessions.length) sessions = [sampleSession()];
+    // 初期表示は空欄。サンプルは実データではなく、画面側の「例」表示専用。
+    if (!sessions.length) sessions = [emptySession()];
     let activeId = str(r.activeId);
     if (!sessions.some(s => s.id === activeId)) activeId = sessions[0].id;
     return { version: 1, sessions, activeId };
@@ -354,11 +367,11 @@ label{font-size:14px;font-weight:700}
   function sessionToCsv(session) {
     const rows = [['種別', '名前・内容', '場所・場面・相手', 'メモ', '状態']];
     arr(session.scenes).forEach(s => rows.push(['場面', s.title, s.place, s.purpose + '（目安' + s.minutes + '分）', s.done ? '完了' : '未了']));
-    arr(session.clues).forEach(c => rows.push(['手がかり', c.text, c.scene, c.important ? '重要' : '', c.disclosed ? '開示済' : '未開示']));
-    arr(session.npcs).forEach(n => rows.push(['NPC', n.name, n.role, '態度:' + n.attitude + ' 秘密:' + n.secret, '']));
-    arr(session.handouts).forEach(h => rows.push(['ハンドアウト', h.title, h.recipient, '', h.given ? '配布済' : '未配布']));
-    sortOrder(session.order).forEach(o => rows.push(['行動順', o.name, '先制' + o.init, 'HP ' + o.hp + '/' + o.maxHp, hpState(o)]));
-    arr(session.counters).forEach(c => rows.push(['カウンター', c.name, '', String(c.value), '']));
+    arr(session.clues).forEach(c => rows.push(['手がかり', c.text, c.scene, c.important ? '重要' : '', c.disclosed ? '見せた' : 'まだ見せていない']));
+    arr(session.npcs).forEach(n => rows.push(['NPC（登場人物）', n.name, n.role, '態度:' + n.attitude + ' 秘密:' + n.secret, '']));
+    arr(session.handouts).forEach(h => rows.push(['ハンドアウト（配る資料）', h.title, h.recipient, '', h.given ? '配った' : 'まだ配っていない']));
+    sortOrder(session.order).forEach(o => rows.push(['行動順', o.name, '先制（行動順の数）' + o.init, 'HP（体力） ' + o.hp + '/' + o.maxHp, hpState(o)]));
+    arr(session.counters).forEach(c => rows.push(['カウンター（数を数えるメモ）', c.name, '', String(c.value), '']));
     if (session.log) rows.push(['記録', session.log, '', '', '']);
     return rows.map(r => r.map(csvCell).join(',')).join('\r\n');
   }
@@ -369,7 +382,7 @@ label{font-size:14px;font-weight:700}
   function importJson(text, plan) {
     let parsed;
     try { parsed = JSON.parse(text); } catch (e) { throw new Error('JSONとして読み取れませんでした'); }
-    if (!parsed || !Array.isArray(parsed.sessions) || !parsed.sessions.length) throw new Error('セッションデータが見つかりません');
+    if (!parsed || !Array.isArray(parsed.sessions) || !parsed.sessions.length) throw new Error('保存データ（セッション）が見つかりません');
     return normalizeState(parsed, plan);
   }
 
@@ -390,13 +403,25 @@ label{font-size:14px;font-weight:700}
   catch (e) { state = C.normalizeState(null, PLAN); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const cur = () => state.sessions.find(s => s.id === state.activeId) || state.sessions[0];
+  // 「例」表示専用のサンプル。実データ(state)には入れないので、保存・書き出し・印刷には出ない。
+  // 空の項目だけ例をうっすら表示し、入力・追加したらその項目は自分の内容に切り替わる。
+  // 例のチェック/ボタンを触ったら、その項目だけを自分のデータとして引き継いでから操作を適用する。
+  const SAMPLE = C.sampleSession();
+  const KINDS = ['scenes', 'clues', 'npcs', 'handouts', 'order', 'counters'];
+  const view = (s, kind) => s[kind].length ? { items: s[kind], ghost: false } : { items: SAMPLE[kind], ghost: true };
+  const gCls = (g) => g ? ' ghost-example' : '';
+  const gTag = (g) => g ? '<span class="tag ex">例</span> ' : '';
+  function materialize(kind) {
+    const s = cur();
+    if (kind && KINDS.includes(kind) && !s[kind].length) s[kind] = JSON.parse(JSON.stringify(SAMPLE[kind]));
+  }
 
   // timer
   let timerSec = 0, timerId = null;
   function renderTimer() { $('timer').textContent = C.formatClock(timerSec); }
 
   function limitMsg(kind) {
-    alert('無料版ではここまでです（上限に達しました）。有料版では複数セッション・印刷シート・入出力が使えます。');
+    alert('無料版ではここまでです（上限に達しました）。有料版では複数回分（複数セッション）の保存・印刷シート・データの出し入れが使えます。');
   }
   function addItem(kind, item) {
     const s = cur();
@@ -409,58 +434,75 @@ label{font-size:14px;font-weight:700}
     $('planBadge').textContent = PLAN === 'paid' ? '有料版・全部入り' : '無料版';
     // session bar
     const sel = $('sessionSel');
-    sel.innerHTML = state.sessions.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('');
+    sel.innerHTML = state.sessions.map((x, i) => `<option value="${esc(x.id)}" ${x.id === s.id ? 'selected' : ''}>${esc(x.title || '（タイトル未入力 ' + (i + 1) + '）')}</option>`).join('');
     $('sessionBar').style.display = PLAN === 'paid' ? '' : 'none';
     $('title').value = s.title; $('date').value = s.date; $('goal').value = s.goal; $('log').value = s.log;
 
-    const p = C.progress(s), cs = C.clueStats(s), hs = C.handoutStats(s), nx = C.nextScene(s);
+    // 場面・手がかり・ハンドアウトが全部空の間だけ、集計も例（残り160分・重要未開示の警告など）で表示。
+    // どれか1つでも自分のデータが入ったら、集計は自分の内容だけを数える（例は混ぜない）。
+    const derivedGhost = !s.scenes.length && !s.clues.length && !s.handouts.length;
+    const ds = derivedGhost ? SAMPLE : s;
+    const anyGhost = KINDS.some(k => !s[k].length);
+    const note = $('exampleNote');
+    note.style.display = anyGhost ? '' : 'none';
+    if (anyGhost) note.textContent = 'うっすら灰色の「例」は見本です。入力・追加すると自分の内容に切り替わります。例のチェックやボタンを触ると、その項目だけ自分のデータとして引き継いで操作できます（全部まとめて使いたいときは下の「架空サンプルを読み込む」）。';
+    const p = C.progress(ds), cs = C.clueStats(ds), hs = C.handoutStats(ds), nx = C.nextScene(ds);
+    $('kpis').className = 'kpis' + gCls(derivedGhost);
     $('kpis').innerHTML = `
       <div class="kpi"><b>${p.done}/${p.total}</b><span>場面の進行（${p.pct}%）</span></div>
-      <div class="kpi"><b>${C.remainingMinutes(s)}分</b><span>残り目安（全${C.totalMinutes(s)}分）</span></div>
-      <div class="kpi"><b>${cs.disclosed}/${cs.total}</b><span>手がかり開示</span></div>
-      <div class="kpi"><b>${hs.given}/${hs.total}</b><span>ハンドアウト配布</span></div>`;
+      <div class="kpi"><b>${C.remainingMinutes(ds)}分</b><span>残り目安（全${C.totalMinutes(ds)}分）${derivedGhost ? '・例' : ''}</span></div>
+      <div class="kpi"><b>${cs.disclosed}/${cs.total}</b><span>手がかりを見せた数</span></div>
+      <div class="kpi"><b>${hs.given}/${hs.total}</b><span>配る資料（ハンドアウト）を配った数</span></div>`;
     $('barFill').style.width = p.pct + '%';
+    $('nextScene').className = derivedGhost ? 'ghost-text' : '';
     $('nextScene').innerHTML = nx
-      ? `次の場面：<b>${esc(nx.title)}</b>${nx.place ? '（' + esc(nx.place) + '）' : ''} 目安${nx.minutes}分`
-      : (p.total ? '全場面が完了しています。おつかれさまでした。' : '場面をまだ登録していません。');
+      ? `${derivedGhost ? '（例）' : ''}次の場面：<b>${esc(nx.title)}</b>${nx.place ? '（' + esc(nx.place) + '）' : ''} 目安${nx.minutes}分`
+      : (p.total ? '全場面が完了しています。おつかれさまでした。' : '場面をまだ登録していません。下の「場面カード」から追加してください。');
+    $('clueWarn').className = 'warn' + gCls(derivedGhost);
     $('clueWarn').style.display = cs.importantHidden ? '' : 'none';
-    if (cs.importantHidden) $('clueWarn').textContent = `⚠ 重要な手がかりがあと${cs.importantHidden}件、未開示のままです。出す場面を決めておきましょう。`;
+    if (cs.importantHidden) $('clueWarn').textContent = `${derivedGhost ? '（例）' : ''}⚠ 重要な手がかりがあと${cs.importantHidden}件、まだ参加者に見せていないままです。出す場面を決めておきましょう。`;
 
-    $('scenes').innerHTML = s.scenes.map((x, i) => `
-      <div class="item ${x.done ? 'done' : ''}"><input type="checkbox" data-act="scene-done" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} style="width:auto;margin-top:4px">
-      <div class="grow"><span class="t"><b>${i + 1}. ${esc(x.title)}</b></span>
+    const vScenes = view(s, 'scenes');
+    $('scenes').innerHTML = vScenes.items.map((x, i) => `
+      <div class="item ${x.done ? 'done' : ''}${gCls(vScenes.ghost)}"><input type="checkbox" data-act="scene-done" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t">${gTag(vScenes.ghost)}<b>${i + 1}. ${esc(x.title)}</b></span>
       <small>${esc(x.place)}／目安${x.minutes}分${x.purpose ? '／' + esc(x.purpose) : ''}</small></div>
       <button class="ghost" data-act="up" data-kind="scenes" data-id="${esc(x.id)}">↑</button>
-      <button class="danger" data-act="del" data-kind="scenes" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">場面はまだありません。下の欄に場面名と目安時間を入れて「場面を追加」を押してください。迷ったら上の「架空サンプルを読み込む」からどうぞ。</p>';
+      <button class="danger" data-act="del" data-kind="scenes" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
-    $('clues').innerHTML = s.clues.map(x => `
-      <div class="item ${x.disclosed ? 'done' : ''}"><input type="checkbox" data-act="clue-open" data-id="${esc(x.id)}" ${x.disclosed ? 'checked' : ''} style="width:auto;margin-top:4px">
-      <div class="grow"><span class="t">${esc(x.text)}</span> ${x.important ? '<span class="tag imp">重要</span>' : ''}
-      <small>出す場面：${esc(x.scene || '未定')}／${x.disclosed ? '開示済' : '未開示'}</small></div>
-      <button class="danger" data-act="del" data-kind="clues" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">手がかりはまだありません。出す場面と一緒に登録すると、重要手がかりの出し忘れを警告できます。</p>';
+    const vClues = view(s, 'clues');
+    $('clues').innerHTML = vClues.items.map(x => `
+      <div class="item ${x.disclosed ? 'done' : ''}${gCls(vClues.ghost)}"><input type="checkbox" data-act="clue-open" data-id="${esc(x.id)}" ${x.disclosed ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t">${gTag(vClues.ghost)}${esc(x.text)}</span> ${x.important ? '<span class="tag imp">重要</span>' : ''}
+      <small>出す場面：${esc(x.scene || '未定')}／${x.disclosed ? '見せた' : 'まだ見せていない'}</small></div>
+      <button class="danger" data-act="del" data-kind="clues" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
-    $('npcs').innerHTML = s.npcs.map(x => `
-      <div class="item"><div class="grow"><b>${esc(x.name)}</b> <span class="tag">${esc(x.role)}</span>
+    const vNpcs = view(s, 'npcs');
+    $('npcs').innerHTML = vNpcs.items.map(x => `
+      <div class="item${gCls(vNpcs.ghost)}"><div class="grow">${gTag(vNpcs.ghost)}<b>${esc(x.name)}</b> <span class="tag">${esc(x.role)}</span>
       <small>態度：${esc(x.attitude)}／秘密：${esc(x.secret)}</small></div>
-      <button class="danger" data-act="del" data-kind="npcs" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+      <button class="danger" data-act="del" data-kind="npcs" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
-    $('handouts').innerHTML = s.handouts.map(x => `
-      <div class="item ${x.given ? 'done' : ''}"><input type="checkbox" data-act="ho-given" data-id="${esc(x.id)}" ${x.given ? 'checked' : ''} style="width:auto;margin-top:4px">
-      <div class="grow"><span class="t">${esc(x.title)}</span><small>渡す相手：${esc(x.recipient)}／${x.given ? '配布済' : '未配布'}</small></div>
-      <button class="danger" data-act="del" data-kind="handouts" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+    const vHo = view(s, 'handouts');
+    $('handouts').innerHTML = vHo.items.map(x => `
+      <div class="item ${x.given ? 'done' : ''}${gCls(vHo.ghost)}"><input type="checkbox" data-act="ho-given" data-id="${esc(x.id)}" ${x.given ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t">${gTag(vHo.ghost)}${esc(x.title)}</span><small>渡す相手：${esc(x.recipient)}／${x.given ? '配った' : 'まだ配っていない'}</small></div>
+      <button class="danger" data-act="del" data-kind="handouts" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
-    $('order').innerHTML = C.sortOrder(s.order).map(x => `
-      <div class="item"><div class="grow"><b>${esc(x.name)}</b> <small style="display:inline">先制 ${x.init}</small>
+    const vOrder = view(s, 'order');
+    $('order').innerHTML = C.sortOrder(vOrder.items).map(x => `
+      <div class="item${gCls(vOrder.ghost)}"><div class="grow">${gTag(vOrder.ghost)}<b>${esc(x.name)}</b> <small style="display:inline">行動順の数（先制）${x.init}</small>
       <small>HP <span class="hp-${C.hpState(x)}">${x.hp} / ${x.maxHp}</span></small></div>
       <button class="ghost" data-act="hp" data-id="${esc(x.id)}" data-d="-1">HP-1</button>
       <button class="ghost" data-act="hp" data-id="${esc(x.id)}" data-d="1">HP+1</button>
-      <button class="danger" data-act="del" data-kind="order" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+      <button class="danger" data-act="del" data-kind="order" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
-    $('counters').innerHTML = s.counters.map(x => `
-      <div class="item"><div class="grow"><b>${esc(x.name)}</b>：${x.value}</div>
+    const vCnt = view(s, 'counters');
+    $('counters').innerHTML = vCnt.items.map(x => `
+      <div class="item${gCls(vCnt.ghost)}"><div class="grow">${gTag(vCnt.ghost)}<b>${esc(x.name)}</b>：${x.value}</div>
       <button class="ghost" data-act="cnt" data-id="${esc(x.id)}" data-d="-1">-1</button>
       <button class="ghost" data-act="cnt" data-id="${esc(x.id)}" data-d="1">+1</button>
-      <button class="danger" data-act="del" data-kind="counters" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+      <button class="danger" data-act="del" data-kind="counters" data-id="${esc(x.id)}">削除</button></div>`).join('');
 
     $('ioCard').style.display = PLAN === 'paid' ? '' : 'none';
     $('freeNote').style.display = PLAN === 'paid' ? 'none' : '';
@@ -469,7 +511,9 @@ label{font-size:14px;font-weight:700}
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
-    const s = cur(), act = b.dataset.act, id = b.dataset.id;
+    const act = b.dataset.act, id = b.dataset.id;
+    materialize(b.dataset.kind || (act === 'hp' ? 'order' : act === 'cnt' ? 'counters' : null));
+    const s = cur();
     if (act === 'del') { s[b.dataset.kind] = s[b.dataset.kind].filter(x => x.id !== id); }
     if (act === 'up') { const a = s[b.dataset.kind], i = a.findIndex(x => x.id === id); if (i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]]; }
     if (act === 'hp') { const o = s.order.find(x => x.id === id); if (o) o.hp += Number(b.dataset.d); }
@@ -479,6 +523,7 @@ label{font-size:14px;font-weight:700}
   document.addEventListener('change', (e) => {
     const b = e.target.closest('[data-act]'); const s = cur();
     if (b) {
+      materialize({ 'scene-done': 'scenes', 'clue-open': 'clues', 'ho-given': 'handouts' }[b.dataset.act]);
       const id = b.dataset.id;
       if (b.dataset.act === 'scene-done') { const x = s.scenes.find(v => v.id === id); if (x) x.done = b.checked; }
       if (b.dataset.act === 'clue-open') { const x = s.clues.find(v => v.id === id); if (x) x.disclosed = b.checked; }
@@ -491,7 +536,7 @@ label{font-size:14px;font-weight:700}
   ['title', 'date', 'goal', 'log'].forEach(id => $(id).addEventListener('input', () => { cur()[id] = $(id).value; save(); if (id === 'title') render(); }));
 
   $('addScene').onclick = () => { if (!$('scTitle').value.trim()) return alert('場面名を入れてください');
-    if (addItem('scenes', { id: C.uid('sc'), title: $('scTitle').value.trim(), place: $('scPlace').value.trim(), purpose: $('scPurpose').value.trim(), minutes: Math.max(0, Number($('scMinutes').value) || 0), done: false })) { $('scTitle').value = $('scPlace').value = $('scPurpose').value = ''; } };
+    if (addItem('scenes', { id: C.uid('sc'), title: $('scTitle').value.trim(), place: $('scPlace').value.trim(), purpose: $('scPurpose').value.trim(), minutes: $('scMinutes').value.trim() === '' ? 30 : Math.max(0, Number($('scMinutes').value) || 0), done: false })) { $('scTitle').value = $('scPlace').value = $('scPurpose').value = ''; } };
   $('addClue').onclick = () => { if (!$('clText').value.trim()) return alert('手がかりを入れてください');
     if (addItem('clues', { id: C.uid('cl'), text: $('clText').value.trim(), scene: $('clScene').value.trim(), disclosed: false, important: $('clImportant').checked })) { $('clText').value = $('clScene').value = ''; $('clImportant').checked = false; } };
   $('addNpc').onclick = () => { if (!$('npcName').value.trim()) return alert('名前を入れてください');
@@ -499,8 +544,8 @@ label{font-size:14px;font-weight:700}
   $('addHo').onclick = () => { if (!$('hoTitle').value.trim()) return alert('タイトルを入れてください');
     if (addItem('handouts', { id: C.uid('ho'), title: $('hoTitle').value.trim(), recipient: $('hoRecipient').value.trim(), given: false })) { $('hoTitle').value = $('hoRecipient').value = ''; } };
   $('addOrder').onclick = () => { if (!$('ordName').value.trim()) return alert('名前を入れてください');
-    const hp = Number($('ordHp').value) || 0;
-    if (addItem('order', { id: C.uid('ord'), name: $('ordName').value.trim(), init: Number($('ordInit').value) || 0, hp, maxHp: hp })) { $('ordName').value = ''; } };
+    const hp = $('ordHp').value.trim() === '' ? 10 : (Number($('ordHp').value) || 0);
+    if (addItem('order', { id: C.uid('ord'), name: $('ordName').value.trim(), init: $('ordInit').value.trim() === '' ? 10 : (Number($('ordInit').value) || 0), hp, maxHp: hp })) { $('ordName').value = ''; } };
   $('addCounter').onclick = () => { if (!$('cntName').value.trim()) return alert('名前を入れてください');
     if (addItem('counters', { id: C.uid('cnt'), name: $('cntName').value.trim(), value: Number($('cntValue').value) || 0 })) { $('cntName').value = ''; } };
 
@@ -508,21 +553,21 @@ label{font-size:14px;font-weight:700}
   $('timerStop').onclick = () => { clearInterval(timerId); timerId = null; };
   $('timerReset').onclick = () => { timerSec = 0; renderTimer(); };
 
-  $('loadSample').onclick = () => { if (!confirm('サンプルセッションで置き換えますか？今の内容は消えます。')) return;
+  $('loadSample').onclick = () => { if (!confirm('例（サンプル）の回で置き換えますか？今の内容は消えます。')) return;
     const smp = C.sampleSession(); const i = state.sessions.findIndex(s => s.id === state.activeId);
     state.sessions[i] = smp; state.activeId = smp.id; save(); render(); };
-  $('clearAll').onclick = () => { if (!confirm('このセッションの内容を全部消しますか？')) return;
+  $('clearAll').onclick = () => { if (!confirm('この回（セッション）の内容を全部消しますか？消すと例の表示に戻ります。')) return;
     const s = C.emptySession(); const i = state.sessions.findIndex(x => x.id === state.activeId);
     state.sessions[i] = s; state.activeId = s.id; save(); render(); };
 
   if (PLAN === 'paid') {
-    $('newSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('セッション数の上限です');
+    $('newSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('保存できる回数（セッション数）の上限です');
       const s = C.emptySession(); state.sessions.push(s); state.activeId = s.id; save(); render(); };
-    $('dupSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('セッション数の上限です');
-      const copy = C.normalizeSession(JSON.parse(JSON.stringify(cur()))); copy.id = C.uid('session'); copy.title += '（コピー）';
+    $('dupSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('保存できる回数（セッション数）の上限です');
+      const copy = C.normalizeSession(JSON.parse(JSON.stringify(cur()))); copy.id = C.uid('session'); if (copy.title) copy.title += '（コピー）';
       state.sessions.push(copy); state.activeId = copy.id; save(); render(); };
     $('delSession').onclick = () => { if (state.sessions.length <= 1) return alert('最後の1件は削除できません');
-      if (!confirm('このセッションを削除しますか？')) return;
+      if (!confirm('この回（セッション）を削除しますか？')) return;
       state.sessions = state.sessions.filter(s => s.id !== state.activeId); state.activeId = state.sessions[0].id; save(); render(); };
     const download = (name, text, type) => { const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };

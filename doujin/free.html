@@ -230,16 +230,21 @@ label span{font-size:12.5px;line-height:1.5}
   .actions button{flex:1 1 44%}
   section{padding:22px 15px 16px}
 }
+
+/* 空欄＋例placeholder・入力欄の下の一言説明・結果の一言 */
+input::placeholder{color:#9aa3b2;opacity:1;font-weight:500}
+label .field-help{display:block;color:var(--muted);font-weight:500;font-size:12.5px;line-height:1.5;margin-top:5px}
+.kpi .kpi-note{display:block;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.5;margin-top:4px}
+.kpi.hero-kpi .kpi-note{color:#ffe9b8}
 </style>
 </head>
 <body>
 <div id="howto-3steps" style="max-width:760px;margin:14px auto;padding:16px 18px;background:#fff0c2;border:2px solid #f2b705;border-radius:16px;font-size:16px;line-height:1.7;color:#17233f">
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
-① 数字を自分のものに変える（サンプルが入っています）<br>
-② 結果は自動で変わります。計算ボタンはありません<br>
-③ 入力はこの端末の中だけに保存されます。登録はいりません
+① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
+② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
+③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
 </div>
-
 <div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header>
   <div class="hero">
@@ -248,18 +253,18 @@ label span{font-size:12.5px;line-height:1.5}
       <span class="badge"><i></i>無料版 ／ オフライン動作・外部送信なし</span>
       <h1>何個作れば<br><span class="hl">赤字</span>にならない？</h1>
       <p class="hero-sub">同人グッズ発注・頒布価格シミュレーター</p>
-      <p class="hero-desc">発注数、売れ残り、販路手数料、損益分岐をまとめて試算。発注ボタンを押す前に、外れたときの損失まで見ておくための道具です。</p>
-      <div class="hero-chips"><span>1商品・見積もり2件</span><span>販路1種</span><span>損益分岐まで計算</span><span>登録不要</span></div>
+      <p class="hero-desc">発注数、売れ残り、売る場所の手数料、元が取れる個数をまとめて計算。発注ボタンを押す前に、外れたときの損失まで見ておくための道具です。</p>
+      <div class="hero-chips"><span>1商品・見積もり2件</span><span>売る場所1種</span><span>元が取れる個数まで計算</span><span>登録不要</span></div>
     </div>
     <div class="hero-card" aria-hidden="true">
       <h2>アクスタ50個プラン</h2>
       <div class="hero-kpis">
         <div><b>50個</b><span>発注数</span></div>
-        <div><b>47個</b><span>販売可能数</span></div>
-        <div><b>25個</b><span>損益分岐</span></div>
+        <div><b>47個</b><span>売れる個数</span></div>
+        <div><b>25個</b><span>元が取れる個数</span></div>
       </div>
       <div class="hero-bar"><i></i><b>25個売れれば初期費用を回収</b></div>
-      <p class="hero-loss">悲観シナリオ：14個販売で −10,140円（損失）</p>
+      <p class="hero-loss">「あまり売れなかったら」：14個販売で −10,140円（損失）</p>
       <div class="hero-goods">
 <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="44" rx="10" fill="#bfe9e1" stroke="#0b7c70" stroke-width="3"/><circle cx="32" cy="25" r="9" fill="#fff" stroke="#0b7c70" stroke-width="3"/><rect x="20" y="50" width="24" height="7" rx="3" fill="#0b7c70"/></svg>
 <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="5" fill="#ff8a5c" stroke="#d94a38" stroke-width="3"/><line x1="21" y1="8" x2="21" y2="56" stroke="#fff" stroke-width="3"/><line x1="29" y1="22" x2="44" y2="22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="29" y1="33" x2="44" y2="33" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="29" y1="44" x2="38" y2="44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
@@ -271,14 +276,14 @@ label span{font-size:12.5px;line-height:1.5}
   <ol>
     <li><a href="#step1"><span class="n">1</span>商品と価格</a></li>
     <li><a href="#step2"><span class="n">2</span>発注見積もり</a></li>
-    <li><a href="#step3"><span class="n">3</span>販路と手数料</a></li>
-    <li><a href="#step4"><span class="n">4</span>シナリオ</a></li>
+    <li><a href="#step3"><span class="n">3</span>売る場所と手数料</a></li>
+    <li><a href="#step4"><span class="n">4</span>売れ方の予想</a></li>
     <li><a href="#results"><span class="n">5</span>結果</a></li>
   </ol>
 </nav>
 <main id="app"></main>
 <div id="print-area" aria-hidden="true"></div>
-<footer>頒布価格の実験室｜外部送信なし。入力はこのブラウザ内に保存されます。手数料は公式情報で再確認してください。税務・会計の助言ではありません。</footer>
+<footer>頒布価格の実験室｜外部送信なし。入力はこのブラウザ内に保存されます。手数料は公式情報で再確認してください。税金や会計のアドバイスではありません。</footer>
 <script>window.APP_CONFIG={edition:"free"};</script>
 <script>const DoujinCore = (() => {
   'use strict';
@@ -372,35 +377,35 @@ label span{font-size:12.5px;line-height:1.5}
     const errors = [], warnings = [];
     if (!product || typeof product !== 'object') return { errors: ['商品データがありません'], warnings };
     if (!String(product.name || '').trim()) warnings.push('商品名が空です');
-    if (num(product.price) < 0) errors.push('販売価格は0円以上にしてください');
-    if (num(product.price) === 0) warnings.push('販売価格が0円です。回収計算は通常できません');
+    if (num(product.price) < 0) errors.push('売る値段は0円以上にしてください');
+    if (num(product.price) === 0) warnings.push('売る値段が0円です。回収計算は通常できません');
     if (!Array.isArray(product.estimates) || product.estimates.length === 0) errors.push('見積もりを1件以上入れてください');
     (product.estimates || []).forEach((e, i) => {
       const label = e.label || `見積もり${i + 1}`;
       if (num(e.quantity) <= 0) errors.push(`${label}: 発注数は1以上にしてください`);
       if (num(e.unsellable) < 0) errors.push(`${label}: 販売できない個数は0以上にしてください`);
-      if (num(e.quantity) - num(e.unsellable) <= 0) errors.push(`${label}: 販売可能数が0以下です`);
+      if (num(e.quantity) - num(e.unsellable) <= 0) errors.push(`${label}: 売れる個数が0以下です`);
       ['unitCost','optionCost','supplierShipping','fixedCost','packagingCost'].forEach(k => {
         if (num(e[k]) < 0) errors.push(`${label}: 金額は0以上にしてください`);
       });
     });
-    if (!Array.isArray(product.channels) || product.channels.length === 0) errors.push('販路を1件以上入れてください');
+    if (!Array.isArray(product.channels) || product.channels.length === 0) errors.push('売る場所を1件以上入れてください');
     const mixTotal = (product.channels || []).reduce((s, ch) => s + num(ch.mix), 0);
-    if (product.channels?.length && Math.abs(mixTotal - 100) > 0.01) errors.push(`販路ミックスの合計が${mixTotal}%です。100%にしてください`);
+    if (product.channels?.length && Math.abs(mixTotal - 100) > 0.01) errors.push(`売る場所ごとの割合の合計が${mixTotal}%です。100%にしてください`);
     (product.channels || []).forEach((ch, i) => {
-      const label = ch.name || `販路${i + 1}`;
-      if (num(ch.mix) < 0 || num(ch.mix) > 100) errors.push(`${label}: ミックスは0〜100%にしてください`);
+      const label = ch.name || `売る場所${i + 1}`;
+      if (num(ch.mix) < 0 || num(ch.mix) > 100) errors.push(`${label}: 割合は0〜100%にしてください`);
       if (num(ch.feeRate) < 0 || num(ch.feeRate) > 100) errors.push(`${label}: 手数料率は0〜100%にしてください`);
-      if (num(ch.consignmentRate) < 0 || num(ch.consignmentRate) > 100) errors.push(`${label}: 委託料率は0〜100%にしてください`);
+      if (num(ch.consignmentRate) < 0 || num(ch.consignmentRate) > 100) errors.push(`${label}: 委託料の割合は0〜100%にしてください`);
       ['feeFixed','buyerShipping','actualShipping'].forEach(k => { if (num(ch[k]) < 0) errors.push(`${label}: 金額は0以上にしてください`); });
     });
     (product.scenarios || []).forEach((s) => {
       if (num(s.value) < 0) errors.push(`${s.name}: 見込みは0以上にしてください`);
-      if (s.mode === 'rate' && num(s.value) > 100) errors.push(`${s.name}: 販売率は100%以下にしてください`);
+      if (s.mode === 'rate' && num(s.value) > 100) errors.push(`${s.name}: 売れた割合は100%以下にしてください`);
       const breakdown = num(s.reserved) + num(s.eventCount) + num(s.onlineCount);
       if (breakdown > 0 && s.mode === 'count' && breakdown > num(s.value)) warnings.push(`${s.name}: 内訳合計が見込み販売数を超えています`);
     });
-    if (num(product.cashLimit) < 0 || num(product.maxLoss) < 0) errors.push('現金上限・最大損失は0以上にしてください');
+    if (num(product.cashLimit) < 0 || num(product.maxLoss) < 0) errors.push('出せるお金の上限・許せる赤字の上限は0以上にしてください');
     return { errors, warnings };
   }
 
@@ -458,17 +463,70 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 function estimate(label, quantity, unitCost, extra={}) { return { id:id('est'), label, quantity, unitCost, optionCost:0, supplierShipping:0, fixedCost:0, unsellable:0, packagingCost:0, leadTimeMemo:'', ...extra }; }
 function channel(name, type, mix, extra={}) { return { id:id('ch'), name, type, mix, feeRate:0, feeFixed:0, buyerShipping:0, actualShipping:0, consignmentRate:0, feeBase:'price', ...extra }; }
 function scenarios() { return [
-  {id:'pessimistic',name:'悲観',mode:'rate',value:30,reserved:0,eventCount:0,onlineCount:0},
-  {id:'standard',name:'標準',mode:'rate',value:60,reserved:0,eventCount:0,onlineCount:0},
-  {id:'optimistic',name:'楽観',mode:'rate',value:90,reserved:0,eventCount:0,onlineCount:0}
+  {id:'pessimistic',name:'あまり売れなかったら',mode:'rate',value:30,reserved:0,eventCount:0,onlineCount:0},
+  {id:'standard',name:'ふつうに売れたら',mode:'rate',value:60,reserved:0,eventCount:0,onlineCount:0},
+  {id:'optimistic',name:'よく売れたら',mode:'rate',value:90,reserved:0,eventCount:0,onlineCount:0}
+];}
+// 入力欄は空欄が初期表示。空欄の項目は、うっすらグレーの例（placeholder）の数字・言葉で計算する。
+const isBlank = (v) => v==='' || v===null || v===undefined || (typeof v==='string' && v.trim()==='');
+const fill = (v, example) => isBlank(v) ? example : v;
+function blankEstimate() { return { id:id('est'), label:'', quantity:'', unitCost:'', optionCost:'', supplierShipping:'', fixedCost:'', unsellable:'', packagingCost:'', leadTimeMemo:'' }; }
+function blankChannel(type='event') { return { id:id('ch'), name:'', type, mix:'', feeRate:'', feeFixed:'', buyerShipping:'', actualShipping:'', consignmentRate:'', feeBase:type==='boothHome'?'priceShipping':'price' }; }
+function blankScenarios() { return [
+  {id:'pessimistic',name:'',mode:'rate',value:'',reserved:'',eventCount:'',onlineCount:''},
+  {id:'standard',name:'',mode:'rate',value:'',reserved:'',eventCount:'',onlineCount:''},
+  {id:'optimistic',name:'',mode:'rate',value:'',reserved:'',eventCount:'',onlineCount:''}
 ];}
 function blankProduct() { return {
-  id:id('product'), name:'新しいグッズ', type:'アクスタ', price:1000, priceCandidates:[800,1000,1200], productionHours:0, targetHourly:0,
-  estimates:[estimate('見積もりA',50,430,{supplierShipping:800,unsellable:3,packagingCost:60})],
-  channels:[channel('イベント手売り','event',100)],
-  scenarios:scenarios(), cashLimit:0, maxLoss:0, archived:false,
+  id:id('product'), name:'', type:'', price:'', priceCandidates:[], productionHours:'', targetHourly:'',
+  estimates:[blankEstimate()],
+  channels:[blankChannel('event')],
+  scenarios:blankScenarios(), cashLimit:'', maxLoss:'', archived:false,
   eventMemo:{carryOut:'',display:'',sold:'',remaining:'',cashMemo:'',electronicMemo:'',changeMemo:''}
 };}
+function estimateExample(idx) {
+  const list=[
+    {label:'50個プラン',quantity:50,unitCost:430,optionCost:1000,supplierShipping:800,fixedCost:0,unsellable:3,packagingCost:60},
+    {label:'100個プラン',quantity:100,unitCost:340,optionCost:1000,supplierShipping:1000,fixedCost:0,unsellable:3,packagingCost:60},
+    {label:'30個プラン',quantity:30,unitCost:520,optionCost:1000,supplierShipping:800,fixedCost:0,unsellable:3,packagingCost:60}
+  ];
+  return list[idx] || {label:'見積もり'+(idx+1),quantity:50,unitCost:400,optionCost:0,supplierShipping:0,fixedCost:0,unsellable:0,packagingCost:0};
+}
+function channelExample(ch, idx) {
+  const byType={
+    event:{name:'イベント手売り',feeRate:0,feeFixed:0,consignmentRate:0,buyerShipping:0,actualShipping:0},
+    boothHome:{name:'BOOTH自宅発送',feeRate:5.6,feeFixed:45,consignmentRate:0,buyerShipping:370,actualShipping:370},
+    boothWarehouse:{name:'BOOTH倉庫',feeRate:5.6,feeFixed:45,consignmentRate:0,buyerShipping:0,actualShipping:0},
+    consignment:{name:'委託販売',feeRate:0,feeFixed:0,consignmentRate:30,buyerShipping:0,actualShipping:0},
+    other:{name:'新しい売る場所',feeRate:0,feeFixed:0,consignmentRate:0,buyerShipping:0,actualShipping:0}
+  };
+  return { ...(byType[ch&&ch.type]||byType.other), mix: idx===0?100:0 };
+}
+function scenarioExample(sc) {
+  const byId={pessimistic:{name:'あまり売れなかったら',value:30},standard:{name:'ふつうに売れたら',value:60},optimistic:{name:'よく売れたら',value:90}};
+  return { ...(byId[sc&&sc.id]||{name:'追加の予想',value:50}), reserved:0, eventCount:0, onlineCount:0 };
+}
+// 空欄を例の数字・言葉で埋めた、計算用のコピー（保存データ自体は空欄のまま）
+function effectiveProduct(p) {
+  const e=clone(p);
+  e.name=fill(e.name,'アクリルスタンド'); e.type=fill(e.type,'アクスタ');
+  e.price=fill(e.price,1000); e.productionHours=fill(e.productionHours,6); e.targetHourly=fill(e.targetHourly,1500);
+  if(!Array.isArray(e.priceCandidates)||!e.priceCandidates.length)e.priceCandidates=[800,1000,1200];
+  e.cashLimit=fill(e.cashLimit,40000); e.maxLoss=fill(e.maxLoss,15000);
+  e.estimates=(e.estimates||[]).map((est,i)=>{const ex=estimateExample(i);const o={...est};['label','quantity','unitCost','optionCost','supplierShipping','fixedCost','unsellable','packagingCost'].forEach(k=>{o[k]=fill(o[k],ex[k]);});return o;});
+  e.channels=(e.channels||[]).map((ch,i)=>{const ex=channelExample(ch,i);const o={...ch};['name','mix','feeRate','feeFixed','consignmentRate','buyerShipping','actualShipping'].forEach(k=>{o[k]=fill(o[k],ex[k]);});return o;});
+  const oldNames={pessimistic:'悲観',standard:'標準',optimistic:'楽観'}; // 保存済みの旧名称は新しい言い方に読み替える
+  e.scenarios=(e.scenarios||[]).map((sc)=>{const ex=scenarioExample(sc);const o={...sc};if(o.name===oldNames[o.id])o.name='';['name','value','reserved','eventCount','onlineCount'].forEach(k=>{o[k]=fill(o[k],ex[k]);});return o;});
+  return e;
+}
+function hasBlankInput(p) {
+  if([p.name,p.type,p.price,p.productionHours,p.targetHourly,p.cashLimit,p.maxLoss].some(isBlank))return true;
+  if(!Array.isArray(p.priceCandidates)||!p.priceCandidates.length)return true;
+  if((p.estimates||[]).some(e=>['label','quantity','unitCost','optionCost','supplierShipping','fixedCost','unsellable','packagingCost'].some(k=>isBlank(e[k]))))return true;
+  if((p.channels||[]).some(ch=>['name','mix','feeRate','feeFixed','consignmentRate','buyerShipping','actualShipping'].some(k=>isBlank(ch[k]))))return true;
+  if((p.scenarios||[]).some(sc=>['name','value','reserved','eventCount','onlineCount'].some(k=>isBlank(sc[k]))))return true;
+  return false;
+}
 function sampleProducts() {
   const acrylic = blankProduct();
   Object.assign(acrylic,{name:'架空サンプル：アクリルスタンド',type:'アクスタ',price:1000,priceCandidates:[800,1000,1200],productionHours:6,targetHourly:1500,cashLimit:40000,maxLoss:15000});
@@ -477,6 +535,7 @@ function sampleProducts() {
     estimate('50個プラン',50,430,{optionCost:1000,supplierShipping:800,unsellable:3,packagingCost:60,leadTimeMemo:'架空例：10日'}),
     estimate('100個プラン',100,340,{optionCost:1000,supplierShipping:1000,unsellable:3,packagingCost:60,leadTimeMemo:'架空例：12日'})
   ];
+  acrylic.scenarios=scenarios();
   acrylic.channels=[
     channel('イベント手売り','event',70),
     channel('BOOTH自宅発送（要公式確認）','boothHome',30,{feeRate:5.6,feeFixed:45,buyerShipping:370,actualShipping:370,feeBase:'priceShipping'})
@@ -487,6 +546,7 @@ function sampleProducts() {
     estimate('50部プラン',50,420,{supplierShipping:1200,fixedCost:3000,unsellable:2,packagingCost:40}),
     estimate('100部プラン',100,330,{supplierShipping:1500,fixedCost:3000,unsellable:2,packagingCost:40})
   ];
+  book.scenarios=scenarios();
   book.channels=[channel('イベント手売り','event',60),channel('BOOTH自宅発送（要公式確認）','boothHome',40,{feeRate:5.6,feeFixed:45,buyerShipping:370,actualShipping:370,feeBase:'priceShipping'})];
   const handmade = blankProduct();
   Object.assign(handmade,{name:'架空サンプル：ハンドメイド小物',type:'ハンドメイド',price:1500,priceCandidates:[1200,1500,1800],productionHours:10,targetHourly:1500,cashLimit:30000,maxLoss:10000});
@@ -494,23 +554,29 @@ function sampleProducts() {
     estimate('20個プラン',20,600,{fixedCost:2000,unsellable:1,packagingCost:120}),
     estimate('40個プラン',40,520,{fixedCost:2000,unsellable:1,packagingCost:120})
   ];
+  handmade.scenarios=scenarios();
   handmade.channels=[channel('イベント手売り','event',40),channel('委託販売（架空例）','consignment',60,{consignmentRate:30,actualShipping:0})];
   return [acrylic,book,handmade];
 }
-function initialState() {
+function sampleState() {
   const products = PAID ? sampleProducts() : [(() => { const p=sampleProducts()[0]; p.estimates=p.estimates.slice(0,2); p.channels=[channel('イベント手売り','event',100)]; return p; })()];
   return {version:DoujinCore.DATA_VERSION,appVersion:DoujinCore.APP_VERSION,products,activeProductId:products[0].id};
 }
+function initialState() {
+  const p=blankProduct();
+  return {version:DoujinCore.DATA_VERSION,appVersion:DoujinCore.APP_VERSION,products:[p],activeProductId:p.id};
+}
+function normalizeScenarioNames(st){ const old={pessimistic:'悲観',standard:'標準',optimistic:'楽観'}; const easy={pessimistic:'あまり売れなかったら',standard:'ふつうに売れたら',optimistic:'よく売れたら'}; (st.products||[]).forEach(pr=>(pr.scenarios||[]).forEach(sc=>{ if(sc.name===old[sc.id])sc.name=easy[sc.id]; })); return st; }
 let state;
-try { const saved=localStorage.getItem(STORAGE_KEY); state=saved?DoujinCore.migrateState(JSON.parse(saved)):initialState(); }
+try { const saved=localStorage.getItem(STORAGE_KEY); state=saved?normalizeScenarioNames(DoujinCore.migrateState(JSON.parse(saved))):initialState(); }
 catch(e){ state=initialState(); }
 if (!PAID) { state.products=state.products.slice(0,1); const p=state.products[0]; p.estimates=p.estimates.slice(0,2); p.channels=p.channels.slice(0,1); if(p.channels[0])p.channels[0].mix=100; p.scenarios=p.scenarios.slice(0,3); }
 let product = () => state.products.find(p=>p.id===state.activeProductId) || state.products[0];
 function save(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){} }
 function el(tag, cls, text){ const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; }
-function field(label, help, input){ const l=el('label','',label); if(help)l.append(el('span','',help)); l.append(input); return l; }
-function textInput(value,oninput,type='text'){ const i=el('input'); i.type=type; i.value=value??''; i.addEventListener('input',()=>oninput(i.value)); return i; }
-function numberInput(value,oninput,step='1'){ const i=textInput(value,v=>oninput(v===''?'':Number(v)),'number'); i.step=step; i.inputMode='decimal'; return i; }
+function field(label, help, input){ const l=el('label','',label); l.append(input); if(help)l.append(el('span','field-help',help)); return l; }
+function textInput(value,oninput,placeholder,type='text'){ const i=el('input'); i.type=type; i.value=value??''; if(placeholder)i.placeholder=placeholder; i.addEventListener('input',()=>oninput(i.value)); return i; }
+function numberInput(value,oninput,step='1',example){ const i=textInput(value,v=>oninput(v===''?'':Number(v)),example===undefined?undefined:'例：'+example,'number'); i.step=step; i.inputMode='decimal'; return i; }
 function selectInput(options,value,onchange){ const s=el('select'); options.forEach(([v,t])=>{const o=el('option','',t);o.value=v;s.append(o);}); s.value=value; s.addEventListener('change',()=>onchange(s.value)); return s; }
 function button(text,fn,cls=''){ const b=el('button',cls,text); b.type='button'; b.addEventListener('click',fn); return b; }
 function section(title, intro){
@@ -529,113 +595,113 @@ const formRoot=el('div'); const resultsRoot=el('div'); app.append(formRoot,resul
 
 function renderForm(){
   formRoot.replaceChildren(); const p=product(); if(!p)return;
-  const intro=section('はじめに', PAID?'複数商品・複数見積もり・販路ミックス・価格比較・保存／出力まで使えます。':'1商品・見積もり2件・販路1種で、損益分岐まで最後まで計算できます。');
-  intro.append(el('p','notice','入力順：商品と価格 → 発注見積もり → 販路と手数料 → 売れ行きシナリオ → 結果。サンプルはすべて架空の数字です。手数料の初期値は2026-12-21時点の確認用であり、出品・発注前に必ず公式ページで再確認してください。'));
+  const intro=section('はじめに', PAID?'複数の商品・見積もり・売る場所ごとの割合・値段のくらべ・保存／出力まで使えます。':'1商品・見積もり2件・売る場所1種で、元が取れる個数（損益分岐）まで最後まで計算できます。');
+  intro.append(el('p','notice','入力欄は空欄から始まります。空欄のところは、うっすらグレーの「例」の数字で計算しています。自分の数字を入れると、その数字で計算し直します。入力順：商品と値段 → 発注見積もり → 売る場所と手数料 → 売れ方の予想 → 結果。例の数字はすべて架空です。手数料の例は2026-12-21時点の確認用であり、出品・発注前に必ず公式ページで再確認してください。'));
   const actions=el('div','actions');
-  actions.append(button('サンプルに戻す',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){state=initialState();structural();} },'secondary'));
-  actions.append(button('空の商品から始める',()=>{ if(confirm('現在の入力を消して空の商品にしますか？')){const np=blankProduct();state={version:1,appVersion:DoujinCore.APP_VERSION,products:[np],activeProductId:np.id};structural();} },'secondary'));
+  actions.append(button('サンプルを読み込む',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){state=sampleState();structural();} },'secondary'));
+  actions.append(button('空欄から始める',()=>{ if(confirm('現在の入力を消して空欄に戻しますか？（空欄は例の数字で計算されます）')){const np=blankProduct();state={version:1,appVersion:DoujinCore.APP_VERSION,products:[np],activeProductId:np.id};structural();} },'secondary'));
   actions.append(button('保存データを削除',()=>{ if(confirm('このブラウザに保存した入力を削除しますか？')){localStorage.removeItem(STORAGE_KEY);state=initialState();structural();} },'danger'));
-  intro.append(actions,el('p','small','データはこのブラウザ内だけに保存され、外部送信されません。ブラウザのデータを消すと入力も消えるため、有料版ではJSONバックアップを推奨します。これは税務・会計の助言ではなく、発注判断のための試算です。'));
+  intro.append(actions,el('p','small','データはこのブラウザ内だけに保存され、外部送信されません。ブラウザのデータを消すと入力も消えるため、有料版ではJSONバックアップを推奨します。これは税金や会計のアドバイスではなく、作る数を決めるための計算です。'));
   formRoot.append(intro);
 
   if(PAID){
-    const sec=section('商品を選ぶ','複数商品を保存できます。アーカイブした商品もここから選べます。');
+    const sec=section('商品を選ぶ','複数商品を保存できます。しまっておいた商品もここから選べます。');
     const grid=el('div','grid');
-    grid.append(field('編集中の商品','',selectInput(state.products.map(x=>[x.id,(x.archived?'[保管] ':'')+x.name]),p.id,v=>{state.activeProductId=v;structural();})));
+    grid.append(field('編集中の商品','切り替えたい商品を選んでください。例：アクリルスタンド',selectInput(state.products.map(x=>[x.id,(x.archived?'[しまってある] ':'')+(isBlank(x.name)?'アクリルスタンド（例）':x.name)]),p.id,v=>{state.activeProductId=v;structural();})));
     sec.append(grid);
     const a=el('div','actions');
     a.append(button('商品を追加',()=>{const np=blankProduct();state.products.push(np);state.activeProductId=np.id;structural();}));
-    a.append(button('複製',()=>{const cp=clone(p);cp.id=id('product');cp.name+='（コピー）';state.products.push(cp);state.activeProductId=cp.id;structural();},'secondary'));
-    a.append(button(p.archived?'保管を解除':'アーカイブ',()=>{p.archived=!p.archived;structural();},'secondary'));
+    a.append(button('複製',()=>{const cp=clone(p);cp.id=id('product');cp.name=(isBlank(cp.name)?'アクリルスタンド':cp.name)+'（コピー）';state.products.push(cp);state.activeProductId=cp.id;structural();},'secondary'));
+    a.append(button(p.archived?'しまうのをやめる':'しまっておく',()=>{p.archived=!p.archived;structural();},'secondary'));
     a.append(button('この商品を削除',()=>{if(state.products.length<=1)return alert('最後の1商品は削除できません');if(confirm('この商品を削除しますか？')){state.products=state.products.filter(x=>x.id!==p.id);state.activeProductId=state.products[0].id;structural();}},'danger'));
     sec.append(a); formRoot.append(sec);
   }
 
-  const basic=section('1. 商品と販売価格');
+  const basic=section('1. 商品と売る値段');
   const bg=el('div','grid');
   bg.append(
-    field('商品名','',textInput(p.name,v=>{p.name=v;changed();})),
-    field('種類','例：アクスタ、同人誌、ステッカー',textInput(p.type,v=>{p.type=v;changed();})),
-    field('販売価格（円）','1個・1冊あたり',numberInput(p.price,v=>{p.price=v;changed();})),
-    field('制作時間（時間・任意）','価格ラダーの時間あたり残額に使用',numberInput(p.productionHours,v=>{p.productionHours=v;changed();},'0.1')),
-    field('目標時給（円・任意）','任意の目安',numberInput(p.targetHourly,v=>{p.targetHourly=v;changed();}))
+    field('商品名','売るグッズの名前を入れてください。例：アクリルスタンド',textInput(p.name,v=>{p.name=v;changed();},'例：アクリルスタンド')),
+    field('種類','グッズの種類を入れてください。例：アクスタ、同人誌、ステッカー',textInput(p.type,v=>{p.type=v;changed();},'例：アクスタ')),
+    field('売る値段（円）','お客さんに売る1個・1冊の値段です。例：1,000円',numberInput(p.price,v=>{p.price=v;changed();},'1',1000)),
+    field('制作時間（時間・任意）','作るのにかかった時間です。例：6時間（値段ごとの利益くらべで使います）',numberInput(p.productionHours,v=>{p.productionHours=v;changed();},'0.1',6)),
+    field('目標時給（円・任意）','1時間でこれくらい残したいという目安です。例：1,500円（入れなくても大丈夫です）',numberInput(p.targetHourly,v=>{p.targetHourly=v;changed();},'1',1500))
   );
-  if(PAID) bg.append(field('価格候補（カンマ区切り・最大8件）','例：800,1000,1200',textInput((p.priceCandidates||[]).join(','),v=>{p.priceCandidates=v.split(',').map(x=>Number(x.trim())).filter(x=>Number.isFinite(x)&&x>=0).slice(0,8);changed();})));
+  if(PAID) bg.append(field('値段の候補（カンマ区切り・最大8件）','くらべたい値段をカンマで区切って入れてください。例：800,1000,1200（空欄は例の候補でくらべます）',textInput((p.priceCandidates||[]).join(','),v=>{p.priceCandidates=v.split(',').map(x=>Number(x.trim())).filter(x=>Number.isFinite(x)&&x>=0).slice(0,8);changed();},'例：800,1000,1200')));
   basic.append(bg); formRoot.append(basic);
 
   const estSec=section('2. 発注見積もり', PAID?'最大5件まで比較できます。':'無料版は2件まで比較できます。');
   const estGrid=el('div','grid2');
   p.estimates.forEach((e,idx)=>{
-    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',e.label||('見積もり'+(idx+1))));
+    const box=el('div','item'); const ex=estimateExample(idx); const head=el('div','item-head'); head.append(el('h3','',isBlank(e.label)?ex.label+'（例）':e.label));
     if(p.estimates.length>1)head.append(button('削除',()=>{p.estimates.splice(idx,1);structural();},'danger'));
     box.append(head); const g=el('div','grid');
     g.append(
-      field('見積もり名','',textInput(e.label,v=>{e.label=v;changed();})),
-      field('発注数','',numberInput(e.quantity,v=>{e.quantity=v;changed();})),
-      field('制作単価（円）','発注数すべてにかかる単価',numberInput(e.unitCost,v=>{e.unitCost=v;changed();})),
-      field('オプション費（円）','版代・特殊加工など',numberInput(e.optionCost,v=>{e.optionCost=v;changed();})),
-      field('制作先からの送料（円）','',numberInput(e.supplierShipping,v=>{e.supplierShipping=v;changed();})),
-      field('その他の固定費（円）','デザイン外注費など、今回の発注にかかる分',numberInput(e.fixedCost,v=>{e.fixedCost=v;changed();})),
-      field('販売できない個数','不良・展示・予備・サンプル',numberInput(e.unsellable,v=>{e.unsellable=v;changed();})),
-      field('梱包資材費（1個・円）','袋・台紙・緩衝材など。売れた分だけ計上',numberInput(e.packagingCost,v=>{e.packagingCost=v;changed();})),
-      field('納期メモ','計算には使いません',textInput(e.leadTimeMemo,v=>{e.leadTimeMemo=v;save();}))
+      field('見積もり名','くらべるプランの名前です。例：'+ex.label,textInput(e.label,v=>{e.label=v;changed();},'例：'+ex.label)),
+      field('発注数（個）','印刷会社に頼む個数です。例：'+ex.quantity+'個',numberInput(e.quantity,v=>{e.quantity=v;changed();},'1',ex.quantity)),
+      field('1個作る値段（円）','印刷会社に払う1個あたりの値段です。例：'+ex.unitCost+'円',numberInput(e.unitCost,v=>{e.unitCost=v;changed();},'1',ex.unitCost)),
+      field('追加費用（円）','版代や特殊加工など、個数に関係なくかかるお金です。例：'+ex.optionCost+'円',numberInput(e.optionCost,v=>{e.optionCost=v;changed();},'1',ex.optionCost)),
+      field('制作先からの送料（円）','印刷会社から届くときの送料です。例：'+ex.supplierShipping+'円',numberInput(e.supplierShipping,v=>{e.supplierShipping=v;changed();},'1',ex.supplierShipping)),
+      field('その他の費用（円）','デザイン外注など、今回の発注にかかるお金です。例：'+ex.fixedCost+'円（なければ0円）',numberInput(e.fixedCost,v=>{e.fixedCost=v;changed();},'1',ex.fixedCost)),
+      field('売れない個数','不良・展示・予備などで売れない分の個数です。例：'+ex.unsellable+'個',numberInput(e.unsellable,v=>{e.unsellable=v;changed();},'1',ex.unsellable)),
+      field('包む材料代（1個・円）','袋・台紙・緩衝材など、1個分の材料代です。例：'+ex.packagingCost+'円（売れた分だけ数えます）',numberInput(e.packagingCost,v=>{e.packagingCost=v;changed();},'1',ex.packagingCost)),
+      field('納期メモ','届くまでの日数などのメモです。例：10日（計算には使いません）',textInput(e.leadTimeMemo,v=>{e.leadTimeMemo=v;save();},'例：10日'))
     ); box.append(g); estGrid.append(box);
   });
   estSec.append(estGrid);
-  if(p.estimates.length<LIMITS.estimates){const a=el('div','actions');a.append(button('見積もりを追加',()=>{p.estimates.push(estimate('見積もり'+(p.estimates.length+1),50,400));structural();}));estSec.append(a);}
+  if(p.estimates.length<LIMITS.estimates){const a=el('div','actions');a.append(button('見積もりを追加',()=>{p.estimates.push(blankEstimate());structural();}));estSec.append(a);}
   formRoot.append(estSec);
 
-  const chSec=section('3. 販路と手数料', PAID?'販路ミックスの合計は100%にしてください。手数料は必ず公式情報で確認し、実態に合わせて編集してください。':'無料版は販路1種です。手数料は公式情報で確認し、実態に合わせて編集してください。');
+  const chSec=section('3. 売る場所と手数料', PAID?'売る場所ごとの割合の合計は100%にしてください。手数料は必ず公式情報で確認し、実態に合わせて編集してください。':'無料版は売る場所1種です。手数料は公式情報で確認し、実態に合わせて編集してください。');
   const chGrid=el('div','grid2');
   p.channels.forEach((ch,idx)=>{
-    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',ch.name||('販路'+(idx+1))));
+    const box=el('div','item'); const ex=channelExample(ch,idx); const head=el('div','item-head'); head.append(el('h3','',isBlank(ch.name)?ex.name+'（例）':ch.name));
     if(PAID&&p.channels.length>1)head.append(button('削除',()=>{p.channels.splice(idx,1);structural();},'danger'));
     box.append(head); const g=el('div','grid');
     g.append(
-      field('販路名','',textInput(ch.name,v=>{ch.name=v;changed();})),
-      field('種類','初期値の目安。選んでも金額は自動確定しません',selectInput([['event','イベント手売り'],['boothHome','BOOTH自宅発送'],['boothWarehouse','BOOTH倉庫'],['consignment','委託販売'],['other','その他']],ch.type,v=>{ch.type=v;applyPreset(ch);structural();})),
-      field('手数料率（%）','',numberInput(ch.feeRate,v=>{ch.feeRate=v;changed();},'0.1')),
-      field('固定手数料（1件・円）','',numberInput(ch.feeFixed,v=>{ch.feeFixed=v;changed();})),
-      field('委託料率（%）','商品価格に対する率。不要なら0',numberInput(ch.consignmentRate,v=>{ch.consignmentRate=v;changed();},'0.1')),
-      field('購入者から受け取る送料（円）','',numberInput(ch.buyerShipping,v=>{ch.buyerShipping=v;changed();})),
-      field('実際の発送費（円）','',numberInput(ch.actualShipping,v=>{ch.actualShipping=v;changed();})),
-      field('手数料の対象額','ダウンロード販売と物販で対象が違う場合があります',selectInput([['price','商品価格のみ'],['priceShipping','商品価格＋購入者送料']],ch.feeBase,v=>{ch.feeBase=v;changed();}))
+      field('売る場所の名前','どこで売るかの名前です。例：'+ex.name,textInput(ch.name,v=>{ch.name=v;changed();},'例：'+ex.name)),
+      field('種類','どこで売るか選んでください。例：イベント手売り、BOOTH自宅発送（選ぶと例の数字が変わります）',selectInput([['event','イベント手売り'],['boothHome','BOOTH自宅発送'],['boothWarehouse','BOOTH倉庫'],['consignment','委託販売'],['other','その他']],ch.type,v=>{ch.type=v;applyPreset(ch);structural();})),
+      field('手数料の割合（%）','売れたときに引かれる手数料の割合です。例：'+ex.feeRate+'%（イベント手売りなら0%）',numberInput(ch.feeRate,v=>{ch.feeRate=v;changed();},'0.1',ex.feeRate)),
+      field('1件ごとの手数料（円）','1件売れるごとに引かれるお金です。例：'+ex.feeFixed+'円（なければ0円）',numberInput(ch.feeFixed,v=>{ch.feeFixed=v;changed();},'1',ex.feeFixed)),
+      field('委託料の割合（%）','お店に預けて売ってもらうとき、値段のうちお店に払う割合です。例：'+ex.consignmentRate+'%（不要なら0%）',numberInput(ch.consignmentRate,v=>{ch.consignmentRate=v;changed();},'0.1',ex.consignmentRate)),
+      field('買う人から受け取る送料（円）','買う人が払ってくれる送料です。例：'+ex.buyerShipping+'円（手売りなら0円）',numberInput(ch.buyerShipping,v=>{ch.buyerShipping=v;changed();},'1',ex.buyerShipping)),
+      field('実際に払う発送費（円）','自分が実際に払う発送費です。例：'+ex.actualShipping+'円（手売りなら0円）',numberInput(ch.actualShipping,v=>{ch.actualShipping=v;changed();},'1',ex.actualShipping)),
+      field('手数料がかかる金額','手数料を計算する元になる金額です。例：BOOTH自宅発送は「商品の値段＋買う人からの送料」',selectInput([['price','商品の値段のみ'],['priceShipping','商品の値段＋買う人からの送料']],ch.feeBase,v=>{ch.feeBase=v;changed();}))
     );
-    if(PAID)g.append(field('販路ミックス（%）','全販路の合計100%',numberInput(ch.mix,v=>{ch.mix=v;changed();},'0.1')));
+    if(PAID)g.append(field('この場所で売る割合（%）','全部のうち、この場所で売れる割合です。例：'+ex.mix+'%（すべての売る場所の合計を100%にしてください）',numberInput(ch.mix,v=>{ch.mix=v;changed();},'0.1',ex.mix)));
     box.append(g); chGrid.append(box);
   });
   chSec.append(chGrid);
-  if(PAID&&p.channels.length<LIMITS.channels){const a=el('div','actions');a.append(button('販路を追加',()=>{p.channels.push(channel('新しい販路','other',0));structural();}));chSec.append(a);}
+  if(PAID&&p.channels.length<LIMITS.channels){const a=el('div','actions');a.append(button('売る場所を追加',()=>{p.channels.push(blankChannel('other'));structural();}));chSec.append(a);}
   formRoot.append(chSec);
 
-  const scSec=section('4. 売れ行きシナリオと上限','販売率は販売可能数に対する割合です。予約・内訳はメモと整合チェック用です。');
+  const scSec=section('4. 売れ方の予想と上限','売れた割合は売れる個数に対する割合です。予約・内訳はメモと数が合っているかの確認用です。');
   const scGrid=el('div','grid2');
   p.scenarios.forEach((s,idx)=>{
-    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',s.name));
+    const box=el('div','item'); const ex=scenarioExample(s); const head=el('div','item-head'); head.append(el('h3','',isBlank(s.name)?ex.name+'（例）':s.name));
     if(PAID&&p.scenarios.length>1)head.append(button('削除',()=>{p.scenarios.splice(idx,1);structural();},'danger'));
     box.append(head); const g=el('div','grid');
     g.append(
-      field('シナリオ名','',textInput(s.name,v=>{s.name=v;changed();})),
-      field('入力方法','',selectInput([['rate','販売率（%）'],['count','販売数（個）']],s.mode,v=>{s.mode=v;changed();})),
-      field('見込み','販売率なら%、販売数なら個数',numberInput(s.value,v=>{s.value=v;changed();},'0.1')),
-      field('うち予約数','',numberInput(s.reserved,v=>{s.reserved=v;changed();})),
-      field('うちイベント分','',numberInput(s.eventCount,v=>{s.eventCount=v;changed();})),
-      field('うち通販分','',numberInput(s.onlineCount,v=>{s.onlineCount=v;changed();}))
+      field('予想の名前','売れ方の予想の名前です。例：'+ex.name,textInput(s.name,v=>{s.name=v;changed();},'例：'+ex.name)),
+      field('入力方法','割合で入れるか、個数で入れるか選んでください。例：売れた割合（%）',selectInput([['rate','売れた割合（%）'],['count','売れる個数（個）']],s.mode,v=>{s.mode=v;changed();})),
+      field('見込み','どれくらい売れそうかを入れてください。例：売れた割合なら'+ex.value+'%、個数なら15個',numberInput(s.value,v=>{s.value=v;changed();},'0.1',ex.value)),
+      field('うち予約数','見込みのうち、予約で売れる分の個数です。例：'+ex.reserved+'個',numberInput(s.reserved,v=>{s.reserved=v;changed();},'1',ex.reserved)),
+      field('うちイベント分','見込みのうち、イベントで売れる分の個数です。例：'+ex.eventCount+'個',numberInput(s.eventCount,v=>{s.eventCount=v;changed();},'1',ex.eventCount)),
+      field('うち通販分','見込みのうち、通販で売れる分の個数です。例：'+ex.onlineCount+'個',numberInput(s.onlineCount,v=>{s.onlineCount=v;changed();},'1',ex.onlineCount))
     ); box.append(g); scGrid.append(box);
   });
   scSec.append(scGrid);
   const lg=el('div','grid');
-  lg.append(field('現金支出上限（円・任意）','0なら判定しません',numberInput(p.cashLimit,v=>{p.cashLimit=v;changed();})),
-            field('許容できる最大損失（円・任意）','最悪シナリオで判定。0なら判定しません',numberInput(p.maxLoss,v=>{p.maxLoss=v;changed();})));
+  lg.append(field('出せるお金の上限（円・任意）','最初に出ていくお金はここまで、という上限です。例：40,000円（空欄は例の数字でチェック、チェックしない場合は0）',numberInput(p.cashLimit,v=>{p.cashLimit=v;changed();},'1',40000)),
+            field('許せる赤字の上限（円・任意）','あまり売れなかったとき、ここまでの赤字なら許せるという上限です。例：15,000円（空欄は例の数字でチェック、チェックしない場合は0）',numberInput(p.maxLoss,v=>{p.maxLoss=v;changed();},'1',15000)));
   scSec.append(lg);
-  if(PAID&&p.scenarios.length<LIMITS.scenarios){const a=el('div','actions');a.append(button('シナリオを追加',()=>{p.scenarios.push({id:id('scenario'),name:'追加シナリオ',mode:'rate',value:50,reserved:0,eventCount:0,onlineCount:0});structural();}));scSec.append(a);}
+  if(PAID&&p.scenarios.length<LIMITS.scenarios){const a=el('div','actions');a.append(button('売れ方の予想を追加',()=>{p.scenarios.push({id:id('scenario'),name:'',mode:'rate',value:'',reserved:'',eventCount:'',onlineCount:''});structural();}));scSec.append(a);}
   formRoot.append(scSec);
 
   if(PAID){
-    const memo=section('5. イベント当日メモ','印刷サマリーにも出ます。');
+    const memo=section('5. イベント当日メモ','印刷用のまとめにも出ます。');
     const g=el('div','grid'); const m=p.eventMemo||(p.eventMemo={});
-    [['carryOut','持ち出し数'],['display','展示数'],['sold','販売数'],['remaining','残数'],['cashMemo','現金メモ'],['electronicMemo','電子決済メモ'],['changeMemo','釣り銭メモ']].forEach(([k,label])=>{
-      g.append(field(label,'',textInput(m[k]||'',v=>{m[k]=v;save();})));
+    [['carryOut','持ち出し数','例：47','イベントに持っていく個数です。例：47個'],['display','展示数','例：5','見本として並べる個数です。例：5個'],['sold','売れた数','例：25','イベントで売れた個数です。例：25個'],['remaining','残数','例：22','売れ残って持ち帰る個数です。例：22個'],['cashMemo','現金メモ','例：現金 25,000円','現金で受け取ったお金のメモです。例：現金 25,000円'],['electronicMemo','電子決済メモ','例：電子決済 0円','電子決済で受け取ったお金のメモです。例：電子決済 0円'],['changeMemo','釣り銭メモ','例：千円札10枚、500円玉10枚','用意した釣り銭のメモです。例：千円札10枚、500円玉10枚']].forEach(([k,label,ph,help])=>{
+      g.append(field(label,help,textInput(m[k]||'',v=>{m[k]=v;save();},ph)));
     }); memo.append(g); formRoot.append(memo);
 
     const data=section('6. データ管理','JSONはバックアップ用、CSVは表計算ソフト確認用です。');
@@ -644,20 +710,18 @@ function renderForm(){
     const file=el('input'); file.type='file'; file.accept='application/json,.json'; file.style.display='none';
     file.addEventListener('change',()=>importJson(file.files[0]));
     a.append(button('JSONを読み込む',()=>file.click(),'secondary'),file);
-    a.append(button('CSVサマリーを書き出す',exportCsv,'secondary'));
-    a.append(button('印刷用サマリー',()=>{buildPrint();window.print();},'secondary'));
+    a.append(button('CSVのまとめを書き出す',exportCsv,'secondary'));
+    a.append(button('印刷用のまとめ',()=>{buildPrint();window.print();},'secondary'));
     data.append(a,el('p','small','アプリ版 '+DoujinCore.APP_VERSION+' / データ形式 v'+DoujinCore.DATA_VERSION+'。読み込む前に現在のJSONバックアップを推奨します。'));
     formRoot.append(data);
   } else {
-    const up=section('無料版について','この無料版だけでも、1商品の発注候補2件と損益分岐を計算できます。有料版では複数商品、見積もり5件、複数販路、価格ラダー、感度表、JSON／CSV、印刷サマリーが使えます。');
+    const up=section('無料版について','この無料版だけでも、1商品の発注候補2件と元が取れる個数を計算できます。有料版では複数商品、見積もり5件、複数の売る場所、値段ごとの利益くらべ、売れた割合ごとの利益表、JSON／CSV、印刷用のまとめが使えます。');
     formRoot.append(up);
   }
 }
 function applyPreset(ch){
-  if(ch.type==='event')Object.assign(ch,{feeRate:0,feeFixed:0,consignmentRate:0,buyerShipping:0,actualShipping:0,feeBase:'price'});
-  if(ch.type==='boothHome')Object.assign(ch,{feeRate:5.6,feeFixed:45,consignmentRate:0,feeBase:'priceShipping'});
-  if(ch.type==='boothWarehouse')Object.assign(ch,{feeRate:5.6,feeFixed:45,consignmentRate:0,feeBase:'price'});
-  if(ch.type==='consignment')Object.assign(ch,{feeRate:0,feeFixed:0,consignmentRate:30,feeBase:'price'});
+  // 種類を変えたら金額は空欄に戻し、新しい種類の例の数字（グレーのplaceholder）で計算する
+  Object.assign(ch,{feeRate:'',feeFixed:'',consignmentRate:'',buyerShipping:'',actualShipping:'',feeBase:ch.type==='boothHome'?'priceShipping':'price'});
 }
 function table(headers,rows){
   const wrap=el('div','table-wrap'); const t=el('table'); const thead=el('thead'); const hr=el('tr');
@@ -666,74 +730,80 @@ function table(headers,rows){
   t.append(tb); wrap.append(t); return wrap;
 }
 function pill(text,kind){return el('span','pill '+kind,text);}
-function flagCell(v){ if(v===null||v===undefined)return pill('未判定','warn'); return v?pill('条件内','ok'):pill('条件外','bad'); }
+function flagCell(v){ if(v===null||v===undefined)return pill('チェックなし','warn'); return v?pill('範囲内','ok'):pill('範囲外','bad'); }
 function renderResults(){
-  resultsRoot.replaceChildren(); const p=product(); if(!p)return;
+  resultsRoot.replaceChildren(); const rawP=product(); if(!rawP)return;
+  const p=effectiveProduct(rawP);
   const calc=DoujinCore.calculateProduct(p);
-  const sec=section('結果ダッシュボード','売れ残り在庫の原価は、現金利益とは分けて表示します。在庫が残っても現金が戻ったわけではありません。');
+  const sec=section('結果','売れ残った在庫にかかったお金は、手元に残るお金とは分けて表示します。在庫が残っても、お金が戻ったわけではありません。');
+  if(hasBlankInput(rawP))sec.append(el('p','notice','空欄のところは、グレーの「例」の数字で計算しています。自分の数字を入れると、その数字で計算し直します。'));
   if(calc.validation.errors.length){const d=el('div','errors');d.append(el('strong','','入力を確認してください'));const ul=el('ul');calc.validation.errors.forEach(e=>ul.append(el('li','',e)));d.append(ul);sec.append(d);}
   if(calc.validation.warnings.length){const d=el('div','warnings');const ul=el('ul');calc.validation.warnings.forEach(e=>ul.append(el('li','',e)));d.append(ul);sec.append(d);}
   const firstEst=calc.estimates[0];
   if(firstEst){
     const kpis=el('div','kpis');
-    const kpi=(label,value,cls)=>{const d=el('div','kpi '+(cls||''));d.append(el('span','',label),el('b','',value));return d;};
+    const kpi=(label,value,cls,note)=>{const d=el('div','kpi '+(cls||''));d.append(el('span','',label),el('b','',value));if(note)d.append(el('small','kpi-note',note));return d;};
     kpis.append(
-      kpi('損益分岐（'+firstEst.label+'）', firstEst.breakEven===null?'回収不可':numFmt(firstEst.breakEven)+'個','hero-kpi'),
-      kpi('販売可能数', numFmt(firstEst.sellable)+'個'),
-      kpi('初期現金支出', yen(firstEst.initialCash)),
-      kpi('完売時利益', yen(firstEst.selloutProfit), firstEst.selloutProfit!==null&&firstEst.selloutProfit<0?'bad-kpi':'good')
+      kpi('元が取れる個数（'+firstEst.label+'）', firstEst.breakEven===null?'元が取れません':numFmt(firstEst.breakEven)+'個','hero-kpi','これ以上売れれば赤字になりません'),
+      kpi('売れる個数', numFmt(firstEst.sellable)+'個','','不良・予備などを引いて、実際に売れる個数です'),
+      kpi('最初に出ていくお金', yen(firstEst.initialCash),'','発注のときに先に払うお金の合計です'),
+      kpi('全部売れたら残るお金', yen(firstEst.selloutProfit), firstEst.selloutProfit!==null&&firstEst.selloutProfit<0?'bad-kpi':'good','売れる個数を全部売れたときに残るお金です')
     );
     sec.append(kpis);
   }
   const rows=calc.estimates.map(r=>[
     r.label, numFmt(r.quantity), numFmt(r.sellable), yen(r.initialCash), yen(r.unitEffectiveCost),
-    r.weighted===null?'販路ミックス要修正':yen(r.weighted),
-    r.breakEven===null?'回収不可／要修正':numFmt(r.breakEven)+'個',
+    r.weighted===null?'売る場所ごとの割合を直してください':yen(r.weighted),
+    r.breakEven===null?'元が取れません／直してください':numFmt(r.breakEven)+'個',
     r.breakEvenRate===null?'—':numFmt(r.breakEvenRate,1)+'%',
     yen(r.selloutProfit), flagCell(r.withinCashLimit), flagCell(r.withinMaxLoss)
   ]);
-  sec.append(table(['見積もり','発注数','販売可能数','初期現金支出','実質原価/個','1個あたり手残り','損益分岐','分岐販売率','完売時利益','現金上限','最大損失'],rows));
-  sec.append(el('p','small','「条件内」は入力した上限を満たす候補という意味で、発注の推奨や利益の保証ではありません。1個あたり手残り＝販売価格＋購入者送料−手数料−実発送費−梱包費の販路加重平均です。'));
+  sec.append(table(['見積もり','発注数','売れる個数','最初に出ていくお金','1個あたりの原価','1個売れて手元に残るお金','元が取れる個数','元が取れる割合','全部売れたら残るお金','出せるお金の上限','許せる赤字の上限'],rows));
+  sec.append(el('p','small','「元が取れる個数」は、これ以上売れれば赤字にならない個数です。「範囲内」は決めた上限の中に入っている候補という意味で、発注をおすすめするものや利益の保証ではありません。「1個売れて手元に残るお金」は、売る値段＋買う人からの送料−手数料−実際に払う発送費−包む材料代を、売る場所ごとの割合で平均したものです。'));
   calc.estimates.forEach(r=>{
-    sec.append(el('h3','',r.label+'：シナリオ別'));
-    sec.append(table(['シナリオ','販売数','売上目安','手数料目安','利益／損失','売れ残り','売れ残り原価（参考）'],
+    sec.append(el('h3','',r.label+'：売れ方の予想ごと'));
+    sec.append(el('p','small','売れ方の予想ごとに、売れる個数と残るお金／赤字です。マイナスなら赤字です。'));
+    sec.append(table(['売れ方の予想','売れる個数','売上の目安','手数料の目安','残るお金／赤字','売れ残り','売れ残った分にかかったお金'],
       r.scenarios.map(s=>{const pf=el('span',s.profit!==null&&s.profit<0?'neg':'pos',yen(s.profit));return [s.name,numFmt(s.sales),yen(s.revenueApprox),yen(s.feesApprox),pf,numFmt(s.leftover),yen(s.leftoverCost)];})));
     if(PAID){
-      sec.append(el('h3','',r.label+'：販売率感度表'));
-      sec.append(table(['販売率',...r.sensitivity.map(x=>x.rate+'%')],[
-        ['販売数',...r.sensitivity.map(x=>numFmt(x.sales))],
-        ['利益／損失',...r.sensitivity.map(x=>el('span',x.profit!==null&&x.profit<0?'neg':'pos',yen(x.profit)))]
+      sec.append(el('h3','',r.label+'：売れた割合ごとの利益表'));
+      sec.append(el('p','small','売れた割合が変わると、残るお金／赤字がどう変わるかの表です。'));
+      sec.append(table(['売れた割合',...r.sensitivity.map(x=>x.rate+'%')],[
+        ['売れる個数',...r.sensitivity.map(x=>numFmt(x.sales))],
+        ['残るお金／赤字',...r.sensitivity.map(x=>el('span',x.profit!==null&&x.profit<0?'neg':'pos',yen(x.profit)))]
       ]));
     }
   });
   if(PAID){
-    sec.append(el('h3','','販路別（最初の見積もりの梱包費で計算）'));
+    sec.append(el('h3','','売る場所別（最初の見積もりの包む材料代で計算）'));
+    sec.append(el('p','small','売る場所ごとに、1個売れて手元に残るお金です。'));
     const first=calc.estimates[0];
-    if(first)sec.append(table(['販路','ミックス','手数料/個','1個あたり手残り'],first.channelCalc.details.map(d=>[d.name,numFmt(d.mix,1)+'%',yen(d.fee),yen(d.contribution)])));
-    sec.append(el('h3','','価格ラダー（最初の見積もり）'));
-    sec.append(table(['販売価格','1個あたり手残り','損益分岐','分岐販売率','標準シナリオ利益','制作時間あたり残額'],
-      calc.priceLadder.map(x=>[yen(x.price),yen(x.weighted),x.breakEven===null?'回収不可':numFmt(x.breakEven)+'個',x.breakEvenRate===null?'—':numFmt(x.breakEvenRate,1)+'%',yen(x.standardProfit),yen(x.hourlyResidual)])));
-    if(DoujinCore.num(p.targetHourly)>0)sec.append(el('p','small','目標時給は'+yen(p.targetHourly)+'です。制作時間あたり残額は、標準シナリオ利益を制作時間で割った参考値です。'));
+    if(first)sec.append(table(['売る場所','割合','手数料/個','1個売れて手元に残るお金'],first.channelCalc.details.map(d=>[d.name,numFmt(d.mix,1)+'%',yen(d.fee),yen(d.contribution)])));
+    sec.append(el('h3','','値段ごとの利益くらべ（最初の見積もり）'));
+    sec.append(el('p','small','値段を変えたときの、元が取れる個数と「ふつうに売れたら」残るお金のくらべです。'));
+    sec.append(table(['売る値段','1個売れて手元に残るお金','元が取れる個数','元が取れる割合','「ふつうに売れたら」残るお金','1時間あたり残るお金'],
+      calc.priceLadder.map(x=>[yen(x.price),yen(x.weighted),x.breakEven===null?'元が取れません':numFmt(x.breakEven)+'個',x.breakEvenRate===null?'—':numFmt(x.breakEvenRate,1)+'%',yen(x.standardProfit),yen(x.hourlyResidual)])));
+    if(DoujinCore.num(p.targetHourly)>0)sec.append(el('p','small','目標時給は'+yen(p.targetHourly)+'です。1時間あたり残るお金は、「ふつうに売れたら」残るお金を制作時間で割った参考値です。'));
   }
   resultsRoot.append(sec);
 }
 function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 function exportJson(){download('doujin-simulator-backup.json',JSON.stringify(state,null,2),'application/json');}
-async function importJson(file){ if(!file)return; try{const text=await file.text();const imported=DoujinCore.migrateState(JSON.parse(text)); if(!Array.isArray(imported.products)||!imported.products.length)throw new Error('商品がありません'); state=imported; if(!state.products.some(p=>p.id===state.activeProductId))state.activeProductId=state.products[0].id; structural(); alert('読み込みました');}catch(e){alert('読み込めませんでした：'+e.message);} }
+async function importJson(file){ if(!file)return; try{const text=await file.text();const imported=normalizeScenarioNames(DoujinCore.migrateState(JSON.parse(text))); if(!Array.isArray(imported.products)||!imported.products.length)throw new Error('商品がありません'); state=imported; if(!state.products.some(p=>p.id===state.activeProductId))state.activeProductId=state.products[0].id; structural(); alert('読み込みました');}catch(e){alert('読み込めませんでした：'+e.message);} }
 function exportCsv(){
-  const rows=[['商品名','見積もり','発注数','販売可能数','販売価格','初期現金支出','実質原価/個','1個あたり手残り','損益分岐販売数','完売時利益']];
-  state.products.forEach(p=>{const calc=DoujinCore.calculateProduct(p);calc.estimates.forEach(r=>rows.push([p.name,r.label,r.quantity,r.sellable,p.price,Math.round(r.initialCash),r.unitEffectiveCost===null?'':Math.round(r.unitEffectiveCost),r.weighted===null?'':Math.round(r.weighted),r.breakEven??'',r.selloutProfit===null?'':Math.round(r.selloutProfit)]));});
+  const rows=[['商品名','見積もり','発注数','売れる個数','売る値段','最初に出ていくお金','1個あたりの原価','1個売れて手元に残るお金','元が取れる個数','全部売れたら残るお金']];
+  state.products.forEach(rawP=>{const p=effectiveProduct(rawP);const calc=DoujinCore.calculateProduct(p);calc.estimates.forEach(r=>rows.push([p.name,r.label,r.quantity,r.sellable,p.price,Math.round(r.initialCash),r.unitEffectiveCost===null?'':Math.round(r.unitEffectiveCost),r.weighted===null?'':Math.round(r.weighted),r.breakEven??'',r.selloutProfit===null?'':Math.round(r.selloutProfit)]));});
   download('doujin-simulator-summary.csv','\ufeff'+DoujinCore.toCsv(rows),'text/csv;charset=utf-8');
 }
 function buildPrint(){
-  const root=document.getElementById('print-area'); root.replaceChildren(); const p=product(); const calc=DoujinCore.calculateProduct(p);
-  root.append(el('h1','',p.name+' 発注・頒布価格サマリー'));
-  root.append(el('p','','販売価格 '+yen(p.price)+' / 種類 '+(p.type||'—')+' / サンプル・入力値は利用者確認が必要です。手数料は公式情報で再確認してください。'));
-  root.append(table(['見積もり','発注数','販売可能数','初期現金支出','損益分岐','完売時利益'],calc.estimates.map(r=>[r.label,numFmt(r.quantity),numFmt(r.sellable),yen(r.initialCash),r.breakEven===null?'回収不可／要修正':numFmt(r.breakEven)+'個',yen(r.selloutProfit)])));
-  calc.estimates.forEach(r=>{root.append(el('h2','',r.label+' シナリオ'));root.append(table(['シナリオ','販売数','利益／損失','売れ残り'],r.scenarios.map(s=>[s.name,numFmt(s.sales),yen(s.profit),numFmt(s.leftover)])));});
+  const root=document.getElementById('print-area'); root.replaceChildren(); const rawP=product(); const p=effectiveProduct(rawP); const calc=DoujinCore.calculateProduct(p);
+  root.append(el('h1','',p.name+' 作る数と値段のまとめ'));
+  root.append(el('p','','売る値段 '+yen(p.price)+' / 種類 '+(p.type||'—')+(hasBlankInput(rawP)?' / 空欄のところは例の数字で計算しています。':'')+' 手数料は公式情報で再確認してください。'));
+  root.append(table(['見積もり','発注数','売れる個数','最初に出ていくお金','元が取れる個数','全部売れたら残るお金'],calc.estimates.map(r=>[r.label,numFmt(r.quantity),numFmt(r.sellable),yen(r.initialCash),r.breakEven===null?'元が取れません／直してください':numFmt(r.breakEven)+'個',yen(r.selloutProfit)])));
+  calc.estimates.forEach(r=>{root.append(el('h2','',r.label+' 売れ方の予想'));root.append(table(['売れ方の予想','売れる個数','残るお金／赤字','売れ残り'],r.scenarios.map(s=>[s.name,numFmt(s.sales),yen(s.profit),numFmt(s.leftover)])));});
   const m=p.eventMemo||{}; root.append(el('h2','','イベント当日メモ'));
-  root.append(table(['項目','記入'],[['持ち出し数',m.carryOut||''],['展示数',m.display||''],['販売数',m.sold||''],['残数',m.remaining||''],['現金メモ',m.cashMemo||''],['電子決済メモ',m.electronicMemo||''],['釣り銭メモ',m.changeMemo||'']]));
-  root.append(el('p','','これは発注判断のための試算であり、税務・会計の助言ではありません。売れ残り在庫の原価は現金利益に含めていません。'));
+  root.append(table(['項目','記入'],[['持ち出し数',m.carryOut||''],['展示数',m.display||''],['売れた数',m.sold||''],['残数',m.remaining||''],['現金メモ',m.cashMemo||''],['電子決済メモ',m.electronicMemo||''],['釣り銭メモ',m.changeMemo||'']]));
+  root.append(el('p','','これは作る数を決めるための計算であり、税金や会計のアドバイスではありません。売れ残った在庫にかかったお金は、手元に残るお金に含めていません。'));
 }
 renderForm(); renderResults(); save();
 })();
