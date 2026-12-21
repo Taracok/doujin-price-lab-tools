@@ -1041,7 +1041,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       <h2>入力の保存と印刷</h2>
       <p class="small">入力はこのブラウザ（SafariやChromeなど）の中だけに保存され、外に送られません。スマホやパソコンを変えると引き継がれないので、${paid ? '保存ファイル（JSON）を時々作っておいてください。' : '大事な数字は別に控えてください。'}</p>
       <div class="actions">
-        <button type="button" class="secondary" data-action="clear">入力を空欄に戻す</button>
+        <button type="button" data-action="sample">分からない時はサンプルを読み込む</button>
         ${paid ? `
         <button type="button" data-action="export-json">保存ファイルを作る（JSON）</button>
         <button type="button" class="secondary" data-action="import-json">保存ファイルを読み込む</button>
@@ -1060,7 +1060,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
         <p>制作時間だけ見ると割に合って見える依頼でも、連絡・修正・手数料を入れると本当の時給（実質時給）はだいぶ下がります。ここでは働ける時間から、月に受けられる件数といちばん早く渡せる日を出し、「受けてよいか」「いくらなら割に合うか」を先に決められるようにします。</p>
         <p class="small">入力欄は最初は空欄で、うっすらグレーの「例：…」が入っています。空欄の項目はその例の数字で計算しているので、自分の数字を入れるとその値で計算し直します。</p>
         <p class="small">入力するたびに自動で再計算・保存されます。${paid ? '' : '無料版は1メニュー・待ちの依頼5件までです。複数メニューの比較、追加で受けた場合の予想、連絡文のひな形、保存ファイル・表のファイル・印刷は有料版です。'}</p>
-        <div class="actions"><button type="button" data-action="sample">分からない時はサンプルを読み込む</button></div>
+        <div class="actions"><button type="button" class="secondary" data-action="clear">入力を空欄に戻す</button></div>
       </section>
       ${settingsHtml()}
       ${typesHtml()}

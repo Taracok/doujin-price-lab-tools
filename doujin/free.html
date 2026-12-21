@@ -627,8 +627,8 @@ function renderForm(){
   const intro=section('はじめに', PAID?'複数の商品・見積もり・売る場所ごとの割合・値段のくらべ・保存／出力まで使えます。':'1商品・見積もり2件・売る場所1種で、元が取れる個数（損益分岐）まで最後まで計算できます。');
   intro.append(el('p','notice','入力欄は空欄から始まります。空欄のところは、うっすらグレーの「例」の数字で計算しています。自分の数字を入れると、その数字で計算し直します。入力順：商品と値段 → 発注見積もり → 売る場所と手数料 → 売れ方の予想 → 結果。例の数字はすべて架空です。手数料の例は2026-12-21時点の確認用であり、出品・発注前に必ず公式ページで再確認してください。'));
   const actions=el('div','actions');
-  actions.append(button('分からない時はサンプルを読み込む',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){try{localStorage.setItem(SAMPLE_FLAG_KEY,'1');}catch(e){} state=sampleState();structural();} }));
   actions.append(button('保存データを削除して空欄に戻す',()=>{ if(confirm('このブラウザに保存した入力を削除して空欄に戻しますか？')){localStorage.removeItem(STORAGE_KEY);try{localStorage.removeItem(SAMPLE_FLAG_KEY);}catch(e){} state=initialState();structural();} },'danger'));
+  actions.append(button('分からない時はサンプルを読み込む',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){try{localStorage.setItem(SAMPLE_FLAG_KEY,'1');}catch(e){} state=sampleState();structural();} }));
   intro.append(actions,el('p','small','データはこのブラウザ内だけに保存され、外部送信されません。ブラウザのデータを消すと入力も消えるため、有料版ではJSONバックアップを推奨します。これは税金や会計のアドバイスではなく、作る数を決めるための計算です。'));
   formRoot.append(intro);
 
