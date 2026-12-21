@@ -257,7 +257,7 @@ label span{font-size:12.5px;line-height:1.5}
 <div id="unlock-gate" role="dialog" aria-modal="true" aria-labelledby="ug-title">
   <div class="ug-card">
     <h1 id="ug-title">イラスト依頼キャパ・納期・単価プランナー<br>有料版</h1>
-    <p>BOOTHで購入したZIPに入っている解除コードを入力してください。一度入力すれば、このブラウザでは次回から不要です。</p>
+    <p>購入後ZIP内のリンクをタップすると自動で開きます。コードを手入力する場合は下に入れてください。一度開けば、このブラウザでは次回から不要です。</p>
     <form id="ug-form">
       <label for="ug-code">解除コード（英数字12文字）</label>
       <input id="ug-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD2345EFGH">
@@ -276,12 +276,30 @@ label span{font-size:12.5px;line-height:1.5}
   var gate=document.getElementById('unlock-gate');
   function unlock(){ gate.remove(); document.documentElement.style.overflow=''; }
   document.documentElement.style.overflow='hidden';
-  try{ if(localStorage.getItem(KEY)===EXPECTED){ unlock(); return; } }catch(e){}
   function normalize(s){ return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
   async function sha256hex(text){
     var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
   }
+  function stripHash(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  try{ if(localStorage.getItem(KEY)===EXPECTED){ stripHash(); unlock(); return; } }catch(e){}
+  // ZIP内リンク（paid.html#コード）からの自動解除。コードはハッシュ照合のみで、解除後はURLから消す。
+  (async function(){
+    var frag=normalize(decodeURIComponent((location.hash||'').replace(/^#/,'')));
+    if(!frag) return;
+    try{
+      var hash=await sha256hex(frag);
+      stripHash();
+      if(hash===EXPECTED){
+        try{ localStorage.setItem(KEY, EXPECTED); }catch(e){}
+        unlock();
+      }else{
+        var err=document.getElementById('ug-err');
+        err.textContent='リンクのコードが合いませんでした。ZIP内の案内を確認してください。';
+        err.style.display='block';
+      }
+    }catch(e){ stripHash(); }
+  })();
   document.getElementById('ug-form').addEventListener('submit', async function(ev){
     ev.preventDefault();
     var err=document.getElementById('ug-err');
