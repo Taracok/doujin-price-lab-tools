@@ -252,7 +252,7 @@ input::placeholder,textarea::placeholder{color:#a9b2c6;opacity:1;font-weight:500
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
 ① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
 ② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
-③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
+③ 結果は自動で変わります。入力は自動で保存されます。次に開いた時もそのまま残ります（この端末の中だけに保存）
 </div>
 <div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリで開いただけの表示画面では、この道具は動きません。PC／Macのブラウザ（SafariやChromeなど）で開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header>
@@ -653,16 +653,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
     return { version: state.version, settings, types, jobs, scenario };
   }
 
+  const SAMPLE_FLAG_KEY = STORAGE_KEY + '-sample-loaded';
   let state = load() || blankState();
   if (!paid) {
     state.types = state.types.slice(0, LIMITS.types);
     state.jobs = state.jobs.filter((j) => j.typeId === state.types[0].id).slice(0, LIMITS.jobs);
   }
 
+  // 旧バージョンは初回表示がサンプル実値で、それが自動保存されていた。
+  // 保存データがサンプルと完全一致（ID類を除く）し、かつ「サンプルを
+  // 読み込む」を押した記録がない場合だけ、空欄に戻す。少しでも自分で
+  // 変えたデータは完全一致しないので消えない。
+  function stripForCompare(v) {
+    if (Array.isArray(v)) return v.map(stripForCompare);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).sort().forEach((k) => {
+        if (['id', 'typeId', '_ex', 'version'].includes(k)) return;
+        o[k] = stripForCompare(v[k]);
+      });
+      return o;
+    }
+    return v;
+  }
+  function isUntouchedLegacySample(st) {
+    const norm = (x) => JSON.stringify(stripForCompare(x));
+    const target = norm(st);
+    if (target === norm(EXAMPLE)) return true;
+    const freeEx = JSON.parse(JSON.stringify(EXAMPLE));
+    freeEx.types = freeEx.types.slice(0, 1);
+    freeEx.jobs = freeEx.jobs.filter((j) => j.typeId === EXAMPLE.types[0].id);
+    freeEx.scenario.typeId = EXAMPLE.types[0].id;
+    return target === norm(freeEx);
+  }
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? C.normalizeState(JSON.parse(raw)) : null;
+      if (!raw) return null;
+      const st = C.normalizeState(JSON.parse(raw));
+      if (!localStorage.getItem(SAMPLE_FLAG_KEY) && isUntouchedLegacySample(st)) {
+        localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return st;
     } catch (e) { return null; }
   }
   function save() {
@@ -933,8 +966,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       <h2>入力の保存と印刷</h2>
       <p class="small">入力はこのブラウザ（SafariやChromeなど）の中だけに保存され、外に送られません。スマホやパソコンを変えると引き継がれないので、${paid ? '保存ファイル（JSON）を時々作っておいてください。' : '大事な数字は別に控えてください。'}</p>
       <div class="actions">
-        <button type="button" class="secondary" data-action="sample">例の数字を入力する</button>
-        <button type="button" class="secondary" data-action="clear">入力を空にする</button>
+        <button type="button" class="secondary" data-action="clear">入力を空欄に戻す</button>
         ${paid ? `
         <button type="button" data-action="export-json">保存ファイルを作る（JSON）</button>
         <button type="button" class="secondary" data-action="import-json">保存ファイルを読み込む</button>
@@ -953,6 +985,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
         <p>制作時間だけ見ると割に合って見える依頼でも、連絡・修正・手数料を入れると本当の時給（実質時給）はだいぶ下がります。ここでは働ける時間から、月に受けられる件数といちばん早く渡せる日を出し、「受けてよいか」「いくらなら割に合うか」を先に決められるようにします。</p>
         <p class="small">入力欄は最初は空欄で、うっすらグレーの「例：…」が入っています。空欄の項目はその例の数字で計算しているので、自分の数字を入れるとその値で計算し直します。</p>
         <p class="small">入力するたびに自動で再計算・保存されます。${paid ? '' : '無料版は1メニュー・待ちの依頼5件までです。複数メニューの比較、追加で受けた場合の予想、連絡文のひな形、保存ファイル・表のファイル・印刷は有料版です。'}</p>
+        <div class="actions"><button type="button" data-action="sample">分からない時はサンプルを読み込む</button></div>
       </section>
       ${settingsHtml()}
       ${typesHtml()}
@@ -1048,6 +1081,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       state.jobs.splice(index, 1);
       render();
     } else if (action === 'sample') {
+      try { localStorage.setItem(SAMPLE_FLAG_KEY, '1'); } catch (e) { /* 保存できない環境でも続行 */ }
       state = C.defaultState();
       if (!paid) {
         state.types = state.types.slice(0, 1);
@@ -1056,6 +1090,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Commission
       render();
     } else if (action === 'clear') {
       if (confirm('入力をすべて空にしますか？（空欄の項目は例の数字で計算されます）')) {
+        try { localStorage.removeItem(SAMPLE_FLAG_KEY); } catch (e) { /* 続行 */ }
         state = blankState();
         state.types = state.types.slice(0, 1);
         state.jobs = [];

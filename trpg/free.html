@@ -68,7 +68,7 @@ p.hint{margin:6px 0 10px}
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
 ① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
 ② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
-③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
+③ 結果は自動で変わります。入力は自動で保存されます。次に開いた時もそのまま残ります（この端末の中だけに保存）
 </div>
 <div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header><h1>GMの頭の中を空ける TRPGセッション進行キット<span class="badge" id="planBadge"></span></h1>
@@ -87,8 +87,8 @@ p.hint{margin:6px 0 10px}
 <div class="bar" style="margin-top:12px"><i id="barFill"></i></div>
 <p id="nextScene"></p><div class="warn" id="clueWarn" style="display:none"></div>
 <p class="hint no-print">「残り目安」は、まだ終わっていない場面の目安時間を足したものです（場面にチェックを入れると減ります）。緑のバーは終わった場面の割合、「次の場面」はチェックが付いていない最初の場面です。警告は、「重要」にした手がかりをまだ参加者に見せていないときに出ます。</p>
-<div class="row no-print"><button class="ghost" id="loadSample">架空の例（サンプル）を全部読み込む</button>
-<button class="danger" id="clearAll">この回（セッション）を空にする</button></div></section>
+<div class="row no-print"><button id="loadSample">分からない時はサンプルを読み込む</button>
+<button class="ghost" id="clearAll">この回（セッション）を空欄に戻す</button></div></section>
 
 <section class="card"><h2>場面カード</h2><p class="hint no-print">終わった場面に左のチェックを入れると、上の「残り目安」と「次の場面」が自動で更新されます。</p><div id="scenes"></div>
 <div class="grid no-print"><div><label>場面名</label><input id="scTitle" placeholder="例：灯台守の小屋を調べる"><small class="hint no-print">これから起きる場面の名前です。例：酒場で依頼を受ける。「場面を追加」を押すと上のリストに入ります。</small></div>
@@ -322,9 +322,30 @@ p.hint{margin:6px 0 10px}
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // 旧バージョンは初回表示がサンプル実値で、それが自動保存されていた。
+  // 保存データがサンプルと完全一致（IDを除く）し、かつ「サンプルを
+  // 読み込む」を押した記録がない場合だけ、空欄に戻す。少しでも自分で
+  // 変えたデータは完全一致しないので消えない。
+  const SAMPLE_FLAG_KEY = KEY + '-sample-loaded';
+  const stripForCompare = (v) => {
+    if (Array.isArray(v)) return v.map(stripForCompare);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).sort().forEach(k => { if (k !== 'id' && k !== 'activeId' && k !== 'version') o[k] = stripForCompare(v[k]); });
+      return o;
+    }
+    return v;
+  };
   let state;
-  try { state = C.normalizeState(JSON.parse(localStorage.getItem(KEY) || 'null'), PLAN); }
-  catch (e) { state = C.normalizeState(null, PLAN); }
+  try {
+    state = C.normalizeState(JSON.parse(localStorage.getItem(KEY) || 'null'), PLAN);
+    const sampleState = { version: 1, sessions: [C.sampleSession()], activeId: '' };
+    if (!localStorage.getItem(SAMPLE_FLAG_KEY)
+        && JSON.stringify(stripForCompare(state)) === JSON.stringify(stripForCompare(sampleState))) {
+      localStorage.removeItem(KEY);
+      state = C.normalizeState(null, PLAN);
+    }
+  } catch (e) { state = C.normalizeState(null, PLAN); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const cur = () => state.sessions.find(s => s.id === state.activeId) || state.sessions[0];
   // 「例」表示専用のサンプル。実データ(state)には入れないので、保存・書き出し・印刷には出ない。
@@ -369,7 +390,7 @@ p.hint{margin:6px 0 10px}
     const anyGhost = KINDS.some(k => !s[k].length);
     const note = $('exampleNote');
     note.style.display = anyGhost ? '' : 'none';
-    if (anyGhost) note.textContent = 'うっすら灰色の「例」は見本です。入力・追加すると自分の内容に切り替わります。例のチェックやボタンを触ると、その項目だけ自分のデータとして引き継いで操作できます（全部まとめて使いたいときは下の「架空サンプルを読み込む」）。';
+    if (anyGhost) note.textContent = 'うっすら灰色の「例」は見本です。入力・追加すると自分の内容に切り替わります。例のチェックやボタンを触ると、その項目だけ自分のデータとして引き継いで操作できます（全部まとめて使いたいときは下の「分からない時はサンプルを読み込む」）。';
     const p = C.progress(ds), cs = C.clueStats(ds), hs = C.handoutStats(ds), nx = C.nextScene(ds);
     $('kpis').className = 'kpis' + gCls(derivedGhost);
     $('kpis').innerHTML = `
@@ -478,9 +499,11 @@ p.hint{margin:6px 0 10px}
   $('timerReset').onclick = () => { timerSec = 0; renderTimer(); };
 
   $('loadSample').onclick = () => { if (!confirm('例（サンプル）の回で置き換えますか？今の内容は消えます。')) return;
+    try { localStorage.setItem(SAMPLE_FLAG_KEY, '1'); } catch (e) {}
     const smp = C.sampleSession(); const i = state.sessions.findIndex(s => s.id === state.activeId);
     state.sessions[i] = smp; state.activeId = smp.id; save(); render(); };
   $('clearAll').onclick = () => { if (!confirm('この回（セッション）の内容を全部消しますか？消すと例の表示に戻ります。')) return;
+    try { localStorage.removeItem(SAMPLE_FLAG_KEY); } catch (e) {}
     const s = C.emptySession(); const i = state.sessions.findIndex(x => x.id === state.activeId);
     state.sessions[i] = s; state.activeId = s.id; save(); render(); };
 

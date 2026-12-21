@@ -243,7 +243,7 @@ label .field-help{display:block;color:var(--muted);font-weight:500;font-size:12.
 <b style="font-size:18px">使い方は3ステップだけ</b><br>
 ① 黄色い欄・入力欄に自分の数字を入れる（消す作業はいりません）<br>
 ② 空欄の所は、うっすらグレーの例の数字で計算しています<br>
-③ 結果は自動で変わります。入力はこの端末の中だけに保存されます
+③ 結果は自動で変わります。入力は自動で保存されます。次に開いた時もそのまま残ります（この端末の中だけに保存）
 </div>
 <div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
 <header>
@@ -558,9 +558,32 @@ function sampleProducts() {
   handmade.channels=[channel('イベント手売り','event',40),channel('委託販売（架空例）','consignment',60,{consignmentRate:30,actualShipping:0})];
   return [acrylic,book,handmade];
 }
-function sampleState() {
-  const products = PAID ? sampleProducts() : [(() => { const p=sampleProducts()[0]; p.estimates=p.estimates.slice(0,2); p.channels=[channel('イベント手売り','event',100)]; return p; })()];
+function sampleCandidate(paidFlag) {
+  const products = paidFlag ? sampleProducts() : [(() => { const p=sampleProducts()[0]; p.estimates=p.estimates.slice(0,2); p.channels=[channel('イベント手売り','event',100)]; return p; })()];
   return {version:DoujinCore.DATA_VERSION,appVersion:DoujinCore.APP_VERSION,products,activeProductId:products[0].id};
+}
+function sampleState() { return sampleCandidate(PAID); }
+// 旧バージョンは初回表示がサンプル実値で、それが自動保存されていた。
+// 保存データがサンプルと完全一致（ID・旧シナリオ名を除く）し、かつ
+// 「サンプルを読み込む」を押した記録がない場合だけ、空欄に戻す。
+// 少しでも自分で変えたデータは完全一致しないので消えない。
+const SAMPLE_FLAG_KEY = STORAGE_KEY + '-sample-loaded';
+function stripForCompare(v) {
+  if (Array.isArray(v)) return v.map(stripForCompare);
+  if (v && typeof v === 'object') {
+    const o = {};
+    Object.keys(v).sort().forEach(k => {
+      if (['id','activeProductId','version','appVersion'].includes(k)) return;
+      o[k] = stripForCompare(v[k]);
+    });
+    return o;
+  }
+  return v;
+}
+function isUntouchedLegacySample(st) {
+  const norm = (x) => JSON.stringify(stripForCompare(normalizeScenarioNames(clone(x))));
+  const target = norm(st);
+  return target === norm(sampleCandidate(true)) || target === norm(sampleCandidate(false));
 }
 function initialState() {
   const p=blankProduct();
@@ -568,8 +591,14 @@ function initialState() {
 }
 function normalizeScenarioNames(st){ const old={pessimistic:'悲観',standard:'標準',optimistic:'楽観'}; const easy={pessimistic:'あまり売れなかったら',standard:'ふつうに売れたら',optimistic:'よく売れたら'}; (st.products||[]).forEach(pr=>(pr.scenarios||[]).forEach(sc=>{ if(sc.name===old[sc.id])sc.name=easy[sc.id]; })); return st; }
 let state;
-try { const saved=localStorage.getItem(STORAGE_KEY); state=saved?normalizeScenarioNames(DoujinCore.migrateState(JSON.parse(saved))):initialState(); }
-catch(e){ state=initialState(); }
+try {
+  const saved=localStorage.getItem(STORAGE_KEY);
+  state=saved?normalizeScenarioNames(DoujinCore.migrateState(JSON.parse(saved))):initialState();
+  if (saved && !localStorage.getItem(SAMPLE_FLAG_KEY) && isUntouchedLegacySample(state)) {
+    localStorage.removeItem(STORAGE_KEY);
+    state=initialState();
+  }
+} catch(e){ state=initialState(); }
 if (!PAID) { state.products=state.products.slice(0,1); const p=state.products[0]; p.estimates=p.estimates.slice(0,2); p.channels=p.channels.slice(0,1); if(p.channels[0])p.channels[0].mix=100; p.scenarios=p.scenarios.slice(0,3); }
 let product = () => state.products.find(p=>p.id===state.activeProductId) || state.products[0];
 function save(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){} }
@@ -598,9 +627,8 @@ function renderForm(){
   const intro=section('はじめに', PAID?'複数の商品・見積もり・売る場所ごとの割合・値段のくらべ・保存／出力まで使えます。':'1商品・見積もり2件・売る場所1種で、元が取れる個数（損益分岐）まで最後まで計算できます。');
   intro.append(el('p','notice','入力欄は空欄から始まります。空欄のところは、うっすらグレーの「例」の数字で計算しています。自分の数字を入れると、その数字で計算し直します。入力順：商品と値段 → 発注見積もり → 売る場所と手数料 → 売れ方の予想 → 結果。例の数字はすべて架空です。手数料の例は2026-12-21時点の確認用であり、出品・発注前に必ず公式ページで再確認してください。'));
   const actions=el('div','actions');
-  actions.append(button('サンプルを読み込む',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){state=sampleState();structural();} },'secondary'));
-  actions.append(button('空欄から始める',()=>{ if(confirm('現在の入力を消して空欄に戻しますか？（空欄は例の数字で計算されます）')){const np=blankProduct();state={version:1,appVersion:DoujinCore.APP_VERSION,products:[np],activeProductId:np.id};structural();} },'secondary'));
-  actions.append(button('保存データを削除',()=>{ if(confirm('このブラウザに保存した入力を削除しますか？')){localStorage.removeItem(STORAGE_KEY);state=initialState();structural();} },'danger'));
+  actions.append(button('分からない時はサンプルを読み込む',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){try{localStorage.setItem(SAMPLE_FLAG_KEY,'1');}catch(e){} state=sampleState();structural();} }));
+  actions.append(button('保存データを削除して空欄に戻す',()=>{ if(confirm('このブラウザに保存した入力を削除して空欄に戻しますか？')){localStorage.removeItem(STORAGE_KEY);try{localStorage.removeItem(SAMPLE_FLAG_KEY);}catch(e){} state=initialState();structural();} },'danger'));
   intro.append(actions,el('p','small','データはこのブラウザ内だけに保存され、外部送信されません。ブラウザのデータを消すと入力も消えるため、有料版ではJSONバックアップを推奨します。これは税金や会計のアドバイスではなく、作る数を決めるための計算です。'));
   formRoot.append(intro);
 
