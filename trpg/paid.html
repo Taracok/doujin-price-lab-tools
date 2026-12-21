@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRPG GMセッション進行キット 有料版</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#2b2118;color:#2e2418}
+header{background:linear-gradient(135deg,#3a2a1a,#5a3d22 55%,#7a4a1e);color:#f7ead2;padding:28px 20px;position:relative;overflow:hidden}
+header::after{content:"⚄ ⚂ ⚅";position:absolute;right:18px;top:8px;font-size:64px;opacity:.18;letter-spacing:8px}
+header h1{margin:0 0 6px;font-size:28px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+header p{margin:0;opacity:.9}.badge{display:inline-block;background:#c98a2d;color:#2b2118;font-weight:700;border-radius:999px;padding:2px 12px;margin-left:8px;font-size:13px;vertical-align:middle}
+main{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#f6ecd9;border:1px solid #d9c49a;border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card h2{margin:0 0 12px;font-size:19px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;color:#5a3d22;border-bottom:2px dashed #c9a86a;padding-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#fff8ea;border:1px solid #e2cf9f;border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:24px;color:#7a4a1e}.kpi span{font-size:12px;color:#7a6a4d}
+.warn{background:#fbe3d5;border:1px solid #d98a5a;border-radius:10px;padding:10px 14px;margin-top:10px}
+input,textarea,select{width:100%;padding:9px;border:1px solid #c9b183;border-radius:8px;background:#fffdf6;font-size:15px}
+label{font-size:13px;color:#6a573a;display:block;margin:8px 0 3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+button{background:#7a4a1e;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}
+button:hover{background:#96601f}button.ghost{background:#e8d9b8;color:#5a3d22}button.danger{background:#b04a32}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c98a2d;outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.item{display:flex;gap:10px;align-items:flex-start;background:#fff8ea;border:1px solid #e2cf9f;border-radius:10px;padding:10px 12px;margin:8px 0}
+.item .grow{flex:1}.item small{color:#7a6a4d;display:block}
+.done{opacity:.55}.done .t{text-decoration:line-through}
+.tag{font-size:11px;background:#c98a2d;color:#fff;border-radius:999px;padding:1px 8px}
+.tag.imp{background:#b04a32}
+.timer{font-size:44px;font-weight:700;text-align:center;color:#5a3d22;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#e8d9b8;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#7a9a3d}
+.hp-down{color:#b04a32;font-weight:700}.hp-critical{color:#c96a1e;font-weight:700}
+.note{font-size:13px;color:#7a6a4d}
+@media print{body{background:#fff}header,.no-print{display:none!important}.card{box-shadow:none;break-inside:avoid;border-color:#999}}
+
+/* UI改善 2026-12-21 */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+input,textarea,select{font-size:16px;min-height:48px}
+input[type=checkbox]{width:28px;height:28px;min-height:28px;flex:0 0 auto;accent-color:#7a4a1e;margin-top:2px}
+button{min-height:48px;padding:12px 18px}
+button.ghost,button.danger{min-height:44px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.kpi b{font-size:28px}
+.warn{border:2px solid #b04a32;border-left:10px solid #b04a32;background:#fde8d8;font-weight:800;font-size:16px;line-height:1.6;padding:14px 16px}
+.item{align-items:center}
+.item .grow{min-width:0;overflow-wrap:anywhere}
+label{font-size:14px;font-weight:700}
+.note{line-height:1.6}
+@media(max-width:560px){
+  header{padding:24px 16px}header h1{font-size:24px;padding-right:56px}
+  .card{padding:16px 14px}
+  .row button{flex:1 1 40%}
+  .item{flex-wrap:wrap}
+}
+</style></head>
+<body>
+<style>
+#unlock-gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#17233f,#24365e);color:#fff8ec;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+#unlock-gate .ug-card{background:#fff;color:#17233f;border-radius:22px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#unlock-gate h1{font-size:21px;line-height:1.45;margin:0 0 8px}
+#unlock-gate p{font-size:15px;line-height:1.7;margin:0 0 14px;color:#5d6a84}
+#unlock-gate label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+#unlock-gate input{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.12em;text-transform:uppercase;padding:14px;border:2px solid #e4ddcf;border-radius:14px;min-height:52px}
+#unlock-gate button{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:15px;border:0;border-radius:14px;background:#c98a2d;color:#fff;min-height:54px;cursor:pointer}
+#unlock-gate .ug-err{display:none;margin-top:12px;background:#ffe3de;color:#c93a2e;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700}
+#unlock-gate .ug-links{margin-top:18px;font-size:14px;line-height:1.9}
+#unlock-gate a{color:#0b7c70;font-weight:700}
+@media print{#unlock-gate{display:none!important}}
+</style>
+<div id="unlock-gate" role="dialog" aria-modal="true" aria-labelledby="ug-title">
+  <div class="ug-card">
+    <h1 id="ug-title">TRPG GMセッション進行キット<br>有料版</h1>
+    <p>BOOTHで購入したZIPに入っている解除コードを入力してください。一度入力すれば、このブラウザでは次回から不要です。</p>
+    <form id="ug-form">
+      <label for="ug-code">解除コード（英数字12文字）</label>
+      <input id="ug-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD2345EFGH">
+      <button type="submit">解除して使う</button>
+      <div class="ug-err" id="ug-err">コードが違います。ZIP内の案内を確認してください。</div>
+    </form>
+    <div class="ug-links">
+      まだ購入していない方は <a href="https://doujin-price-lab.booth.pm/items/9462205">BOOTHで購入（1,280円・買い切り、月額なし）</a><br>
+      まずは <a href="free.html">無料版を試す</a> ／ <a href="../index.html">商品一覧へ戻る</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var EXPECTED="4158727bd03951c49ff25300997e83e9d5b92b7fe4a1aa58b27f4722a959acd5", KEY="doujin-price-lab-unlock-trpg";
+  var gate=document.getElementById('unlock-gate');
+  function unlock(){ gate.remove(); document.documentElement.style.overflow=''; }
+  document.documentElement.style.overflow='hidden';
+  try{ if(localStorage.getItem(KEY)===EXPECTED){ unlock(); return; } }catch(e){}
+  function normalize(s){ return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  async function sha256hex(text){
+    var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }
+  document.getElementById('ug-form').addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    var err=document.getElementById('ug-err');
+    try{
+      var hash=await sha256hex(normalize(document.getElementById('ug-code').value));
+      if(hash===EXPECTED){
+        try{ localStorage.setItem(KEY, EXPECTED); }catch(e){}
+        unlock();
+      }else{ err.textContent='コードが違います。ZIP内の案内を確認してください。'; err.style.display='block'; }
+    }catch(e){
+      err.textContent='この環境では解除できません。httpsのURLで開いてください。';
+      err.style.display='block';
+    }
+  });
+})();
+</script>
+<div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
+<header><h1>GMの頭の中を空ける TRPGセッション進行キット<span class="badge" id="planBadge"></span></h1>
+<p>場面・手がかり・NPC・ハンドアウト・行動順を、準備から記録まで1か所で。入力はブラウザ内だけに保存され、外部に送信されません。</p></header>
+<main>
+<section class="card no-print" id="sessionBar"><h2>セッション</h2>
+<div class="row"><select id="sessionSel" style="flex:1"></select>
+<button id="newSession">新規</button><button class="ghost" id="dupSession">複製</button><button class="danger" id="delSession">削除</button></div></section>
+
+<section class="card"><h2>セッション概要</h2>
+<div class="grid"><div><label>タイトル</label><input id="title"></div>
+<div><label>開催日</label><input id="date" placeholder="例：12/25 21:00"></div></div>
+<label>このセッションのゴール</label><input id="goal" placeholder="例：嵐の夜明けまでに灯台へ火を戻す">
+<div class="kpis" id="kpis" style="margin-top:14px"></div>
+<div class="bar" style="margin-top:12px"><i id="barFill"></i></div>
+<p id="nextScene"></p><div class="warn" id="clueWarn" style="display:none"></div>
+<div class="row no-print"><button class="ghost" id="loadSample">架空サンプルを読み込む</button>
+<button class="danger" id="clearAll">このセッションを空にする</button></div></section>
+
+<section class="card"><h2>場面カード</h2><div id="scenes"></div>
+<div class="grid no-print"><div><label>場面名</label><input id="scTitle" placeholder="例：灯台守の小屋を調べる"></div>
+<div><label>場所</label><input id="scPlace"></div>
+<div><label>目的・出す情報</label><input id="scPurpose"></div>
+<div><label>目安（分）</label><input id="scMinutes" type="number" min="0" value="30"></div></div>
+<div class="row no-print"><button id="addScene">場面を追加</button></div></section>
+
+<section class="card"><h2>手がかり開示チェック</h2><div id="clues"></div>
+<div class="grid no-print"><div><label>手がかり</label><input id="clText"></div>
+<div><label>出す場面</label><input id="clScene"></div></div>
+<label class="no-print"><input type="checkbox" id="clImportant" style="width:auto"> 重要な手がかり（出し忘れ警告の対象）</label>
+<div class="row no-print"><button id="addClue">手がかりを追加</button></div></section>
+
+<section class="card"><h2>NPCメモ</h2><div id="npcs"></div>
+<div class="grid no-print"><div><label>名前</label><input id="npcName"></div>
+<div><label>役割</label><input id="npcRole" placeholder="依頼人／目撃者など"></div>
+<div><label>態度</label><input id="npcAttitude"></div>
+<div><label>秘密・隠し事</label><input id="npcSecret"></div></div>
+<div class="row no-print"><button id="addNpc">NPCを追加</button></div></section>
+
+<section class="card"><h2>ハンドアウト</h2><div id="handouts"></div>
+<div class="grid no-print"><div><label>タイトル</label><input id="hoTitle"></div>
+<div><label>渡す相手・タイミング</label><input id="hoRecipient"></div></div>
+<div class="row no-print"><button id="addHo">ハンドアウトを追加</button></div></section>
+
+<section class="card"><h2>行動順・HP</h2><div id="order"></div>
+<div class="grid no-print"><div><label>名前</label><input id="ordName"></div>
+<div><label>先制値</label><input id="ordInit" type="number" value="10"></div>
+<div><label>HP（最大）</label><input id="ordHp" type="number" value="10"></div></div>
+<div class="row no-print"><button id="addOrder">追加</button></div></section>
+
+<section class="card"><h2>任意カウンター</h2><div id="counters"></div>
+<div class="grid no-print"><div><label>名前</label><input id="cntName" placeholder="例：嵐までの残り時間"></div>
+<div><label>初期値</label><input id="cntValue" type="number" value="0"></div></div>
+<div class="row no-print"><button id="addCounter">カウンターを追加</button></div></section>
+
+<section class="card no-print"><h2>タイマー</h2><div class="timer" id="timer">00:00</div>
+<div class="row" style="justify-content:center"><button id="timerStart">開始</button>
+<button class="ghost" id="timerStop">停止</button><button class="ghost" id="timerReset">リセット</button></div></section>
+
+<section class="card"><h2>セッション記録</h2>
+<label>終わった後のメモ（次回への引き継ぎ、PLの反応、残した伏線）</label>
+<textarea id="log" rows="6"></textarea></section>
+
+<section class="card no-print" id="ioCard"><h2>印刷シート・入出力（有料版）</h2>
+<div class="row"><button id="printSheets">印刷シートを開く</button>
+<button class="ghost" id="exportJson">JSON書き出し</button>
+<button class="ghost" id="exportCsv">CSV書き出し</button></div>
+<label>JSON読み込み</label><input type="file" id="importFile" accept=".json,application/json">
+<p class="note">印刷では準備・場面・手がかり・NPC・行動順・記録がシートとして出ます。</p></section>
+
+<section class="card no-print" id="freeNote"><h2>無料版について</h2>
+<p>無料版は1セッション、場面10件・手がかり20件まで実際に進行に使えます。複数セッション保存、印刷シート一式、JSON/CSV入出力は有料版（1,280円・買い切り、月額なし）です。</p></section>
+
+<p class="note">特定のTRPGシステムのルールやシナリオ本文は含みません。サンプルは架空です。頒布価格の実験室</p>
+</main>
+<script>window.__PLAN__="paid";</script>
+<script>// TRPG GMセッション進行キット core (pure logic, testable)
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TRPGCore = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  let seq = 0;
+  const uid = (p) => (p || 'id') + '-' + Date.now().toString(36) + '-' + (++seq);
+  const str = (v, d) => (typeof v === 'string' ? v : (d || ''));
+  const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : (d || 0); };
+  const bool = (v) => v === true;
+  const arr = (v) => (Array.isArray(v) ? v : []);
+
+  const LIMITS = {
+    free: { sessions: 1, scenes: 10, clues: 20, npcs: 10, handouts: 10, order: 12, counters: 6, print: false, io: false },
+    paid: { sessions: 20, scenes: 200, clues: 300, npcs: 100, handouts: 100, order: 50, counters: 30, print: true, io: true }
+  };
+
+  function emptySession(title) {
+    return {
+      id: uid('session'), title: str(title, '新しいセッション'), date: '', goal: '',
+      scenes: [], clues: [], npcs: [], handouts: [], order: [], counters: [], log: ''
+    };
+  }
+
+  function sampleSession() {
+    const s = emptySession('霧の港町と消えた灯台守（架空サンプル）');
+    s.date = ''; s.goal = '灯台守の行方を追い、嵐の夜明けまでに灯台へ火を戻す';
+    s.scenes = [
+      { id: uid('sc'), title: '港町の酒場で依頼を受ける', place: '酒場「錨亭」', purpose: '依頼と報酬、灯台守の人柄を伝える', minutes: 20, done: false },
+      { id: uid('sc'), title: '灯台守の小屋を調べる', place: '岬の小屋', purpose: '手がかり2つを出す', minutes: 30, done: false },
+      { id: uid('sc'), title: '漁師たちへの聞き込み', place: '魚市場', purpose: '目撃証言と噂を分ける', minutes: 25, done: false },
+      { id: uid('sc'), title: '干潟の洞窟へ', place: '干潮の洞窟', purpose: '危険な探索と救出', minutes: 45, done: false },
+      { id: uid('sc'), title: '嵐の中で灯台へ', place: '灯台', purpose: 'クライマックスと結末', minutes: 40, done: false }
+    ];
+    s.clues = [
+      { id: uid('cl'), text: '小屋の机に、濡れた海図と新しいロウソク', scene: '灯台守の小屋を調べる', disclosed: false, important: true },
+      { id: uid('cl'), text: '漁師の証言：昨夜、灯台の光が3回点滅した', scene: '漁師たちへの聞き込み', disclosed: false, important: true },
+      { id: uid('cl'), text: '洞窟入口に、引きずったような跡', scene: '干潟の洞窟へ', disclosed: false, important: false },
+      { id: uid('cl'), text: '酒場の主人は灯台守に借りがある', scene: '港町の酒場で依頼を受ける', disclosed: false, important: false }
+    ];
+    s.npcs = [
+      { id: uid('npc'), name: 'マレア（酒場の主人）', role: '依頼人', attitude: '協力的', secret: '灯台守に昔の借りがある' },
+      { id: uid('npc'), name: 'トビ（若い漁師）', role: '目撃者', attitude: 'おびえている', secret: '夜に洞窟へ近づいたことを隠している' }
+    ];
+    s.handouts = [
+      { id: uid('ho'), title: '依頼の手紙', recipient: '全員', given: false },
+      { id: uid('ho'), title: '濡れた海図の写し', recipient: '小屋を調べた人', given: false }
+    ];
+    s.order = [
+      { id: uid('ord'), name: 'PC1', init: 15, hp: 20, maxHp: 20 },
+      { id: uid('ord'), name: 'PC2', init: 12, hp: 16, maxHp: 16 },
+      { id: uid('ord'), name: '洞窟の番人', init: 10, hp: 24, maxHp: 24 }
+    ];
+    s.counters = [
+      { id: uid('cnt'), name: '嵐までの残り時間（刻）', value: 6 },
+      { id: uid('cnt'), name: '灯台の燃料', value: 3 }
+    ];
+    s.log = '';
+    return s;
+  }
+
+  function normalizeSession(raw) {
+    const r = (raw && typeof raw === 'object') ? raw : {};
+    const s = emptySession(str(r.title, '新しいセッション'));
+    s.id = str(r.id, s.id); s.date = str(r.date); s.goal = str(r.goal); s.log = str(r.log);
+    s.scenes = arr(r.scenes).map(x => ({ id: str(x.id, uid('sc')), title: str(x.title), place: str(x.place), purpose: str(x.purpose), minutes: Math.max(0, num(x.minutes)), done: bool(x.done) }));
+    s.clues = arr(r.clues).map(x => ({ id: str(x.id, uid('cl')), text: str(x.text), scene: str(x.scene), disclosed: bool(x.disclosed), important: bool(x.important) }));
+    s.npcs = arr(r.npcs).map(x => ({ id: str(x.id, uid('npc')), name: str(x.name), role: str(x.role), attitude: str(x.attitude), secret: str(x.secret) }));
+    s.handouts = arr(r.handouts).map(x => ({ id: str(x.id, uid('ho')), title: str(x.title), recipient: str(x.recipient), given: bool(x.given) }));
+    s.order = arr(r.order).map(x => ({ id: str(x.id, uid('ord')), name: str(x.name), init: num(x.init), hp: num(x.hp), maxHp: Math.max(0, num(x.maxHp)) }));
+    s.counters = arr(r.counters).map(x => ({ id: str(x.id, uid('cnt')), name: str(x.name), value: num(x.value) }));
+    return s;
+  }
+
+  function normalizeState(raw, plan) {
+    const lim = LIMITS[plan] || LIMITS.free;
+    const r = (raw && typeof raw === 'object') ? raw : {};
+    let sessions = arr(r.sessions).map(normalizeSession).slice(0, lim.sessions);
+    if (!sessions.length) sessions = [sampleSession()];
+    let activeId = str(r.activeId);
+    if (!sessions.some(s => s.id === activeId)) activeId = sessions[0].id;
+    return { version: 1, sessions, activeId };
+  }
+
+  function canAdd(state, session, kind, plan) {
+    const lim = LIMITS[plan] || LIMITS.free;
+    if (kind === 'sessions') return state.sessions.length < lim.sessions;
+    return arr(session && session[kind]).length < (lim[kind] ?? 0);
+  }
+
+  function progress(session) {
+    const scenes = arr(session.scenes);
+    const done = scenes.filter(s => s.done).length;
+    return { done, total: scenes.length, pct: scenes.length ? Math.round(done / scenes.length * 100) : 0 };
+  }
+  function remainingMinutes(session) {
+    return arr(session.scenes).filter(s => !s.done).reduce((a, s) => a + Math.max(0, num(s.minutes)), 0);
+  }
+  function totalMinutes(session) {
+    return arr(session.scenes).reduce((a, s) => a + Math.max(0, num(s.minutes)), 0);
+  }
+  function nextScene(session) {
+    return arr(session.scenes).find(s => !s.done) || null;
+  }
+  function clueStats(session) {
+    const clues = arr(session.clues);
+    return {
+      total: clues.length,
+      disclosed: clues.filter(c => c.disclosed).length,
+      importantHidden: clues.filter(c => c.important && !c.disclosed).length
+    };
+  }
+  function handoutStats(session) {
+    const h = arr(session.handouts);
+    return { total: h.length, given: h.filter(x => x.given).length };
+  }
+  function sortOrder(order) {
+    return arr(order).slice().sort((a, b) => num(b.init) - num(a.init));
+  }
+  function hpState(entry) {
+    const hp = num(entry.hp), max = Math.max(0, num(entry.maxHp));
+    if (hp <= 0) return 'down';
+    if (max > 0 && hp <= max / 4) return 'critical';
+    if (max > 0 && hp <= max / 2) return 'hurt';
+    return 'ok';
+  }
+  function formatClock(totalSeconds) {
+    const t = Math.max(0, Math.floor(num(totalSeconds)));
+    const m = Math.floor(t / 60), s = t % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  // CSV: formula-injection safe
+  function csvCell(v) {
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function sessionToCsv(session) {
+    const rows = [['種別', '名前・内容', '場所・場面・相手', 'メモ', '状態']];
+    arr(session.scenes).forEach(s => rows.push(['場面', s.title, s.place, s.purpose + '（目安' + s.minutes + '分）', s.done ? '完了' : '未了']));
+    arr(session.clues).forEach(c => rows.push(['手がかり', c.text, c.scene, c.important ? '重要' : '', c.disclosed ? '開示済' : '未開示']));
+    arr(session.npcs).forEach(n => rows.push(['NPC', n.name, n.role, '態度:' + n.attitude + ' 秘密:' + n.secret, '']));
+    arr(session.handouts).forEach(h => rows.push(['ハンドアウト', h.title, h.recipient, '', h.given ? '配布済' : '未配布']));
+    sortOrder(session.order).forEach(o => rows.push(['行動順', o.name, '先制' + o.init, 'HP ' + o.hp + '/' + o.maxHp, hpState(o)]));
+    arr(session.counters).forEach(c => rows.push(['カウンター', c.name, '', String(c.value), '']));
+    if (session.log) rows.push(['記録', session.log, '', '', '']);
+    return rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  }
+
+  function exportJson(state) {
+    return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), sessions: state.sessions, activeId: state.activeId }, null, 2);
+  }
+  function importJson(text, plan) {
+    let parsed;
+    try { parsed = JSON.parse(text); } catch (e) { throw new Error('JSONとして読み取れませんでした'); }
+    if (!parsed || !Array.isArray(parsed.sessions) || !parsed.sessions.length) throw new Error('セッションデータが見つかりません');
+    return normalizeState(parsed, plan);
+  }
+
+  return { LIMITS, uid, emptySession, sampleSession, normalizeSession, normalizeState, canAdd, progress, remainingMinutes, totalMinutes, nextScene, clueStats, handoutStats, sortOrder, hpState, formatClock, csvCell, sessionToCsv, exportJson, importJson };
+});
+</script>
+<script>(function () {
+  'use strict';
+  const C = window.TRPGCore;
+  const PLAN = window.__PLAN__ === 'paid' ? 'paid' : 'free';
+  const LIM = C.LIMITS[PLAN];
+  const KEY = 'trpg-gm-kit-' + PLAN + '-v1';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let state;
+  try { state = C.normalizeState(JSON.parse(localStorage.getItem(KEY) || 'null'), PLAN); }
+  catch (e) { state = C.normalizeState(null, PLAN); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const cur = () => state.sessions.find(s => s.id === state.activeId) || state.sessions[0];
+
+  // timer
+  let timerSec = 0, timerId = null;
+  function renderTimer() { $('timer').textContent = C.formatClock(timerSec); }
+
+  function limitMsg(kind) {
+    alert('無料版ではここまでです（上限に達しました）。有料版では複数セッション・印刷シート・入出力が使えます。');
+  }
+  function addItem(kind, item) {
+    const s = cur();
+    if (!C.canAdd(state, s, kind, PLAN)) { limitMsg(kind); return false; }
+    s[kind].push(item); save(); render(); return true;
+  }
+
+  function render() {
+    const s = cur();
+    $('planBadge').textContent = PLAN === 'paid' ? '有料版・全部入り' : '無料版';
+    // session bar
+    const sel = $('sessionSel');
+    sel.innerHTML = state.sessions.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('');
+    $('sessionBar').style.display = PLAN === 'paid' ? '' : 'none';
+    $('title').value = s.title; $('date').value = s.date; $('goal').value = s.goal; $('log').value = s.log;
+
+    const p = C.progress(s), cs = C.clueStats(s), hs = C.handoutStats(s), nx = C.nextScene(s);
+    $('kpis').innerHTML = `
+      <div class="kpi"><b>${p.done}/${p.total}</b><span>場面の進行（${p.pct}%）</span></div>
+      <div class="kpi"><b>${C.remainingMinutes(s)}分</b><span>残り目安（全${C.totalMinutes(s)}分）</span></div>
+      <div class="kpi"><b>${cs.disclosed}/${cs.total}</b><span>手がかり開示</span></div>
+      <div class="kpi"><b>${hs.given}/${hs.total}</b><span>ハンドアウト配布</span></div>`;
+    $('barFill').style.width = p.pct + '%';
+    $('nextScene').innerHTML = nx
+      ? `次の場面：<b>${esc(nx.title)}</b>${nx.place ? '（' + esc(nx.place) + '）' : ''} 目安${nx.minutes}分`
+      : (p.total ? '全場面が完了しています。おつかれさまでした。' : '場面をまだ登録していません。');
+    $('clueWarn').style.display = cs.importantHidden ? '' : 'none';
+    if (cs.importantHidden) $('clueWarn').textContent = `⚠ 重要な手がかりがあと${cs.importantHidden}件、未開示のままです。出す場面を決めておきましょう。`;
+
+    $('scenes').innerHTML = s.scenes.map((x, i) => `
+      <div class="item ${x.done ? 'done' : ''}"><input type="checkbox" data-act="scene-done" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t"><b>${i + 1}. ${esc(x.title)}</b></span>
+      <small>${esc(x.place)}／目安${x.minutes}分${x.purpose ? '／' + esc(x.purpose) : ''}</small></div>
+      <button class="ghost" data-act="up" data-kind="scenes" data-id="${esc(x.id)}">↑</button>
+      <button class="danger" data-act="del" data-kind="scenes" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">場面はまだありません。下の欄に場面名と目安時間を入れて「場面を追加」を押してください。迷ったら上の「架空サンプルを読み込む」からどうぞ。</p>';
+
+    $('clues').innerHTML = s.clues.map(x => `
+      <div class="item ${x.disclosed ? 'done' : ''}"><input type="checkbox" data-act="clue-open" data-id="${esc(x.id)}" ${x.disclosed ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t">${esc(x.text)}</span> ${x.important ? '<span class="tag imp">重要</span>' : ''}
+      <small>出す場面：${esc(x.scene || '未定')}／${x.disclosed ? '開示済' : '未開示'}</small></div>
+      <button class="danger" data-act="del" data-kind="clues" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">手がかりはまだありません。出す場面と一緒に登録すると、重要手がかりの出し忘れを警告できます。</p>';
+
+    $('npcs').innerHTML = s.npcs.map(x => `
+      <div class="item"><div class="grow"><b>${esc(x.name)}</b> <span class="tag">${esc(x.role)}</span>
+      <small>態度：${esc(x.attitude)}／秘密：${esc(x.secret)}</small></div>
+      <button class="danger" data-act="del" data-kind="npcs" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+
+    $('handouts').innerHTML = s.handouts.map(x => `
+      <div class="item ${x.given ? 'done' : ''}"><input type="checkbox" data-act="ho-given" data-id="${esc(x.id)}" ${x.given ? 'checked' : ''} style="width:auto;margin-top:4px">
+      <div class="grow"><span class="t">${esc(x.title)}</span><small>渡す相手：${esc(x.recipient)}／${x.given ? '配布済' : '未配布'}</small></div>
+      <button class="danger" data-act="del" data-kind="handouts" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+
+    $('order').innerHTML = C.sortOrder(s.order).map(x => `
+      <div class="item"><div class="grow"><b>${esc(x.name)}</b> <small style="display:inline">先制 ${x.init}</small>
+      <small>HP <span class="hp-${C.hpState(x)}">${x.hp} / ${x.maxHp}</span></small></div>
+      <button class="ghost" data-act="hp" data-id="${esc(x.id)}" data-d="-1">HP-1</button>
+      <button class="ghost" data-act="hp" data-id="${esc(x.id)}" data-d="1">HP+1</button>
+      <button class="danger" data-act="del" data-kind="order" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+
+    $('counters').innerHTML = s.counters.map(x => `
+      <div class="item"><div class="grow"><b>${esc(x.name)}</b>：${x.value}</div>
+      <button class="ghost" data-act="cnt" data-id="${esc(x.id)}" data-d="-1">-1</button>
+      <button class="ghost" data-act="cnt" data-id="${esc(x.id)}" data-d="1">+1</button>
+      <button class="danger" data-act="del" data-kind="counters" data-id="${esc(x.id)}">削除</button></div>`).join('') || '<p class="note">まだありません。下の欄から追加できます。</p>';
+
+    $('ioCard').style.display = PLAN === 'paid' ? '' : 'none';
+    $('freeNote').style.display = PLAN === 'paid' ? 'none' : '';
+    renderTimer();
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const s = cur(), act = b.dataset.act, id = b.dataset.id;
+    if (act === 'del') { s[b.dataset.kind] = s[b.dataset.kind].filter(x => x.id !== id); }
+    if (act === 'up') { const a = s[b.dataset.kind], i = a.findIndex(x => x.id === id); if (i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]]; }
+    if (act === 'hp') { const o = s.order.find(x => x.id === id); if (o) o.hp += Number(b.dataset.d); }
+    if (act === 'cnt') { const o = s.counters.find(x => x.id === id); if (o) o.value += Number(b.dataset.d); }
+    save(); render();
+  });
+  document.addEventListener('change', (e) => {
+    const b = e.target.closest('[data-act]'); const s = cur();
+    if (b) {
+      const id = b.dataset.id;
+      if (b.dataset.act === 'scene-done') { const x = s.scenes.find(v => v.id === id); if (x) x.done = b.checked; }
+      if (b.dataset.act === 'clue-open') { const x = s.clues.find(v => v.id === id); if (x) x.disclosed = b.checked; }
+      if (b.dataset.act === 'ho-given') { const x = s.handouts.find(v => v.id === id); if (x) x.given = b.checked; }
+      save(); render(); return;
+    }
+    if (e.target.id === 'sessionSel') { state.activeId = e.target.value; save(); render(); }
+  });
+
+  ['title', 'date', 'goal', 'log'].forEach(id => $(id).addEventListener('input', () => { cur()[id] = $(id).value; save(); if (id === 'title') render(); }));
+
+  $('addScene').onclick = () => { if (!$('scTitle').value.trim()) return alert('場面名を入れてください');
+    if (addItem('scenes', { id: C.uid('sc'), title: $('scTitle').value.trim(), place: $('scPlace').value.trim(), purpose: $('scPurpose').value.trim(), minutes: Math.max(0, Number($('scMinutes').value) || 0), done: false })) { $('scTitle').value = $('scPlace').value = $('scPurpose').value = ''; } };
+  $('addClue').onclick = () => { if (!$('clText').value.trim()) return alert('手がかりを入れてください');
+    if (addItem('clues', { id: C.uid('cl'), text: $('clText').value.trim(), scene: $('clScene').value.trim(), disclosed: false, important: $('clImportant').checked })) { $('clText').value = $('clScene').value = ''; $('clImportant').checked = false; } };
+  $('addNpc').onclick = () => { if (!$('npcName').value.trim()) return alert('名前を入れてください');
+    if (addItem('npcs', { id: C.uid('npc'), name: $('npcName').value.trim(), role: $('npcRole').value.trim(), attitude: $('npcAttitude').value.trim(), secret: $('npcSecret').value.trim() })) { $('npcName').value = $('npcRole').value = $('npcAttitude').value = $('npcSecret').value = ''; } };
+  $('addHo').onclick = () => { if (!$('hoTitle').value.trim()) return alert('タイトルを入れてください');
+    if (addItem('handouts', { id: C.uid('ho'), title: $('hoTitle').value.trim(), recipient: $('hoRecipient').value.trim(), given: false })) { $('hoTitle').value = $('hoRecipient').value = ''; } };
+  $('addOrder').onclick = () => { if (!$('ordName').value.trim()) return alert('名前を入れてください');
+    const hp = Number($('ordHp').value) || 0;
+    if (addItem('order', { id: C.uid('ord'), name: $('ordName').value.trim(), init: Number($('ordInit').value) || 0, hp, maxHp: hp })) { $('ordName').value = ''; } };
+  $('addCounter').onclick = () => { if (!$('cntName').value.trim()) return alert('名前を入れてください');
+    if (addItem('counters', { id: C.uid('cnt'), name: $('cntName').value.trim(), value: Number($('cntValue').value) || 0 })) { $('cntName').value = ''; } };
+
+  $('timerStart').onclick = () => { if (timerId) return; timerId = setInterval(() => { timerSec++; renderTimer(); }, 1000); };
+  $('timerStop').onclick = () => { clearInterval(timerId); timerId = null; };
+  $('timerReset').onclick = () => { timerSec = 0; renderTimer(); };
+
+  $('loadSample').onclick = () => { if (!confirm('サンプルセッションで置き換えますか？今の内容は消えます。')) return;
+    const smp = C.sampleSession(); const i = state.sessions.findIndex(s => s.id === state.activeId);
+    state.sessions[i] = smp; state.activeId = smp.id; save(); render(); };
+  $('clearAll').onclick = () => { if (!confirm('このセッションの内容を全部消しますか？')) return;
+    const s = C.emptySession(); const i = state.sessions.findIndex(x => x.id === state.activeId);
+    state.sessions[i] = s; state.activeId = s.id; save(); render(); };
+
+  if (PLAN === 'paid') {
+    $('newSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('セッション数の上限です');
+      const s = C.emptySession(); state.sessions.push(s); state.activeId = s.id; save(); render(); };
+    $('dupSession').onclick = () => { if (!C.canAdd(state, null, 'sessions', PLAN)) return alert('セッション数の上限です');
+      const copy = C.normalizeSession(JSON.parse(JSON.stringify(cur()))); copy.id = C.uid('session'); copy.title += '（コピー）';
+      state.sessions.push(copy); state.activeId = copy.id; save(); render(); };
+    $('delSession').onclick = () => { if (state.sessions.length <= 1) return alert('最後の1件は削除できません');
+      if (!confirm('このセッションを削除しますか？')) return;
+      state.sessions = state.sessions.filter(s => s.id !== state.activeId); state.activeId = state.sessions[0].id; save(); render(); };
+    const download = (name, text, type) => { const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+    $('exportJson').onclick = () => download('trpg-sessions.json', C.exportJson(state), 'application/json');
+    $('exportCsv').onclick = () => download('trpg-session.csv', '\uFEFF' + C.sessionToCsv(cur()), 'text/csv');
+    $('importFile').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return;
+      f.text().then(t => { try { state = C.importJson(t, PLAN); save(); render(); alert('読み込みました'); }
+        catch (err) { alert(err.message); } }); });
+    $('printSheets').onclick = () => window.print();
+  }
+
+  render();
+})();
+</script>
+</body></html>

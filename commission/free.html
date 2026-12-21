@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>イラスト依頼キャパ・納期・単価プランナー 無料版</title>
+<style>:root{
+  --ink:#17233f; --ink2:#24365e; --paper:#fff8ec; --card:#ffffff;
+  --muted:#5d6a84; --line:#e4ddcf;
+  --coral:#ff6b57; --coral-dark:#d94a38;
+  --teal:#12a594; --teal-dark:#0b7c70;
+  --sun:#ffc94d; --lav:#8b7cf0; --mint:#dff5ef;
+  --ok:#0b7c70; --okbg:#dcf3ec;
+  --warn:#946200; --warnbg:#fff0c2;
+  --bad:#c93a2e; --badbg:#ffe3de;
+  --radius:22px;
+  --shadow:0 18px 40px rgba(23,35,63,.10),0 3px 10px rgba(23,35,63,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);line-height:1.6;
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:
+    radial-gradient(900px 480px at 110% -80px,rgba(255,201,77,.35),transparent 60%),
+    radial-gradient(800px 520px at -10% 240px,rgba(18,165,148,.16),transparent 60%),
+    linear-gradient(180deg,#fff8ec 0,#fdf3e2 420px,#f7f1e6 100%);
+  background-attachment:fixed;
+}
+::selection{background:var(--sun);color:var(--ink)}
+header{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(620px 380px at 88% -60px,rgba(255,201,77,.55),transparent 62%),
+    radial-gradient(560px 420px at -6% 115%,rgba(18,165,148,.55),transparent 62%),
+    radial-gradient(420px 300px at 62% 130%,rgba(255,107,87,.45),transparent 65%),
+    linear-gradient(128deg,#101a33 0,#17233f 46%,#24365e 100%);
+}
+header::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.20) 1.6px,transparent 1.7px);
+  background-size:26px 26px;opacity:.5;pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:0;
+  border-bottom:3px dashed rgba(255,201,77,.65)}
+.hero{position:relative;z-index:1;max-width:1180px;margin:auto;padding:34px 22px 58px;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:38px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em}
+.brand-mark{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.brand small{display:block;font-weight:700;letter-spacing:.22em;font-size:10px;color:#ffd98a}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:26px;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);
+  color:#fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,201,77,.25)}
+header h1{margin:16px 0 10px;font-size:clamp(38px,6.2vw,68px);line-height:1.14;font-weight:900;letter-spacing:.01em}
+header h1 .hl{position:relative;white-space:nowrap;color:#ffd98a}
+header h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:11px;z-index:-1;
+  background:linear-gradient(90deg,var(--coral),#ff9a5c);border-radius:99px;opacity:.85;transform:rotate(-1.2deg)}
+.hero-sub{font-size:clamp(17px,2.4vw,22px);font-weight:800;color:#eaf2ff;margin:0 0 8px}
+.hero-desc{margin:0;color:#c6d3ee;max-width:34em}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-chips span{background:#fff;color:var(--ink);font-weight:800;font-size:13px;
+  border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.hero-chips span:nth-child(2){background:var(--sun)}
+.hero-chips span:nth-child(3){background:var(--mint)}
+.hero-card{position:relative;background:rgba(255,255,255,.97);color:var(--ink);
+  border-radius:26px;padding:22px 22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.6deg)}
+.hero-card::before{content:"架空サンプル";position:absolute;top:-14px;right:20px;
+  background:var(--coral);color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;
+  padding:5px 13px;border-radius:999px;transform:rotate(3deg);box-shadow:0 8px 18px rgba(217,74,56,.4)}
+.hero-card h2{margin:2px 0 14px;font-size:15px;letter-spacing:.1em;color:var(--muted)}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-kpis div{background:#fdf3e2;border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.hero-kpis b{display:block;font-size:26px;line-height:1.15}
+.hero-kpis span{font-size:11px;font-weight:700;color:var(--muted)}
+.hero-kpis div:nth-child(3){background:var(--mint);border-color:#a9ddd2}
+.hero-bar{margin-top:16px;background:#eee3cd;border-radius:999px;height:26px;overflow:hidden;position:relative}
+.hero-bar i{display:block;height:100%;width:53%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2fd3b8)}
+.hero-bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink)}
+.hero-loss{margin:12px 2px 0;font-size:13px;font-weight:700;color:var(--bad)}
+.hero-goods{display:flex;gap:14px;justify-content:center;margin-top:8px}
+.hero-goods svg{width:58px;height:58px}
+.stepnav{position:relative;z-index:2;max-width:1180px;margin:-27px auto 0;padding:0 22px}
+.stepnav ol{list-style:none;margin:0;padding:12px 14px;display:flex;gap:6px;flex-wrap:wrap;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.stepnav li{flex:1 1 auto}
+.stepnav a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  color:var(--ink);font-weight:800;font-size:14px;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.stepnav a:hover{background:#fdf3e2}
+.stepnav a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.stepnav .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 auto;
+  border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.stepnav li:nth-child(2) .n{background:var(--coral-dark)}
+.stepnav li:nth-child(3) .n{background:var(--teal-dark)}
+.stepnav li:nth-child(4) .n{background:#b07d10}
+.stepnav li:nth-child(5) .n{background:var(--lav)}
+main{max-width:1180px;margin:auto;padding:22px 22px 56px}
+section{position:relative;background:var(--card);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:26px 26px 22px;margin:22px 0;box-shadow:var(--shadow)}
+section.step-section::before{content:attr(data-step);position:absolute;top:-17px;left:22px;
+  width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-weight:900;font-size:18px;transform:rotate(-4deg);
+  box-shadow:0 10px 20px rgba(23,35,63,.28)}
+section.step-section[data-step="2"]::before{background:var(--coral-dark)}
+section.step-section[data-step="3"]::before{background:var(--teal-dark)}
+section.step-section[data-step="4"]::before{background:#b07d10}
+section.step-section[data-step="5"]::before{background:var(--lav)}
+section.intro{background:linear-gradient(135deg,#fff 0,#fff6e6 70%);border-style:dashed;border-color:#d9c9a8}
+section.results{background:linear-gradient(180deg,#ffffff 0,#f4fbf8 100%);border-color:#bfe3da}
+h2{margin:0 0 6px;font-size:23px;font-weight:900;letter-spacing:.01em}
+h3{margin:22px 0 8px;font-size:16.5px;font-weight:900}
+.small{font-size:13px;color:var(--muted)}
+.notice{background:linear-gradient(90deg,#fff3d6,#ffe9c9);border:1.5px solid #f0d49a;
+  border-radius:16px;padding:13px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{display:block;font-weight:800;font-size:14px}
+label span{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+input,select,textarea{width:100%;margin-top:6px;padding:11px 13px;font:inherit;color:var(--ink);
+  border:1.8px solid #cfc4ae;border-radius:14px;background:#fffdf8;
+  transition:border-color .15s,box-shadow .15s,background .15s}
+input[type=number]{font-variant-numeric:tabular-nums;font-weight:700}
+input:hover,select:hover,textarea:hover{border-color:#b3a27f}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
+  background:#fff;box-shadow:0 0 0 4px rgba(18,165,148,.22)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+textarea{min-height:76px}
+button{border:0;border-radius:999px;padding:11px 20px;cursor:pointer;font:inherit;font-weight:900;
+  color:#fff;background:linear-gradient(135deg,var(--coral),#ff8a5c);
+  box-shadow:0 10px 22px rgba(217,74,56,.32);transition:transform .12s,box-shadow .12s,filter .12s}
+button:hover{transform:translateY(-1.5px);filter:brightness(1.04);box-shadow:0 14px 26px rgba(217,74,56,.36)}
+button:active{transform:translateY(0)}
+button.secondary{background:#fff;color:var(--ink);border:1.8px solid #cfc4ae;box-shadow:0 4px 12px rgba(23,35,63,.08)}
+button.secondary:hover{border-color:var(--teal);color:var(--teal-dark)}
+button.danger{background:#fff;color:var(--bad);border:1.8px solid #f0b3ab;box-shadow:none;padding:8px 15px}
+button.danger:hover{background:var(--badbg)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.item{position:relative;border:1.8px solid var(--line);border-radius:18px;padding:18px 16px 14px;
+  background:linear-gradient(180deg,#fffdf8,#fff)}
+.item::before{content:"";position:absolute;top:0;left:18px;right:18px;height:5px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,var(--teal),#2fd3b8)}
+.grid2 .item:nth-child(2)::before{background:linear-gradient(90deg,var(--coral),#ff9a5c)}
+.grid2 .item:nth-child(3)::before{background:linear-gradient(90deg,var(--sun),#ffd98a)}
+.grid2 .item:nth-child(4)::before{background:linear-gradient(90deg,var(--lav),#b3a8ff)}
+.grid2 .item:nth-child(5)::before{background:linear-gradient(90deg,#3f7fbf,#7ab3e8)}
+.grid2 .item:nth-child(6)::before{background:linear-gradient(90deg,#d96bb0,#f09ccc)}
+.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.item-head h3{margin:0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:660px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:right;vertical-align:top;border-bottom:1px solid #efe6d4}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.04em;border-bottom:0}
+tbody tr:nth-child(even){background:#fdf8ee}
+tbody tr:hover{background:#fdf1da}
+tbody tr:last-child td{border-bottom:0}
+.pos{color:var(--ok);font-weight:900}
+.neg{color:var(--bad);font-weight:900}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok);border:1.5px solid #9fd8ca}
+.pill.warn{background:var(--warnbg);color:var(--warn);border:1.5px solid #ecd28a}
+.pill.bad{background:var(--badbg);color:var(--bad);border:1.5px solid #f0b3ab}
+.errors{background:var(--badbg);border:1.8px solid #f0b3ab;border-radius:16px;padding:14px 16px;margin:12px 0}
+.warnings{background:var(--warnbg);border:1.8px solid #ecd28a;border-radius:16px;padding:14px 16px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:16px 0 6px}
+.kpi{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 13px;
+  background:linear-gradient(150deg,#fdf3e2,#fff);border:1.8px solid var(--line)}
+.kpi::after{content:"";position:absolute;right:-24px;top:-24px;width:76px;height:76px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,201,77,.55),transparent 70%)}
+.kpi b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.05em}
+.kpi.hero-kpi{background:linear-gradient(140deg,var(--ink),var(--ink2));border-color:var(--ink);color:#fff}
+.kpi.hero-kpi span{color:#ffd98a}
+.kpi.hero-kpi b{font-size:34px}
+.kpi.good{background:linear-gradient(150deg,var(--mint),#fff);border-color:#a9ddd2}
+.kpi.bad-kpi{background:linear-gradient(150deg,var(--badbg),#fff);border-color:#f0b3ab}
+footer{max-width:1180px;margin:auto;padding:0 22px 42px;color:var(--muted);font-size:13px;text-align:center}
+#print-area{display:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:30px;padding:28px 18px 56px}
+  .hero-card{transform:rotate(.6deg);max-width:520px}
+  main{padding:18px 14px 48px}
+  .stepnav{padding:0 14px}
+  .stepnav ol{border-radius:22px}
+  .stepnav li{flex:1 1 30%}
+  section{padding:24px 17px 18px}
+}
+@media(max-width:560px){
+  header h1{font-size:37px}
+  .hero-kpis b{font-size:21px}
+  .grid,.grid2{grid-template-columns:1fr}
+  button{flex:1 1 auto}
+  .item-head{align-items:flex-start}
+  .stepnav a{font-size:13px;padding:7px 6px}
+  .kpi b{font-size:23px}.kpi.hero-kpi b{font-size:29px}
+  table{min-width:600px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button{transition:none}
+  button:hover{transform:none}
+}
+@media print{
+  body{background:#fff}
+  header,.stepnav,main,footer{display:none!important}
+  #print-area{display:block;padding:24px;color:#000}
+  #print-area table{min-width:0}
+  #print-area thead th{background:#eee;color:#000}
+  #print-area .table-wrap{border:1px solid #bbb}
+}
+.template-box textarea{min-height:150px;font-size:16px;line-height:1.7;background:#fff}
+.verdict{border-radius:16px;padding:14px 16px;font-weight:800;margin:12px 0}
+.verdict.ok{background:var(--okbg);border:1.8px solid #9fd8ca;color:var(--ok)}
+.verdict.warn{background:var(--warnbg);border:1.8px solid #ecd28a;color:var(--warn)}
+.verdict.bad{background:var(--badbg);border:1.8px solid #f0b3ab;color:var(--bad)}
+.meter{height:18px;background:#eee3cd;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#2fd3b8);border-radius:999px}
+.meter.over i{background:linear-gradient(90deg,var(--coral-dark),#ff8a5c)}
+
+/* UI改善 2026-12-21: iOSズーム防止・タップ領域・はみ出し防止 */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+input,select,textarea{font-size:16px;min-height:48px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px;accent-color:var(--teal-dark)}
+button{min-height:48px}
+button.danger{min-height:44px}
+.stepnav a{min-height:44px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.table-wrap{-webkit-overflow-scrolling:touch;max-width:100%}
+.kpi.hero-kpi{box-shadow:0 14px 30px rgba(23,35,63,.28);outline:3px solid rgba(255,201,77,.65);outline-offset:-3px}
+.kpi.hero-kpi b{font-size:38px}
+.errors,.warnings{font-weight:700}
+.errors li,.warnings li{margin:4px 0}
+label span{font-size:12.5px;line-height:1.5}
+@media(max-width:560px){
+  .kpi.hero-kpi{grid-column:1/-1}
+  .kpi.hero-kpi b{font-size:34px}
+  .actions button{flex:1 1 44%}
+  section{padding:22px 15px 16px}
+}
+</style>
+</head>
+<body>
+<div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
+<header>
+  <div class="hero">
+    <div>
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="頒布価格の実験室"><path d="M14 6h24l20 20-26 26a6 6 0 0 1-8.5 0L6 34.5A6 6 0 0 1 6 26V12a6 6 0 0 1 6-6z" fill="#ffc94d" transform="rotate(8 32 32)"/><circle cx="20" cy="20" r="5" fill="#17233f"/><path d="M28 24h10l3 9a8 8 0 0 1-7.6 10h-.8A8 8 0 0 1 25 33z" fill="#12a594"/><circle cx="31" cy="37" r="2.4" fill="#fff"/><circle cx="37" cy="33" r="1.7" fill="#fff"/></svg><div>頒布価格の実験室<small>DOUJIN PRICE LAB</small></div></div>
+      <span class="badge"><i></i>無料版 ／ オフライン動作・外部送信なし</span>
+      <h1>その依頼、<br><span class="hl">受けて</span>大丈夫？</h1>
+      <p class="hero-sub">イラスト依頼キャパ・納期・単価プランナー</p>
+      <p class="hero-desc">稼働時間、修正、連絡、手数料まで入れて、受付枠・最短納品日・実質時給を先に出す。受けすぎて詰まる前に見るための道具です。</p>
+      <div class="hero-chips"><span>1メニュー・キュー5件</span><span>実質時給まで計算</span><span>納期判定</span><span>登録不要</span></div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <h2>全身イラスト 15,000円の場合</h2>
+      <div class="hero-kpis">
+        <div><b>12.5h</b><span>実質時間</span></div>
+        <div><b>1,079円</b><span>実質時給</span></div>
+        <div><b>月4件</b><span>受付上限</span></div>
+      </div>
+      <div class="hero-bar"><i style="width:72%"></i><b>週12hの枠に、1件で12.5h</b></div>
+      <p class="hero-loss">時給2,000円にするなら価格は27,793円必要（試算）</p>
+      <div class="hero-goods">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="6" fill="#bfe9e1" stroke="#0b7c70" stroke-width="3"/><line x1="10" y1="20" x2="54" y2="20" stroke="#0b7c70" stroke-width="3"/><circle cx="22" cy="33" r="4" fill="#ff6b57"/><circle cx="35" cy="33" r="4" fill="#ffc94d"/><circle cx="22" cy="45" r="4" fill="#12a594"/><circle cx="35" cy="45" r="4" fill="#fff" stroke="#0b7c70" stroke-width="2"/></svg>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 52 L44 12 l8 8 L22 60 l-11 3z" fill="#ff8a5c" stroke="#d94a38" stroke-width="3" stroke-linejoin="round"/><path d="M38 18 l8 8" stroke="#fff" stroke-width="3"/></svg>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#ffc94d" stroke="#c99a2e" stroke-width="3"/><path d="M32 22 v12 l9 6" fill="none" stroke="#17233f" stroke-width="4" stroke-linecap="round"/><path d="M24 6 h16" stroke="#17233f" stroke-width="4" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+</header>
+<nav class="stepnav" aria-label="入力ステップ">
+  <ol>
+    <li><a href="#step1"><span class="n">1</span>稼働条件</a></li>
+    <li><a href="#step2"><span class="n">2</span>依頼メニュー</a></li>
+    <li><a href="#step3"><span class="n">3</span>受注キュー</a></li>
+    <li><a href="#results"><span class="n">4</span>結果</a></li>
+    
+  </ol>
+</nav>
+<main id="app"></main>
+<div id="print-area" aria-hidden="true"></div>
+<footer>頒布価格の実験室｜外部送信なし。入力はこのブラウザ内に保存されます。手数料は公式情報で再確認してください。収入の保証や税務・法律の助言ではありません。</footer>
+<script>window.APP_CONFIG={edition:"free"};</script>
+<script>const CommissionCore = (() => {
+  'use strict';
+  const DATA_VERSION = 1;
+  const APP_VERSION = '1.0.0';
+  const EPS = 1e-9;
+
+  const num = (value, fallback = 0) => {
+    if (value === '' || value === null || value === undefined) return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const ceilYen = (value) => Math.ceil(value - EPS);
+  const nonNeg = (value) => Math.max(0, num(value));
+
+  function parseDate(value) {
+    if (typeof value !== 'string') return null;
+    const m = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    if (d.getUTCFullYear() !== Number(m[1]) || d.getUTCMonth() !== Number(m[2]) - 1 || d.getUTCDate() !== Number(m[3])) return null;
+    return d;
+  }
+  function formatDate(date) {
+    if (!date) return '';
+    const y = date.getUTCFullYear();
+    const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(date.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function addDays(date, days) {
+    if (!date) return null;
+    return new Date(date.getTime() + Math.round(days) * 86400000);
+  }
+  function diffDays(from, to) {
+    if (!from || !to) return null;
+    return Math.round((to.getTime() - from.getTime()) / 86400000);
+  }
+
+  // 実働枠: 週の稼働時間 × 稼働率（体調・私用・連絡待ちで削れる分を除く）
+  function weeklyCapacity(settings) {
+    return nonNeg(settings.weeklyHours) * clamp(num(settings.utilization, 100), 0, 100) / 100;
+  }
+  function dailyCapacity(settings) {
+    return weeklyCapacity(settings) / 7;
+  }
+  function capacityForDays(settings, days) {
+    return dailyCapacity(settings) * Math.max(0, num(days));
+  }
+  function monthlyCapacity(settings) {
+    return weeklyCapacity(settings) * 52 / 12;
+  }
+
+  // 依頼メニュー1件分の計算
+  function calcType(type, settings, priceOverride) {
+    const price = Math.max(0, priceOverride === undefined ? num(type.price) : num(priceOverride));
+    const revisionHoursTotal = (nonNeg(type.revisionsIncluded) + nonNeg(type.expectedExtraRevisions)) * nonNeg(type.revisionHours);
+    const baseHours = nonNeg(type.workHours) + nonNeg(type.adminHours) + revisionHoursTotal;
+    const bufferRate = clamp(num(settings.bufferRate), 0, 200);
+    const effHours = baseHours * (1 + bufferRate / 100);
+    const feeRate = clamp(num(type.feeRate), 0, 100);
+    const fee = ceilYen(price * feeRate / 100) + nonNeg(type.feeFixed);
+    const net = price - fee - nonNeg(type.otherCost);
+    const hourly = effHours > 0 ? net / effHours : null;
+
+    // 目標時給に必要な価格（手数料の切り上げまで含めて解く）
+    const targetHourly = nonNeg(settings.targetHourly);
+    let neededPrice = null;
+    if (effHours > 0 && targetHourly > 0 && feeRate < 100) {
+      const needNet = targetHourly * effHours;
+      let p = Math.ceil((needNet + nonNeg(type.feeFixed) + nonNeg(type.otherCost)) / (1 - feeRate / 100));
+      const netAt = (x) => x - ceilYen(x * feeRate / 100) - nonNeg(type.feeFixed) - nonNeg(type.otherCost);
+      while (netAt(p) < needNet - EPS) p += 1;
+      while (p > 0 && netAt(p - 1) >= needNet - EPS) p -= 1;
+      neededPrice = p;
+    }
+
+    // 急ぎ料金込み価格と手取り
+    const rushRate = clamp(num(settings.rushRate), 0, 300);
+    const rushPrice = ceilYen(price * (1 + rushRate / 100));
+    const rushFee = ceilYen(rushPrice * feeRate / 100) + nonNeg(type.feeFixed);
+    const rushNet = rushPrice - rushFee - nonNeg(type.otherCost);
+
+    // 追加修正1回あたりの手取りと時給換算
+    const extraFee = nonNeg(type.extraRevisionFee);
+    const extraNet = extraFee - ceilYen(extraFee * feeRate / 100);
+    const extraHourly = nonNeg(type.revisionHours) > 0 ? extraNet / (nonNeg(type.revisionHours) * (1 + bufferRate / 100)) : null;
+
+    // 月キャパと目標月収
+    const monthHours = monthlyCapacity(settings);
+    const maxJobsPerMonth = effHours > 0 ? Math.floor(monthHours / effHours + EPS) : 0;
+    const maxNetPerMonth = maxJobsPerMonth * net;
+    const targetMonthly = nonNeg(settings.targetMonthly);
+    const jobsForTarget = net > 0 && targetMonthly > 0 ? Math.ceil(targetMonthly / net - EPS) : null;
+    const hoursForTarget = jobsForTarget !== null ? jobsForTarget * effHours : null;
+    const targetFeasible = hoursForTarget !== null ? hoursForTarget <= monthHours + EPS : null;
+
+    return {
+      id: type.id, name: type.name || '', price,
+      baseHours, revisionHoursTotal, effHours,
+      fee, net, hourly, neededPrice,
+      rushPrice, rushNet, extraNet, extraHourly,
+      maxJobsPerMonth, maxNetPerMonth,
+      jobsForTarget, hoursForTarget, targetFeasible,
+    };
+  }
+
+  // 受注キュー1件（数量・進捗・急ぎ込み）
+  function calcJob(job, typeCalc, settings) {
+    const qty = Math.max(0, Math.floor(num(job.quantity, 1)));
+    const progress = clamp(num(job.progress), 0, 100);
+    const totalHours = typeCalc ? typeCalc.effHours * qty : 0;
+    const remainingHours = totalHours * (1 - progress / 100);
+    const unitNet = typeCalc ? (job.rush ? typeCalc.rushNet : typeCalc.net) : 0;
+    const unitPrice = typeCalc ? (job.rush ? typeCalc.rushPrice : typeCalc.price) : 0;
+    return {
+      id: job.id, label: job.label || '', typeId: job.typeId,
+      quantity: qty, progress, status: job.status || 'queue',
+      deadline: job.deadline || '', rush: !!job.rush,
+      totalHours, remainingHours,
+      gross: unitPrice * qty, net: unitNet * qty,
+    };
+  }
+
+  // キュー全体の納期判定（締切順に積み上げて、各締切までに枠が足りるか見る）
+  function calcQueue(state) {
+    const settings = state.settings || {};
+    const start = parseDate(settings.startDate);
+    const typeCalcs = new Map((state.types || []).map((t) => [t.id, calcType(t, settings)]));
+    const jobs = (state.jobs || []).map((j) => calcJob(j, typeCalcs.get(j.typeId), settings));
+    const active = jobs.filter((j) => j.status !== 'done')
+      .sort((a, b) => String(a.deadline || '9999-12-31').localeCompare(String(b.deadline || '9999-12-31')));
+    const daily = dailyCapacity(settings);
+    let cumulative = 0;
+    const rows = active.map((job) => {
+      cumulative += job.remainingHours;
+      const deadline = parseDate(job.deadline);
+      const days = start && deadline ? Math.max(1, diffDays(start, deadline)) : null;
+      const available = days !== null ? capacityForDays(settings, days) : null;
+      const slack = available !== null ? available - cumulative : null;
+      const finishDate = start && daily > 0 ? addDays(start, Math.ceil(cumulative / daily - EPS)) : null;
+      let verdict = 'unknown';
+      if (slack !== null) {
+        if (slack < -EPS) verdict = 'over';
+        else if (available > 0 && slack / available < 0.15) verdict = 'tight';
+        else verdict = 'ok';
+      }
+      return { ...job, cumulativeHours: cumulative, daysToDeadline: days, availableHours: available, slackHours: slack, finishDate: formatDate(finishDate), verdict };
+    });
+    const totalRemaining = active.reduce((s, j) => s + j.remainingHours, 0);
+    const totalNet = active.reduce((s, j) => s + j.net, 0);
+    const freeDate = start && daily > 0 && totalRemaining > 0
+      ? formatDate(addDays(start, Math.ceil(totalRemaining / daily - EPS))) : (start ? formatDate(start) : '');
+    return { rows, doneCount: jobs.length - active.length, totalRemaining, totalNet, freeDate, typeCalcs };
+  }
+
+  // シナリオ: 追加でN件受けたらどうなるか（価格変更%・希望納期日数込み）
+  function calcScenario(state) {
+    const settings = state.settings || {};
+    const scenario = state.scenario || {};
+    const type = (state.types || []).find((t) => t.id === scenario.typeId) || (state.types || [])[0];
+    if (!type) return null;
+    const priceDelta = clamp(num(scenario.priceDelta), -90, 300);
+    const adjustedPrice = ceilYen(nonNeg(type.price) * (1 + priceDelta / 100));
+    const tc = calcType(type, settings, adjustedPrice);
+    const extraJobs = Math.max(0, Math.floor(num(scenario.extraJobs)));
+    const deadlineDays = Math.max(1, Math.floor(num(scenario.deadlineDays, 14)));
+    const queue = calcQueue(state);
+    const addedHours = tc.effHours * extraJobs;
+    const addedNet = tc.net * extraJobs;
+    const totalHours = queue.totalRemaining + addedHours;
+    const available = capacityForDays(settings, deadlineDays);
+    const start = parseDate(settings.startDate);
+    const daily = dailyCapacity(settings);
+    const finishDate = start && daily > 0 ? formatDate(addDays(start, Math.ceil(totalHours / daily - EPS))) : '';
+    return {
+      typeId: type.id, typeName: type.name || '', adjustedPrice,
+      extraJobs, deadlineDays, addedHours, addedNet,
+      addedHourly: addedHours > 0 ? addedNet / addedHours : null,
+      queueHours: queue.totalRemaining, totalHours,
+      availableHours: available, slackHours: available - totalHours,
+      feasible: totalHours <= available + EPS, finishDate,
+    };
+  }
+
+  function validate(state) {
+    const errors = [];
+    const warnings = [];
+    const s = state.settings || {};
+    if (nonNeg(s.weeklyHours) <= 0) errors.push('週の稼働時間が0です。実際に絵に使える時間を入れてください。');
+    if (num(s.utilization, 100) <= 0) errors.push('稼働率が0%です。50〜90%くらいが現実的です。');
+    if (!parseDate(s.startDate)) warnings.push('開始日が未入力です。納期判定と最短納品日が出ません。');
+    (state.types || []).forEach((t, i) => {
+      const label = t.name || `メニュー${i + 1}`;
+      if (nonNeg(t.workHours) <= 0) warnings.push(`「${label}」の制作時間が0です。実質時給が実際より高く出ます。`);
+      if (num(t.feeRate) >= 100) errors.push(`「${label}」の手数料率が100%以上です。価格をいくら上げても手元に残りません。`);
+      const tc = calcType(t, s);
+      if (tc.net <= 0 && nonNeg(t.price) > 0) warnings.push(`「${label}」は手数料と経費を引くと手取りが0円以下です。`);
+      if (tc.hourly !== null && nonNeg(s.targetHourly) > 0 && tc.hourly < nonNeg(s.targetHourly)) {
+        warnings.push(`「${label}」の実質時給は目標を下回っています。価格か作業時間の見直し候補です。`);
+      }
+    });
+    const typeIds = new Set((state.types || []).map((t) => t.id));
+    (state.jobs || []).forEach((j, i) => {
+      if (!typeIds.has(j.typeId)) errors.push(`キュー${i + 1}件目のメニューが見つかりません。メニューを選び直してください。`);
+      if (j.status !== 'done' && j.deadline && !parseDate(j.deadline)) warnings.push(`キュー${i + 1}件目の納期の日付形式が不正です。`);
+    });
+    return { errors, warnings };
+  }
+
+  function csvEscape(value) {
+    let s = String(value === null || value === undefined ? '' : value);
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    if (/[",\n\r]/.test(s)) s = `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+  function buildCsv(state) {
+    const settings = state.settings || {};
+    const queue = calcQueue(state);
+    const lines = [];
+    lines.push(['区分', '名前', '価格(円)', '実質時間(h)', '手取り(円)', '実質時給(円)', '目標時給に必要な価格(円)', '月に受けられる件数', '急ぎ料金込み価格(円)'].map(csvEscape).join(','));
+    (state.types || []).forEach((t) => {
+      const tc = calcType(t, settings);
+      lines.push(['メニュー', tc.name, tc.price, round2(tc.effHours), Math.round(tc.net),
+        tc.hourly === null ? '' : Math.round(tc.hourly),
+        tc.neededPrice === null ? '' : tc.neededPrice,
+        tc.maxJobsPerMonth, tc.rushPrice].map(csvEscape).join(','));
+    });
+    lines.push([]);
+    lines.push(['区分', '依頼名', '納期', '残り時間(h)', '累計時間(h)', '納期までの枠(h)', '余り(h)', '判定', '手取り(円)'].map(csvEscape).join(','));
+    const verdictJa = { ok: '余裕あり', tight: 'ぎりぎり', over: '枠不足', unknown: '判定不可' };
+    queue.rows.forEach((r) => {
+      lines.push(['キュー', r.label, r.deadline, round2(r.remainingHours), round2(r.cumulativeHours),
+        r.availableHours === null ? '' : round2(r.availableHours),
+        r.slackHours === null ? '' : round2(r.slackHours),
+        verdictJa[r.verdict] || r.verdict, Math.round(r.net)].map(csvEscape).join(','));
+    });
+    return '﻿' + lines.join('\r\n') + '\r\n';
+  }
+  const round2 = (v) => Math.round(v * 100) / 100;
+
+  let seq = 0;
+  const uid = (prefix) => `${prefix}-${Date.now().toString(36)}-${(seq += 1)}`;
+
+  function defaultType(overrides = {}) {
+    return {
+      id: uid('type'), name: '全身イラスト', price: 15000,
+      workHours: 8, adminHours: 1, revisionsIncluded: 2, revisionHours: 0.75,
+      expectedExtraRevisions: 0.5, extraRevisionFee: 2000,
+      feeRate: 10, feeFixed: 0, otherCost: 0, ...overrides,
+    };
+  }
+  function defaultState() {
+    const t1 = defaultType();
+    const t2 = defaultType({
+      name: 'アイコン・SD', price: 6000, workHours: 3, adminHours: 0.5,
+      revisionsIncluded: 1, revisionHours: 0.5, expectedExtraRevisions: 0.3, extraRevisionFee: 1000,
+    });
+    const t3 = defaultType({
+      name: '一枚絵（背景あり）', price: 30000, workHours: 16, adminHours: 1.5,
+      revisionsIncluded: 2, revisionHours: 1.5, expectedExtraRevisions: 0.5, extraRevisionFee: 4000,
+    });
+    return {
+      version: DATA_VERSION,
+      settings: {
+        weeklyHours: 15, utilization: 80, bufferRate: 15,
+        startDate: '2026-12-22', targetMonthly: 60000, targetHourly: 2000, rushRate: 30,
+      },
+      types: [t1, t2, t3],
+      jobs: [
+        { id: uid('job'), label: '依頼A（架空）', typeId: t1.id, quantity: 1, deadline: '2027-01-05', progress: 30, status: 'doing', rush: false },
+        { id: uid('job'), label: '依頼B（架空）', typeId: t2.id, quantity: 2, deadline: '2027-01-10', progress: 0, status: 'queue', rush: false },
+        { id: uid('job'), label: '依頼C（架空）', typeId: t3.id, quantity: 1, deadline: '2027-01-20', progress: 0, status: 'queue', rush: true },
+      ],
+      scenario: { typeId: t1.id, extraJobs: 2, priceDelta: 0, deadlineDays: 21 },
+    };
+  }
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') throw new Error('データ形式が不正です');
+    const base = defaultState();
+    const settings = { ...base.settings, ...(raw.settings || {}) };
+    const types = Array.isArray(raw.types) && raw.types.length
+      ? raw.types.map((t) => ({ ...defaultType(), ...t, id: t.id || uid('type') }))
+      : base.types;
+    const jobs = Array.isArray(raw.jobs)
+      ? raw.jobs.map((j) => ({
+        id: j.id || uid('job'), label: '', typeId: types[0].id, quantity: 1,
+        deadline: '', progress: 0, status: 'queue', rush: false, ...j,
+      }))
+      : [];
+    const scenario = { ...base.scenario, ...(raw.scenario || {}) };
+    if (!types.some((t) => t.id === scenario.typeId)) scenario.typeId = types[0].id;
+    return { version: DATA_VERSION, settings, types, jobs, scenario };
+  }
+
+  return {
+    DATA_VERSION, APP_VERSION,
+    num, clamp, ceilYen, parseDate, formatDate, addDays, diffDays,
+    weeklyCapacity, dailyCapacity, capacityForDays, monthlyCapacity,
+    calcType, calcJob, calcQueue, calcScenario, validate,
+    csvEscape, buildCsv, defaultType, defaultState, normalizeState, uid,
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = CommissionCore;
+</script>
+<script>(() => {
+  'use strict';
+  const C = CommissionCore;
+  const paid = window.APP_CONFIG && window.APP_CONFIG.edition === 'paid';
+  const LIMITS = paid ? { types: 6, jobs: 30 } : { types: 1, jobs: 5 };
+  const STORAGE_KEY = paid ? 'commission-planner-paid-v1' : 'commission-planner-free-v1';
+  const app = document.getElementById('app');
+
+  let state = load() || C.defaultState();
+  if (!paid) {
+    state.types = state.types.slice(0, LIMITS.types);
+    state.jobs = state.jobs.filter((j) => j.typeId === state.types[0].id).slice(0, LIMITS.jobs);
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? C.normalizeState(JSON.parse(raw)) : null;
+    } catch (e) { return null; }
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 保存できない環境でも計算は続行 */ }
+  }
+
+  const esc = (v) => String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const yen = (v) => v === null || v === undefined || !Number.isFinite(v) ? '—'
+    : `${Math.round(v).toLocaleString('ja-JP')}円`;
+  const hrs = (v) => v === null || v === undefined || !Number.isFinite(v) ? '—'
+    : `${(Math.round(v * 10) / 10).toLocaleString('ja-JP')}h`;
+  const dateJa = (iso) => {
+    const d = C.parseDate(iso);
+    if (!d) return '—';
+    const w = ['日', '月', '火', '水', '木', '金', '土'][d.getUTCDay()];
+    return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${w}）`;
+  };
+
+  function field(label, hint, attrs) {
+    return `<label>${esc(label)}${hint ? `<span>${esc(hint)}</span>` : ''}<input ${attrs}></label>`;
+  }
+  const numAttrs = (path, value, step = 'any', min = '0') =>
+    `type="number" inputmode="decimal" step="${step}" min="${min}" data-path="${path}" value="${esc(value)}"`;
+
+  function settingsHtml() {
+    const s = state.settings;
+    return `
+    <section class="step-section" data-step="1" id="step1">
+      <h2>稼働条件</h2>
+      <p class="small">「週に何時間、絵に使えるか」から始めます。ここを盛ると全部の判定が甘くなるので、少し辛めがおすすめです。</p>
+      <div class="grid">
+        ${field('週の稼働時間（時間）', '本業・学校・家事を除いた、依頼に使える時間', numAttrs('settings.weeklyHours', s.weeklyHours, '0.5'))}
+        ${field('稼働率（%）', '体調・私用・連絡待ちで削れる分。目安70〜90%', numAttrs('settings.utilization', s.utilization, '1'))}
+        ${field('バッファ率（%）', '見積もりより長引く分。目安10〜25%', numAttrs('settings.bufferRate', s.bufferRate, '1'))}
+        ${field('開始日', '今日から数える場合は今日の日付', `type="date" data-path="settings.startDate" value="${esc(s.startDate)}"`)}
+        ${field('目標月収（円）', '手取りで月いくらほしいか', numAttrs('settings.targetMonthly', s.targetMonthly, '1000'))}
+        ${field('目標時給（円）', 'これを下回ったら価格見直しの目安', numAttrs('settings.targetHourly', s.targetHourly, '100'))}
+        ${paid ? field('急ぎ料金の上乗せ率（%）', '短納期のときに価格へ足す割合', numAttrs('settings.rushRate', s.rushRate, '5')) : ''}
+      </div>
+      <p class="notice">実働枠は <strong>週${hrs(C.weeklyCapacity(s))}</strong>（月換算 ${hrs(C.monthlyCapacity(s))}）として計算します。手数料率は利用するサービスの公式情報で確認して、メニュー側に入力してください。</p>
+    </section>`;
+  }
+
+  function typeHtml(t, i) {
+    const p = `types.${i}`;
+    return `
+    <div class="item">
+      <div class="item-head"><h3>メニュー${i + 1}</h3>
+      ${paid && state.types.length > 1 ? `<button type="button" class="danger" data-action="del-type" data-index="${i}">削除</button>` : ''}</div>
+      <div class="grid">
+        ${field('メニュー名', '', `type="text" data-path="${p}.name" value="${esc(t.name)}" maxlength="40"`)}
+        ${field('価格（円）', '依頼者に出している金額', numAttrs(`${p}.price`, t.price, '100'))}
+        ${field('制作時間（時間）', 'ラフ〜納品まで。盛らずに実測寄りで', numAttrs(`${p}.workHours`, t.workHours, '0.25'))}
+        ${field('連絡・事務時間（時間）', 'DM、確認、入金・納品対応など', numAttrs(`${p}.adminHours`, t.adminHours, '0.25'))}
+        ${field('込みの修正回数', '価格に含まれている修正', numAttrs(`${p}.revisionsIncluded`, t.revisionsIncluded, '1'))}
+        ${field('修正1回の時間', '', numAttrs(`${p}.revisionHours`, t.revisionHours, '0.25'))}
+        ${field('追加修正の見込み回数', '平均で何回増えるか。0.5回でもOK', numAttrs(`${p}.expectedExtraRevisions`, t.expectedExtraRevisions, '0.1'))}
+        ${field('追加修正1回の料金（円）', '', numAttrs(`${p}.extraRevisionFee`, t.extraRevisionFee, '100'))}
+        ${field('手数料率（%）', '利用サービスの料率を公式で確認', numAttrs(`${p}.feeRate`, t.feeRate, '0.1'))}
+        ${field('固定手数料（円）', '1件ごとに引かれる固定額', numAttrs(`${p}.feeFixed`, t.feeFixed, '10'))}
+        ${field('その他経費（円）', '素材・印刷・発送など1件分', numAttrs(`${p}.otherCost`, t.otherCost, '10'))}
+      </div>
+    </div>`;
+  }
+
+  function typesHtml() {
+    return `
+    <section class="step-section" data-step="2" id="step2">
+      <h2>依頼メニュー</h2>
+      <p class="small">${paid ? '最大6メニューまで並べて比べられます。' : '無料版は1メニューまで。'}修正と連絡の時間まで入れるのが、この道具の肝です。</p>
+      <div class="grid2">${state.types.map(typeHtml).join('')}</div>
+      ${paid ? `<div class="actions"><button type="button" class="secondary" data-action="add-type" ${state.types.length >= LIMITS.types ? 'disabled' : ''}>メニューを追加</button></div>` : ''}
+    </section>`;
+  }
+
+  function jobHtml(j, i) {
+    const p = `jobs.${i}`;
+    const typeOptions = state.types.map((t) =>
+      `<option value="${esc(t.id)}" ${t.id === j.typeId ? 'selected' : ''}>${esc(t.name || '（無名）')}</option>`).join('');
+    const statusOptions = [['queue', '未着手'], ['doing', '作業中'], ['done', '完了']]
+      .map(([v, label]) => `<option value="${v}" ${j.status === v ? 'selected' : ''}>${label}</option>`).join('');
+    return `
+    <div class="item">
+      <div class="item-head"><h3>依頼${i + 1}</h3>
+      <button type="button" class="danger" data-action="del-job" data-index="${i}">削除</button></div>
+      <div class="grid">
+        ${field('依頼名', '本名は入れず、自分が分かる呼び方で', `type="text" data-path="${p}.label" value="${esc(j.label)}" maxlength="40"`)}
+        <label>メニュー<select data-path="${p}.typeId">${typeOptions}</select></label>
+        ${field('数量', '同じメニューを何点か', numAttrs(`${p}.quantity`, j.quantity, '1', '1'))}
+        ${field('納期', '', `type="date" data-path="${p}.deadline" value="${esc(j.deadline)}"`)}
+        ${field('進捗（%）', '終わっている割合。未着手は0', numAttrs(`${p}.progress`, j.progress, '5'))}
+        <label>状態<select data-path="${p}.status">${statusOptions}</select></label>
+        ${paid ? `<label>急ぎ料金<span>上乗せ率を価格に足して計算</span><select data-path="${p}.rush">
+          <option value="false" ${!j.rush ? 'selected' : ''}>通常</option>
+          <option value="true" ${j.rush ? 'selected' : ''}>急ぎ料金あり</option></select></label>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function jobsHtml() {
+    return `
+    <section class="step-section" data-step="3" id="step3">
+      <h2>受注キュー</h2>
+      <p class="small">受けている依頼を納期順に積み上げて、各納期までに枠が足りるかを見ます。${paid ? '最大30件まで。' : '無料版は5件まで。'}</p>
+      ${state.jobs.length ? `<div class="grid2">${state.jobs.map(jobHtml).join('')}</div>` : '<p class="notice">キューは空です。依頼を追加すると納期判定が出ます。</p>'}
+      <div class="actions"><button type="button" class="secondary" data-action="add-job" ${state.jobs.length >= LIMITS.jobs ? 'disabled' : ''}>依頼を追加</button></div>
+    </section>`;
+  }
+
+  const verdictPill = (v) => ({
+    ok: '<span class="pill ok">余裕あり</span>',
+    tight: '<span class="pill warn">ぎりぎり</span>',
+    over: '<span class="pill bad">枠不足</span>',
+    unknown: '<span class="pill warn">判定不可</span>',
+  }[v] || '');
+
+  function resultsHtml() {
+    const s = state.settings;
+    const queue = C.calcQueue(state);
+    const { errors, warnings } = C.validate(state);
+    const typeRows = state.types.map((t) => {
+      const tc = C.calcType(t, s);
+      const hourlyClass = tc.hourly !== null && C.num(s.targetHourly) > 0
+        ? (tc.hourly >= C.num(s.targetHourly) ? 'pos' : 'neg') : '';
+      return `<tr>
+        <td><strong>${esc(tc.name || '（無名）')}</strong><br><span class="small">${yen(tc.price)}／手数料 ${yen(tc.fee)}</span></td>
+        <td>${hrs(tc.effHours)}<br><span class="small">修正込み ${hrs(tc.baseHours)}</span></td>
+        <td>${yen(tc.net)}</td>
+        <td class="${hourlyClass}">${tc.hourly === null ? '—' : `${yen(tc.hourly)}/h`}</td>
+        <td>${tc.neededPrice === null ? '—' : yen(tc.neededPrice)}</td>
+        <td>${tc.maxJobsPerMonth}件<br><span class="small">上限 ${yen(tc.maxNetPerMonth)}</span></td>
+        ${paid ? `<td>${tc.jobsForTarget === null ? '—' : `${tc.jobsForTarget}件`}<br><span class="small">${tc.targetFeasible === null ? '' : tc.targetFeasible ? '枠内' : '枠オーバー'}</span></td>
+        <td>${yen(tc.rushPrice)}<br><span class="small">手取り ${yen(tc.rushNet)}</span></td>
+        <td>${yen(tc.extraNet)}<br><span class="small">${tc.extraHourly === null ? '' : `${yen(tc.extraHourly)}/h換算`}</span></td>` : ''}
+      </tr>`;
+    }).join('');
+
+    const queueRows = queue.rows.map((r) => `<tr>
+      <td><strong>${esc(r.label || '（無名）')}</strong>${r.rush ? ' <span class="pill warn">急ぎ</span>' : ''}<br><span class="small">進捗${r.progress}%・${r.quantity}点</span></td>
+      <td>${dateJa(r.deadline)}</td>
+      <td>${hrs(r.remainingHours)}</td>
+      <td>${hrs(r.cumulativeHours)}</td>
+      <td>${r.availableHours === null ? '—' : hrs(r.availableHours)}</td>
+      <td class="${r.slackHours !== null && r.slackHours < 0 ? 'neg' : 'pos'}">${r.slackHours === null ? '—' : `${r.slackHours < 0 ? '−' : '+'}${hrs(Math.abs(r.slackHours))}`}</td>
+      <td>${dateJa(r.finishDate)}</td>
+      <td>${verdictPill(r.verdict)}</td>
+      <td>${yen(r.net)}</td>
+    </tr>`).join('');
+
+    const overCount = queue.rows.filter((r) => r.verdict === 'over').length;
+    const verdict = queue.rows.length === 0
+      ? '<div class="verdict ok">キューは空です。新しい依頼を受ける余地があります。</div>'
+      : overCount > 0
+        ? `<div class="verdict bad">納期までに枠が足りない依頼が${overCount}件あります。納期交渉・急ぎ料金・受付停止のどれかが必要です。</div>`
+        : queue.rows.some((r) => r.verdict === 'tight')
+          ? '<div class="verdict warn">全部入りはしますが、ぎりぎりの納期があります。追加受付は慎重に。</div>'
+          : '<div class="verdict ok">今のキューは納期に収まる見込みです。</div>';
+
+    return `
+    <section class="step-section results" data-step="4" id="results">
+      <h2>結果</h2>
+      ${errors.length ? `<div class="errors"><strong>直してほしい入力</strong><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+      ${warnings.length ? `<div class="warnings"><strong>気づき</strong><ul>${warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
+      <div class="kpis">
+        <div class="kpi hero-kpi"><span>実質時給（${esc(state.types[0] ? (state.types[0].name || 'メニュー') : 'メニュー')}）</span><b>${state.types[0] && C.calcType(state.types[0], s).hourly !== null ? yen(C.calcType(state.types[0], s).hourly) + '/h' : '—'}</b></div>
+        <div class="kpi good"><span>月に受けられる件数</span><b>${state.types[0] ? C.calcType(state.types[0], s).maxJobsPerMonth + '件' : '—'}</b></div>
+        <div class="kpi"><span>キューの残り時間</span><b>${hrs(queue.totalRemaining)}</b></div>
+        <div class="kpi"><span>手が空く最短日</span><b>${dateJa(queue.freeDate)}</b></div>
+      </div>
+      ${verdict}
+      <h3>メニュー別：実質時給と必要な価格</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>メニュー</th><th>実質時間</th><th>手取り</th><th>実質時給</th><th>目標時給に必要な価格</th><th>月に受けられる件数</th>
+        ${paid ? '<th>目標月収に必要な件数</th><th>急ぎ料金込み</th><th>追加修正1回</th>' : ''}</tr></thead>
+        <tbody>${typeRows}</tbody>
+      </table></div>
+      <p class="small">実質時間には連絡・事務、込みの修正、追加修正の見込み、バッファ率まで入っています。「必要な価格」は目標時給から逆算した目安で、その価格で売れる保証ではありません。</p>
+      <h3>キュー別：納期に間に合うか</h3>
+      ${queue.rows.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>依頼</th><th>納期</th><th>残り</th><th>累計</th><th>納期までの枠</th><th>余り</th><th>終わる見込み</th><th>判定</th><th>手取り</th></tr></thead>
+        <tbody>${queueRows}</tbody></table></div>
+      <p class="small">納期順に積み上げた累計時間と、その納期までの実働枠を比べています。途中の依頼が遅れると、後ろ全部がずれます。</p>`
+      : '<p class="small">未完了の依頼がありません。</p>'}
+    </section>`;
+  }
+
+  function scenarioHtml() {
+    const sc = C.calcScenario(state);
+    const typeOptions = state.types.map((t) =>
+      `<option value="${esc(t.id)}" ${state.scenario.typeId === t.id ? 'selected' : ''}>${esc(t.name || '（無名）')}</option>`).join('');
+    const meterPct = sc && sc.availableHours > 0 ? Math.min(100, sc.totalHours / sc.availableHours * 100) : 0;
+    return `
+    <section class="step-section" data-step="5" id="scenario">
+      <h2>追加で受けたらどうなるか</h2>
+      <p class="small">新しい依頼の打診が来たときに、その場で受ける・断る・納期をずらす判断をするための試算です。</p>
+      <div class="grid">
+        <label>メニュー<select data-path="scenario.typeId">${typeOptions}</select></label>
+        ${field('追加で受ける件数', '', numAttrs('scenario.extraJobs', state.scenario.extraJobs, '1'))}
+        ${field('価格の変更（%）', '値上げ・値引きの試算。0で現行価格', numAttrs('scenario.priceDelta', state.scenario.priceDelta, '5', '-90'))}
+        ${field('希望納期までの日数', '開始日から何日後までに納めるか', numAttrs('scenario.deadlineDays', state.scenario.deadlineDays, '1', '1'))}
+      </div>
+      ${sc ? `
+      <div class="kpis">
+        <div class="kpi"><span>追加分の時間</span><b>${hrs(sc.addedHours)}</b></div>
+        <div class="kpi good"><span>追加分の手取り</span><b>${yen(sc.addedNet)}</b></div>
+        <div class="kpi"><span>追加分の実質時給</span><b>${sc.addedHourly === null ? '—' : `${yen(sc.addedHourly)}/h`}</b></div>
+        <div class="kpi ${sc.feasible ? '' : 'bad-kpi'}"><span>全部終わる見込み</span><b>${dateJa(sc.finishDate)}</b></div>
+      </div>
+      <p class="small">今のキュー ${hrs(sc.queueHours)} ＋ 追加 ${hrs(sc.addedHours)} ＝ ${hrs(sc.totalHours)}。${sc.deadlineDays}日間の実働枠は ${hrs(sc.availableHours)}。</p>
+      <div class="meter ${sc.feasible ? '' : 'over'}"><i style="width:${meterPct.toFixed(1)}%"></i></div>
+      <div class="verdict ${sc.feasible ? 'ok' : 'bad'}">${sc.feasible
+        ? `枠に収まります。余りは約${hrs(sc.slackHours)}です。`
+        : `この納期では約${hrs(Math.abs(sc.slackHours))}足りません。納期を延ばすか、急ぎ料金（${C.num(state.settings.rushRate)}%上乗せで ${yen(C.calcType(state.types.find((t) => t.id === sc.typeId) || state.types[0], state.settings, sc.adjustedPrice).rushPrice)}）を提示するか、断る判断が必要です。`}</div>`
+      : '<p class="notice">メニューがありません。</p>'}
+    </section>`;
+  }
+
+  function templatesHtml() {
+    const s = state.settings;
+    const queue = C.calcQueue(state);
+    const first = queue.rows[0];
+    const type = state.types[0];
+    const tc = type ? C.calcType(type, s) : null;
+    const label = first ? (first.label || 'ご依頼') : 'ご依頼';
+    const deadline = first ? dateJa(first.deadline) : '○月○日';
+    const free = dateJa(queue.freeDate);
+    const templates = [
+      ['受付・納期の確認', `ご依頼ありがとうございます。\n内容を確認しました。「${type ? type.name : 'メニュー名'}」で、納期は${deadline}を予定しています。\n修正は${type ? type.revisionsIncluded : '○'}回まで料金に含まれます。それ以降の修正は1回${type ? yen(type.extraRevisionFee) : '○○円'}で承ります。\nこの内容で進めてよければ、ご返信ください。`],
+      ['納期をずらしたいとき', `ご連絡ありがとうございます。\n現在の受注状況だと、${deadline}の納期は難しい見込みです。\n最短で${free}以降の納品であればお受けできます。\nご都合に合うか、ご確認いただけますか。`],
+      ['急ぎ料金の案内', `短納期でのご依頼ありがとうございます。\n通常の枠では難しいため、急ぎ料金として通常価格の${C.num(s.rushRate)}%上乗せ（${tc ? yen(tc.rushPrice) : '○○円'}）であれば、${deadline}納品でお受けできます。\nご検討ください。`],
+      ['追加修正の案内', `修正のご依頼ありがとうございます。\n料金に含まれる修正回数を超えるため、今回の修正は追加料金${type ? yen(type.extraRevisionFee) : '○○円'}となります。\nこの内容で進めてよければ、ご返信ください。`],
+    ];
+    return `
+    <section id="templates">
+      <h2>連絡文テンプレート</h2>
+      <p class="small">数字は今の入力から自動で入ります。送る前に、名前・日付・金額を必ず自分の目で確認してください。契約や権利まわりの文面は含みません。</p>
+      <div class="grid2">
+        ${templates.map(([title, body], i) => `
+        <div class="item template-box">
+          <div class="item-head"><h3>${esc(title)}</h3>
+          <button type="button" class="secondary" data-action="copy-template" data-index="${i}">コピー</button></div>
+          <textarea readonly id="template-${i}">${esc(body)}</textarea>
+        </div>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  function dataHtml() {
+    return `
+    <section id="data">
+      <h2>データと書き出し</h2>
+      <p class="small">入力はこのブラウザ内にだけ保存され、外部へ送信されません。端末やブラウザを変えると引き継がれないので、${paid ? 'JSONバックアップを時々書き出してください。' : '大事な数字は別に控えてください。'}</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-action="sample">架空サンプルに戻す</button>
+        <button type="button" class="secondary" data-action="clear">入力を空にする</button>
+        ${paid ? `
+        <button type="button" data-action="export-json">JSONバックアップ</button>
+        <button type="button" class="secondary" data-action="import-json">JSONを読み込む</button>
+        <button type="button" class="secondary" data-action="export-csv">CSV書き出し</button>
+        <button type="button" class="secondary" data-action="print">印刷用サマリー</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>` : ''}
+      </div>
+      <p class="small">バージョン ${C.APP_VERSION}／データ形式 v${C.DATA_VERSION}。サンプルの数字はすべて架空です。収入や受注を保証するものではなく、税務・法律の助言でもありません。</p>
+    </section>`;
+  }
+
+  function render() {
+    app.innerHTML = `
+      <section class="intro">
+        <h2>受けすぎて詰まる前に、数字で見る</h2>
+        <p>制作時間だけ見ると割に合って見える依頼でも、連絡・修正・手数料を入れると実質時給はだいぶ下がります。ここでは稼働時間から受付枠と最短納品日を出し、「受けてよいか」「いくらなら割に合うか」を先に決められるようにします。</p>
+        <p class="small">入力するたびに自動で再計算・保存されます。${paid ? '' : '無料版は1メニュー・キュー5件まで。複数メニュー比較、シナリオ、文面集、JSON／CSV／印刷は有料版です。'}</p>
+      </section>
+      ${settingsHtml()}
+      ${typesHtml()}
+      ${jobsHtml()}
+      ${resultsHtml()}
+      ${paid ? scenarioHtml() + templatesHtml() : ''}
+      ${dataHtml()}`;
+    save();
+  }
+
+  function setPath(path, value) {
+    const parts = path.split('.');
+    let obj = state;
+    for (let i = 0; i < parts.length - 1; i += 1) obj = obj[parts[i]];
+    obj[parts[parts.length - 1]] = value;
+  }
+
+  app.addEventListener('input', (e) => {
+    const el = e.target;
+    const path = el.dataset && el.dataset.path;
+    if (!path) return;
+    let value = el.value;
+    if (el.type === 'number') value = el.value === '' ? '' : Number(el.value);
+    if (path.endsWith('.rush')) value = el.value === 'true';
+    setPath(path, value);
+    // 入力中のフォーカスを失わないよう、結果だけ再描画する
+    const results = document.getElementById('results');
+    if (results) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = resultsHtml();
+      results.replaceWith(tmp.firstElementChild);
+    }
+    if (paid) {
+      const scenario = document.getElementById('scenario');
+      if (scenario && !scenario.contains(el)) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = scenarioHtml();
+        scenario.replaceWith(tmp.firstElementChild);
+      }
+    }
+    save();
+  });
+  app.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'import-file' && el.files && el.files[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = C.normalizeState(JSON.parse(String(reader.result)));
+          render();
+        } catch (err) {
+          alert('JSONを読み込めませんでした。ファイルの中身を確認してください。');
+        }
+      };
+      reader.readAsText(el.files[0]);
+      return;
+    }
+    if (el.dataset && el.dataset.path && el.tagName === 'SELECT') render();
+  });
+
+  function download(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  app.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const index = Number(btn.dataset.index);
+    if (action === 'add-type' && state.types.length < LIMITS.types) {
+      state.types.push(C.defaultType({ name: `メニュー${state.types.length + 1}` }));
+      render();
+    } else if (action === 'del-type' && state.types.length > 1) {
+      const removed = state.types.splice(index, 1)[0];
+      state.jobs.forEach((j) => { if (j.typeId === removed.id) j.typeId = state.types[0].id; });
+      if (state.scenario.typeId === removed.id) state.scenario.typeId = state.types[0].id;
+      render();
+    } else if (action === 'add-job' && state.jobs.length < LIMITS.jobs) {
+      state.jobs.push({
+        id: C.uid('job'), label: '', typeId: state.types[0].id, quantity: 1,
+        deadline: state.settings.startDate || '', progress: 0, status: 'queue', rush: false,
+      });
+      render();
+    } else if (action === 'del-job') {
+      state.jobs.splice(index, 1);
+      render();
+    } else if (action === 'sample') {
+      state = C.defaultState();
+      if (!paid) {
+        state.types = state.types.slice(0, 1);
+        state.jobs = state.jobs.filter((j) => j.typeId === state.types[0].id);
+      }
+      render();
+    } else if (action === 'clear') {
+      if (confirm('入力をすべて空にしますか？')) {
+        const keep = C.defaultState();
+        state = {
+          version: C.DATA_VERSION,
+          settings: { ...keep.settings, targetMonthly: 0, targetHourly: 0 },
+          types: [C.defaultType({ name: '', price: 0, workHours: 0, adminHours: 0, revisionsIncluded: 0, revisionHours: 0, expectedExtraRevisions: 0, extraRevisionFee: 0, feeRate: 0 })],
+          jobs: [],
+          scenario: keep.scenario,
+        };
+        state.scenario.typeId = state.types[0].id;
+        render();
+      }
+    } else if (action === 'export-json') {
+      download('commission-planner-backup.json', JSON.stringify(state, null, 2), 'application/json');
+    } else if (action === 'import-json') {
+      document.getElementById('import-file').click();
+    } else if (action === 'export-csv') {
+      download('commission-planner.csv', C.buildCsv(state), 'text/csv;charset=utf-8');
+    } else if (action === 'copy-template') {
+      const ta = document.getElementById(`template-${index}`);
+      if (ta) {
+        ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(() => { btn.textContent = 'コピー済み'; setTimeout(() => { btn.textContent = 'コピー'; }, 1500); })
+            .catch(() => { document.execCommand && document.execCommand('copy'); });
+        } else if (document.execCommand) document.execCommand('copy');
+      }
+    } else if (action === 'print') {
+      const queue = C.calcQueue(state);
+      const s = state.settings;
+      const typeRows = state.types.map((t) => {
+        const tc = C.calcType(t, s);
+        return `<tr><td>${esc(tc.name)}</td><td>${yen(tc.price)}</td><td>${hrs(tc.effHours)}</td><td>${yen(tc.net)}</td><td>${tc.hourly === null ? '—' : `${yen(tc.hourly)}/h`}</td><td>${tc.maxJobsPerMonth}件</td></tr>`;
+      }).join('');
+      const queueRows = queue.rows.map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(r.deadline)}</td><td>${hrs(r.remainingHours)}</td><td>${esc(r.finishDate)}</td><td>${yen(r.net)}</td></tr>`).join('');
+      document.getElementById('print-area').innerHTML = `
+        <h1>イラスト依頼キャパ・納期・単価プランナー サマリー</h1>
+        <p>開始日 ${esc(s.startDate)}／週の実働枠 ${hrs(C.weeklyCapacity(s))}／キューの残り ${hrs(queue.totalRemaining)}／手が空く最短日 ${esc(queue.freeDate)}／手取り合計 ${yen(queue.totalNet)}</p>
+        <h2>メニュー</h2>
+        <div class="table-wrap"><table><thead><tr><th>名前</th><th>価格</th><th>実質時間</th><th>手取り</th><th>実質時給</th><th>月上限</th></tr></thead><tbody>${typeRows}</tbody></table></div>
+        <h2>キュー</h2>
+        <div class="table-wrap"><table><thead><tr><th>依頼</th><th>納期</th><th>残り</th><th>終わる見込み</th><th>手取り</th></tr></thead><tbody>${queueRows}</tbody></table></div>
+        <p>頒布価格の実験室／試算であり、収入や納期を保証しません。</p>`;
+      window.print();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

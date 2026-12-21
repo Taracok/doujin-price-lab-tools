@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>同人グッズ発注・頒布価格シミュレーター 無料版</title>
+<style>:root{
+  --ink:#17233f; --ink2:#24365e; --paper:#fff8ec; --card:#ffffff;
+  --muted:#5d6a84; --line:#e4ddcf;
+  --coral:#ff6b57; --coral-dark:#d94a38;
+  --teal:#12a594; --teal-dark:#0b7c70;
+  --sun:#ffc94d; --lav:#8b7cf0; --mint:#dff5ef;
+  --ok:#0b7c70; --okbg:#dcf3ec;
+  --warn:#946200; --warnbg:#fff0c2;
+  --bad:#c93a2e; --badbg:#ffe3de;
+  --radius:22px;
+  --shadow:0 18px 40px rgba(23,35,63,.10),0 3px 10px rgba(23,35,63,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);line-height:1.6;
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:
+    radial-gradient(900px 480px at 110% -80px,rgba(255,201,77,.35),transparent 60%),
+    radial-gradient(800px 520px at -10% 240px,rgba(18,165,148,.16),transparent 60%),
+    linear-gradient(180deg,#fff8ec 0,#fdf3e2 420px,#f7f1e6 100%);
+  background-attachment:fixed;
+}
+::selection{background:var(--sun);color:var(--ink)}
+header{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(620px 380px at 88% -60px,rgba(255,201,77,.55),transparent 62%),
+    radial-gradient(560px 420px at -6% 115%,rgba(18,165,148,.55),transparent 62%),
+    radial-gradient(420px 300px at 62% 130%,rgba(255,107,87,.45),transparent 65%),
+    linear-gradient(128deg,#101a33 0,#17233f 46%,#24365e 100%);
+}
+header::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.20) 1.6px,transparent 1.7px);
+  background-size:26px 26px;opacity:.5;pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:0;
+  border-bottom:3px dashed rgba(255,201,77,.65)}
+.hero{position:relative;z-index:1;max-width:1180px;margin:auto;padding:34px 22px 58px;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:38px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em}
+.brand-mark{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.brand small{display:block;font-weight:700;letter-spacing:.22em;font-size:10px;color:#ffd98a}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:26px;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);
+  color:#fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,201,77,.25)}
+header h1{margin:16px 0 10px;font-size:clamp(38px,6.2vw,68px);line-height:1.14;font-weight:900;letter-spacing:.01em}
+header h1 .hl{position:relative;white-space:nowrap;color:#ffd98a}
+header h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:11px;z-index:-1;
+  background:linear-gradient(90deg,var(--coral),#ff9a5c);border-radius:99px;opacity:.85;transform:rotate(-1.2deg)}
+.hero-sub{font-size:clamp(17px,2.4vw,22px);font-weight:800;color:#eaf2ff;margin:0 0 8px}
+.hero-desc{margin:0;color:#c6d3ee;max-width:34em}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-chips span{background:#fff;color:var(--ink);font-weight:800;font-size:13px;
+  border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.hero-chips span:nth-child(2){background:var(--sun)}
+.hero-chips span:nth-child(3){background:var(--mint)}
+.hero-card{position:relative;background:rgba(255,255,255,.97);color:var(--ink);
+  border-radius:26px;padding:22px 22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.6deg)}
+.hero-card::before{content:"架空サンプル";position:absolute;top:-14px;right:20px;
+  background:var(--coral);color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;
+  padding:5px 13px;border-radius:999px;transform:rotate(3deg);box-shadow:0 8px 18px rgba(217,74,56,.4)}
+.hero-card h2{margin:2px 0 14px;font-size:15px;letter-spacing:.1em;color:var(--muted)}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-kpis div{background:#fdf3e2;border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.hero-kpis b{display:block;font-size:26px;line-height:1.15}
+.hero-kpis span{font-size:11px;font-weight:700;color:var(--muted)}
+.hero-kpis div:nth-child(3){background:var(--mint);border-color:#a9ddd2}
+.hero-bar{margin-top:16px;background:#eee3cd;border-radius:999px;height:26px;overflow:hidden;position:relative}
+.hero-bar i{display:block;height:100%;width:53%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2fd3b8)}
+.hero-bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink)}
+.hero-loss{margin:12px 2px 0;font-size:13px;font-weight:700;color:var(--bad)}
+.hero-goods{display:flex;gap:14px;justify-content:center;margin-top:8px}
+.hero-goods svg{width:58px;height:58px}
+.stepnav{position:relative;z-index:2;max-width:1180px;margin:-27px auto 0;padding:0 22px}
+.stepnav ol{list-style:none;margin:0;padding:12px 14px;display:flex;gap:6px;flex-wrap:wrap;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.stepnav li{flex:1 1 auto}
+.stepnav a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  color:var(--ink);font-weight:800;font-size:14px;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.stepnav a:hover{background:#fdf3e2}
+.stepnav a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.stepnav .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 auto;
+  border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.stepnav li:nth-child(2) .n{background:var(--coral-dark)}
+.stepnav li:nth-child(3) .n{background:var(--teal-dark)}
+.stepnav li:nth-child(4) .n{background:#b07d10}
+.stepnav li:nth-child(5) .n{background:var(--lav)}
+main{max-width:1180px;margin:auto;padding:22px 22px 56px}
+section{position:relative;background:var(--card);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:26px 26px 22px;margin:22px 0;box-shadow:var(--shadow)}
+section.step-section::before{content:attr(data-step);position:absolute;top:-17px;left:22px;
+  width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-weight:900;font-size:18px;transform:rotate(-4deg);
+  box-shadow:0 10px 20px rgba(23,35,63,.28)}
+section.step-section[data-step="2"]::before{background:var(--coral-dark)}
+section.step-section[data-step="3"]::before{background:var(--teal-dark)}
+section.step-section[data-step="4"]::before{background:#b07d10}
+section.step-section[data-step="5"]::before{background:var(--lav)}
+section.intro{background:linear-gradient(135deg,#fff 0,#fff6e6 70%);border-style:dashed;border-color:#d9c9a8}
+section.results{background:linear-gradient(180deg,#ffffff 0,#f4fbf8 100%);border-color:#bfe3da}
+h2{margin:0 0 6px;font-size:23px;font-weight:900;letter-spacing:.01em}
+h3{margin:22px 0 8px;font-size:16.5px;font-weight:900}
+.small{font-size:13px;color:var(--muted)}
+.notice{background:linear-gradient(90deg,#fff3d6,#ffe9c9);border:1.5px solid #f0d49a;
+  border-radius:16px;padding:13px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{display:block;font-weight:800;font-size:14px}
+label span{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+input,select,textarea{width:100%;margin-top:6px;padding:11px 13px;font:inherit;color:var(--ink);
+  border:1.8px solid #cfc4ae;border-radius:14px;background:#fffdf8;
+  transition:border-color .15s,box-shadow .15s,background .15s}
+input[type=number]{font-variant-numeric:tabular-nums;font-weight:700}
+input:hover,select:hover,textarea:hover{border-color:#b3a27f}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
+  background:#fff;box-shadow:0 0 0 4px rgba(18,165,148,.22)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+textarea{min-height:76px}
+button{border:0;border-radius:999px;padding:11px 20px;cursor:pointer;font:inherit;font-weight:900;
+  color:#fff;background:linear-gradient(135deg,var(--coral),#ff8a5c);
+  box-shadow:0 10px 22px rgba(217,74,56,.32);transition:transform .12s,box-shadow .12s,filter .12s}
+button:hover{transform:translateY(-1.5px);filter:brightness(1.04);box-shadow:0 14px 26px rgba(217,74,56,.36)}
+button:active{transform:translateY(0)}
+button.secondary{background:#fff;color:var(--ink);border:1.8px solid #cfc4ae;box-shadow:0 4px 12px rgba(23,35,63,.08)}
+button.secondary:hover{border-color:var(--teal);color:var(--teal-dark)}
+button.danger{background:#fff;color:var(--bad);border:1.8px solid #f0b3ab;box-shadow:none;padding:8px 15px}
+button.danger:hover{background:var(--badbg)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.item{position:relative;border:1.8px solid var(--line);border-radius:18px;padding:18px 16px 14px;
+  background:linear-gradient(180deg,#fffdf8,#fff)}
+.item::before{content:"";position:absolute;top:0;left:18px;right:18px;height:5px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,var(--teal),#2fd3b8)}
+.grid2 .item:nth-child(2)::before{background:linear-gradient(90deg,var(--coral),#ff9a5c)}
+.grid2 .item:nth-child(3)::before{background:linear-gradient(90deg,var(--sun),#ffd98a)}
+.grid2 .item:nth-child(4)::before{background:linear-gradient(90deg,var(--lav),#b3a8ff)}
+.grid2 .item:nth-child(5)::before{background:linear-gradient(90deg,#3f7fbf,#7ab3e8)}
+.grid2 .item:nth-child(6)::before{background:linear-gradient(90deg,#d96bb0,#f09ccc)}
+.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.item-head h3{margin:0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:660px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:right;vertical-align:top;border-bottom:1px solid #efe6d4}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.04em;border-bottom:0}
+tbody tr:nth-child(even){background:#fdf8ee}
+tbody tr:hover{background:#fdf1da}
+tbody tr:last-child td{border-bottom:0}
+.pos{color:var(--ok);font-weight:900}
+.neg{color:var(--bad);font-weight:900}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok);border:1.5px solid #9fd8ca}
+.pill.warn{background:var(--warnbg);color:var(--warn);border:1.5px solid #ecd28a}
+.pill.bad{background:var(--badbg);color:var(--bad);border:1.5px solid #f0b3ab}
+.errors{background:var(--badbg);border:1.8px solid #f0b3ab;border-radius:16px;padding:14px 16px;margin:12px 0}
+.warnings{background:var(--warnbg);border:1.8px solid #ecd28a;border-radius:16px;padding:14px 16px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:16px 0 6px}
+.kpi{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 13px;
+  background:linear-gradient(150deg,#fdf3e2,#fff);border:1.8px solid var(--line)}
+.kpi::after{content:"";position:absolute;right:-24px;top:-24px;width:76px;height:76px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,201,77,.55),transparent 70%)}
+.kpi b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.05em}
+.kpi.hero-kpi{background:linear-gradient(140deg,var(--ink),var(--ink2));border-color:var(--ink);color:#fff}
+.kpi.hero-kpi span{color:#ffd98a}
+.kpi.hero-kpi b{font-size:34px}
+.kpi.good{background:linear-gradient(150deg,var(--mint),#fff);border-color:#a9ddd2}
+.kpi.bad-kpi{background:linear-gradient(150deg,var(--badbg),#fff);border-color:#f0b3ab}
+footer{max-width:1180px;margin:auto;padding:0 22px 42px;color:var(--muted);font-size:13px;text-align:center}
+#print-area{display:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:30px;padding:28px 18px 56px}
+  .hero-card{transform:rotate(.6deg);max-width:520px}
+  main{padding:18px 14px 48px}
+  .stepnav{padding:0 14px}
+  .stepnav ol{border-radius:22px}
+  .stepnav li{flex:1 1 30%}
+  section{padding:24px 17px 18px}
+}
+@media(max-width:560px){
+  header h1{font-size:37px}
+  .hero-kpis b{font-size:21px}
+  .grid,.grid2{grid-template-columns:1fr}
+  button{flex:1 1 auto}
+  .item-head{align-items:flex-start}
+  .stepnav a{font-size:13px;padding:7px 6px}
+  .kpi b{font-size:23px}.kpi.hero-kpi b{font-size:29px}
+  table{min-width:600px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button{transition:none}
+  button:hover{transform:none}
+}
+@media print{
+  body{background:#fff}
+  header,.stepnav,main,footer{display:none!important}
+  #print-area{display:block;padding:24px;color:#000}
+  #print-area table{min-width:0}
+  #print-area thead th{background:#eee;color:#000}
+  #print-area .table-wrap{border:1px solid #bbb}
+}
+
+/* UI改善 2026-12-21: iOSズーム防止・タップ領域・はみ出し防止 */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+input,select,textarea{font-size:16px;min-height:48px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px;accent-color:var(--teal-dark)}
+button{min-height:48px}
+button.danger{min-height:44px}
+.stepnav a{min-height:44px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.table-wrap{-webkit-overflow-scrolling:touch;max-width:100%}
+.kpi.hero-kpi{box-shadow:0 14px 30px rgba(23,35,63,.28);outline:3px solid rgba(255,201,77,.65);outline-offset:-3px}
+.kpi.hero-kpi b{font-size:38px}
+.errors,.warnings{font-weight:700}
+.errors li,.warnings li{margin:4px 0}
+label span{font-size:12.5px;line-height:1.5}
+@media(max-width:560px){
+  .kpi.hero-kpi{grid-column:1/-1}
+  .kpi.hero-kpi b{font-size:34px}
+  .actions button{flex:1 1 44%}
+  section{padding:22px 15px 16px}
+}
+</style>
+</head>
+<body>
+<div id="js-off-warning" role="alert" style="background:#fff3cd;color:#664d03;border-bottom:3px solid #e6a817;padding:16px 20px;font-size:16px;line-height:1.7;font-weight:700;font-family:sans-serif">⚠ ボタンが反応しない場合：iPhoneの「ファイル」アプリのプレビューでは、このツールは動きません。PC／Macのブラウザで開いてください。iPhoneで使う場合は、DocumentsなどHTMLファイルを開けるアプリで開いてください。Androidはブラウザで開けます。</div><script>document.getElementById('js-off-warning').style.display='none';</script><style>@media print{#js-off-warning{display:none!important}}</style>
+<header>
+  <div class="hero">
+    <div>
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="頒布価格の実験室"><path d="M14 6h24l20 20-26 26a6 6 0 0 1-8.5 0L6 34.5A6 6 0 0 1 6 26V12a6 6 0 0 1 6-6z" fill="#ffc94d" transform="rotate(8 32 32)"/><circle cx="20" cy="20" r="5" fill="#17233f"/><path d="M28 24h10l3 9a8 8 0 0 1-7.6 10h-.8A8 8 0 0 1 25 33z" fill="#12a594"/><circle cx="31" cy="37" r="2.4" fill="#fff"/><circle cx="37" cy="33" r="1.7" fill="#fff"/></svg><div>頒布価格の実験室<small>DOUJIN PRICE LAB</small></div></div>
+      <span class="badge"><i></i>無料版 ／ オフライン動作・外部送信なし</span>
+      <h1>何個作れば<br><span class="hl">赤字</span>にならない？</h1>
+      <p class="hero-sub">同人グッズ発注・頒布価格シミュレーター</p>
+      <p class="hero-desc">発注数、売れ残り、販路手数料、損益分岐をまとめて試算。発注ボタンを押す前に、外れたときの損失まで見ておくための道具です。</p>
+      <div class="hero-chips"><span>1商品・見積もり2件</span><span>販路1種</span><span>損益分岐まで計算</span><span>登録不要</span></div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <h2>アクスタ50個プラン</h2>
+      <div class="hero-kpis">
+        <div><b>50個</b><span>発注数</span></div>
+        <div><b>47個</b><span>販売可能数</span></div>
+        <div><b>25個</b><span>損益分岐</span></div>
+      </div>
+      <div class="hero-bar"><i></i><b>25個売れれば初期費用を回収</b></div>
+      <p class="hero-loss">悲観シナリオ：14個販売で −10,140円（損失）</p>
+      <div class="hero-goods">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="44" rx="10" fill="#bfe9e1" stroke="#0b7c70" stroke-width="3"/><circle cx="32" cy="25" r="9" fill="#fff" stroke="#0b7c70" stroke-width="3"/><rect x="20" y="50" width="24" height="7" rx="3" fill="#0b7c70"/></svg>
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="5" fill="#ff8a5c" stroke="#d94a38" stroke-width="3"/><line x1="21" y1="8" x2="21" y2="56" stroke="#fff" stroke-width="3"/><line x1="29" y1="22" x2="44" y2="22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="29" y1="33" x2="44" y2="33" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="29" y1="44" x2="38" y2="44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#ffc94d" stroke="#c99a2e" stroke-width="3"/><circle cx="32" cy="32" r="13" fill="#fff8ec" stroke="#c99a2e" stroke-width="3"/></svg></div>
+    </div>
+  </div>
+</header>
+<nav class="stepnav" aria-label="入力ステップ">
+  <ol>
+    <li><a href="#step1"><span class="n">1</span>商品と価格</a></li>
+    <li><a href="#step2"><span class="n">2</span>発注見積もり</a></li>
+    <li><a href="#step3"><span class="n">3</span>販路と手数料</a></li>
+    <li><a href="#step4"><span class="n">4</span>シナリオ</a></li>
+    <li><a href="#results"><span class="n">5</span>結果</a></li>
+  </ol>
+</nav>
+<main id="app"></main>
+<div id="print-area" aria-hidden="true"></div>
+<footer>頒布価格の実験室｜外部送信なし。入力はこのブラウザ内に保存されます。手数料は公式情報で再確認してください。税務・会計の助言ではありません。</footer>
+<script>window.APP_CONFIG={edition:"free"};</script>
+<script>const DoujinCore = (() => {
+  'use strict';
+  const DATA_VERSION = 1;
+  const APP_VERSION = '1.0.0';
+  const EPS = 1e-9;
+
+  const num = (value, fallback = 0) => {
+    if (value === '' || value === null || value === undefined) return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const ceilYen = (value) => Math.ceil(value - EPS);
+  const roundYen = (value) => Math.round(value);
+
+  function channelFee(channel, price) {
+    const buyerShipping = Math.max(0, num(channel.buyerShipping));
+    const base = channel.feeBase === 'priceShipping' ? price + buyerShipping : price;
+    const rateFee = ceilYen(Math.max(0, base) * Math.max(0, num(channel.feeRate)) / 100);
+    const consignmentFee = ceilYen(Math.max(0, price) * Math.max(0, num(channel.consignmentRate)) / 100);
+    return rateFee + consignmentFee + Math.max(0, num(channel.feeFixed));
+  }
+
+  function channelContribution(channel, price, packagingCost) {
+    const buyerShipping = Math.max(0, num(channel.buyerShipping));
+    const fee = channelFee(channel, price);
+    const contribution = price + buyerShipping - fee - Math.max(0, num(channel.actualShipping)) - Math.max(0, num(packagingCost));
+    return { fee, contribution };
+  }
+
+  function weightedContribution(channels, price, packagingCost) {
+    const mixTotal = channels.reduce((sum, ch) => sum + num(ch.mix), 0);
+    const validMix = channels.length > 0 && Math.abs(mixTotal - 100) <= 0.01;
+    const details = channels.map((ch) => ({ id: ch.id, name: ch.name, mix: num(ch.mix), ...channelContribution(ch, price, packagingCost) }));
+    const weighted = validMix ? details.reduce((sum, d) => sum + d.contribution * d.mix / 100, 0) : null;
+    return { mixTotal, validMix, details, weighted };
+  }
+
+  function scenarioSales(scenario, sellable) {
+    if (sellable <= 0) return 0;
+    const raw = scenario.mode === 'rate' ? sellable * clamp(num(scenario.value), 0, 100) / 100 : num(scenario.value);
+    return clamp(Math.floor(raw + EPS), 0, sellable);
+  }
+
+  function calculateEstimate(product, estimate, priceOverride) {
+    const price = priceOverride === undefined ? num(product.price) : num(priceOverride);
+    const quantity = Math.max(0, Math.floor(num(estimate.quantity)));
+    const unsellable = Math.max(0, Math.floor(num(estimate.unsellable)));
+    const sellable = quantity - unsellable;
+    const initialCash = Math.max(0, num(estimate.unitCost)) * quantity
+      + Math.max(0, num(estimate.optionCost))
+      + Math.max(0, num(estimate.supplierShipping))
+      + Math.max(0, num(estimate.fixedCost));
+    const packagingCost = Math.max(0, num(estimate.packagingCost));
+    const channelCalc = weightedContribution(product.channels || [], price, packagingCost);
+    const weighted = channelCalc.weighted;
+    const unitEffectiveCost = sellable > 0 ? initialCash / sellable : null;
+    const breakEven = weighted !== null && weighted > 0 && sellable > 0 ? Math.ceil(initialCash / weighted - EPS) : null;
+    const breakEvenRate = breakEven !== null && sellable > 0 ? breakEven / sellable * 100 : null;
+    const scenarios = (product.scenarios || []).map((scenario) => {
+      const sales = scenarioSales(scenario, Math.max(0, sellable));
+      const profit = weighted === null ? null : sales * weighted - initialCash;
+      const leftover = Math.max(0, sellable - sales);
+      return {
+        id: scenario.id, name: scenario.name, sales, profit, leftover,
+        leftoverCost: unitEffectiveCost === null ? null : leftover * unitEffectiveCost,
+        revenueApprox: sales * price,
+        feesApprox: weighted === null ? null : channelCalc.details.reduce((sum, d) => sum + d.fee * d.mix / 100, 0) * sales
+      };
+    });
+    const sensitivity = [];
+    for (let rate = 0; rate <= 100; rate += 10) {
+      const sales = sellable > 0 ? Math.floor(sellable * rate / 100 + EPS) : 0;
+      sensitivity.push({ rate, sales, profit: weighted === null ? null : sales * weighted - initialCash });
+    }
+    const worstProfit = scenarios.length && weighted !== null ? Math.min(...scenarios.map(s => s.profit)) : null;
+    const cashLimit = num(product.cashLimit);
+    const maxLoss = num(product.maxLoss);
+    return {
+      estimateId: estimate.id, label: estimate.label, quantity, unsellable, sellable,
+      initialCash, unitEffectiveCost, packagingCost, price, channelCalc, weighted,
+      breakEven, breakEvenRate, scenarios, sensitivity, worstProfit,
+      withinCashLimit: cashLimit > 0 ? initialCash <= cashLimit : null,
+      withinMaxLoss: maxLoss > 0 && worstProfit !== null ? worstProfit >= -maxLoss : null,
+      selloutProfit: weighted === null || sellable <= 0 ? null : sellable * weighted - initialCash
+    };
+  }
+
+  function validateProduct(product) {
+    const errors = [], warnings = [];
+    if (!product || typeof product !== 'object') return { errors: ['商品データがありません'], warnings };
+    if (!String(product.name || '').trim()) warnings.push('商品名が空です');
+    if (num(product.price) < 0) errors.push('販売価格は0円以上にしてください');
+    if (num(product.price) === 0) warnings.push('販売価格が0円です。回収計算は通常できません');
+    if (!Array.isArray(product.estimates) || product.estimates.length === 0) errors.push('見積もりを1件以上入れてください');
+    (product.estimates || []).forEach((e, i) => {
+      const label = e.label || `見積もり${i + 1}`;
+      if (num(e.quantity) <= 0) errors.push(`${label}: 発注数は1以上にしてください`);
+      if (num(e.unsellable) < 0) errors.push(`${label}: 販売できない個数は0以上にしてください`);
+      if (num(e.quantity) - num(e.unsellable) <= 0) errors.push(`${label}: 販売可能数が0以下です`);
+      ['unitCost','optionCost','supplierShipping','fixedCost','packagingCost'].forEach(k => {
+        if (num(e[k]) < 0) errors.push(`${label}: 金額は0以上にしてください`);
+      });
+    });
+    if (!Array.isArray(product.channels) || product.channels.length === 0) errors.push('販路を1件以上入れてください');
+    const mixTotal = (product.channels || []).reduce((s, ch) => s + num(ch.mix), 0);
+    if (product.channels?.length && Math.abs(mixTotal - 100) > 0.01) errors.push(`販路ミックスの合計が${mixTotal}%です。100%にしてください`);
+    (product.channels || []).forEach((ch, i) => {
+      const label = ch.name || `販路${i + 1}`;
+      if (num(ch.mix) < 0 || num(ch.mix) > 100) errors.push(`${label}: ミックスは0〜100%にしてください`);
+      if (num(ch.feeRate) < 0 || num(ch.feeRate) > 100) errors.push(`${label}: 手数料率は0〜100%にしてください`);
+      if (num(ch.consignmentRate) < 0 || num(ch.consignmentRate) > 100) errors.push(`${label}: 委託料率は0〜100%にしてください`);
+      ['feeFixed','buyerShipping','actualShipping'].forEach(k => { if (num(ch[k]) < 0) errors.push(`${label}: 金額は0以上にしてください`); });
+    });
+    (product.scenarios || []).forEach((s) => {
+      if (num(s.value) < 0) errors.push(`${s.name}: 見込みは0以上にしてください`);
+      if (s.mode === 'rate' && num(s.value) > 100) errors.push(`${s.name}: 販売率は100%以下にしてください`);
+      const breakdown = num(s.reserved) + num(s.eventCount) + num(s.onlineCount);
+      if (breakdown > 0 && s.mode === 'count' && breakdown > num(s.value)) warnings.push(`${s.name}: 内訳合計が見込み販売数を超えています`);
+    });
+    if (num(product.cashLimit) < 0 || num(product.maxLoss) < 0) errors.push('現金上限・最大損失は0以上にしてください');
+    return { errors, warnings };
+  }
+
+  function calculateProduct(product) {
+    const validation = validateProduct(product);
+    const estimates = (product.estimates || []).map(e => calculateEstimate(product, e));
+    const standard = (product.scenarios || []).find(s => s.id === 'standard') || (product.scenarios || [])[1] || (product.scenarios || [])[0];
+    const priceLadder = (product.priceCandidates || []).slice(0, 8).map(price => {
+      const first = product.estimates?.[0] ? calculateEstimate(product, product.estimates[0], price) : null;
+      const std = first?.scenarios.find(s => s.id === standard?.id);
+      const hours = num(product.productionHours);
+      return {
+        price: num(price), weighted: first?.weighted ?? null, breakEven: first?.breakEven ?? null,
+        breakEvenRate: first?.breakEvenRate ?? null, standardProfit: std?.profit ?? null,
+        hourlyResidual: hours > 0 && std?.profit !== null && std?.profit !== undefined ? std.profit / hours : null
+      };
+    });
+    return { validation, estimates, priceLadder };
+  }
+
+  function csvCell(value) {
+    let s = value === null || value === undefined ? '' : String(value);
+    if (/^[\s]*[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function toCsv(rows) { return rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
+
+  function migrateState(raw) {
+    if (!raw || typeof raw !== 'object') throw new Error('JSONの形式が正しくありません');
+    if (raw.version === DATA_VERSION && Array.isArray(raw.products)) return raw;
+    // v0: a single product object
+    if (raw.name && Array.isArray(raw.estimates)) {
+      const product = { id: raw.id || 'imported-1', channels: [], scenarios: [], priceCandidates: [], ...raw };
+      return { version: DATA_VERSION, appVersion: APP_VERSION, products: [product], activeProductId: product.id };
+    }
+    throw new Error('対応していないデータ形式です');
+  }
+
+  return { DATA_VERSION, APP_VERSION, num, clamp, ceilYen, roundYen, channelFee, channelContribution, weightedContribution, scenarioSales, calculateEstimate, calculateProduct, validateProduct, csvCell, toCsv, migrateState };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = DoujinCore;
+</script>
+<script>(() => {
+'use strict';
+const CFG = window.APP_CONFIG || { edition: 'paid' };
+const PAID = CFG.edition === 'paid';
+const LIMITS = PAID ? { products: 50, estimates: 5, channels: 6, scenarios: 5 } : { products: 1, estimates: 2, channels: 1, scenarios: 3 };
+const STORAGE_KEY = 'doujin-simulator-' + CFG.edition + '-v1';
+const yen = (v) => v === null || v === undefined || !Number.isFinite(v) ? '—' : Math.round(v).toLocaleString('ja-JP') + '円';
+const numFmt = (v, d=0) => v === null || v === undefined || !Number.isFinite(v) ? '—' : Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d});
+const id = (p='id') => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+function estimate(label, quantity, unitCost, extra={}) { return { id:id('est'), label, quantity, unitCost, optionCost:0, supplierShipping:0, fixedCost:0, unsellable:0, packagingCost:0, leadTimeMemo:'', ...extra }; }
+function channel(name, type, mix, extra={}) { return { id:id('ch'), name, type, mix, feeRate:0, feeFixed:0, buyerShipping:0, actualShipping:0, consignmentRate:0, feeBase:'price', ...extra }; }
+function scenarios() { return [
+  {id:'pessimistic',name:'悲観',mode:'rate',value:30,reserved:0,eventCount:0,onlineCount:0},
+  {id:'standard',name:'標準',mode:'rate',value:60,reserved:0,eventCount:0,onlineCount:0},
+  {id:'optimistic',name:'楽観',mode:'rate',value:90,reserved:0,eventCount:0,onlineCount:0}
+];}
+function blankProduct() { return {
+  id:id('product'), name:'新しいグッズ', type:'アクスタ', price:1000, priceCandidates:[800,1000,1200], productionHours:0, targetHourly:0,
+  estimates:[estimate('見積もりA',50,430,{supplierShipping:800,unsellable:3,packagingCost:60})],
+  channels:[channel('イベント手売り','event',100)],
+  scenarios:scenarios(), cashLimit:0, maxLoss:0, archived:false,
+  eventMemo:{carryOut:'',display:'',sold:'',remaining:'',cashMemo:'',electronicMemo:'',changeMemo:''}
+};}
+function sampleProducts() {
+  const acrylic = blankProduct();
+  Object.assign(acrylic,{name:'架空サンプル：アクリルスタンド',type:'アクスタ',price:1000,priceCandidates:[800,1000,1200],productionHours:6,targetHourly:1500,cashLimit:40000,maxLoss:15000});
+  acrylic.estimates=[
+    estimate('30個プラン',30,520,{optionCost:1000,supplierShipping:800,unsellable:3,packagingCost:60,leadTimeMemo:'架空例：10日'}),
+    estimate('50個プラン',50,430,{optionCost:1000,supplierShipping:800,unsellable:3,packagingCost:60,leadTimeMemo:'架空例：10日'}),
+    estimate('100個プラン',100,340,{optionCost:1000,supplierShipping:1000,unsellable:3,packagingCost:60,leadTimeMemo:'架空例：12日'})
+  ];
+  acrylic.channels=[
+    channel('イベント手売り','event',70),
+    channel('BOOTH自宅発送（要公式確認）','boothHome',30,{feeRate:5.6,feeFixed:45,buyerShipping:370,actualShipping:370,feeBase:'priceShipping'})
+  ];
+  const book = blankProduct();
+  Object.assign(book,{name:'架空サンプル：同人誌',type:'同人誌',price:800,priceCandidates:[600,800,1000],productionHours:40,targetHourly:1200,cashLimit:60000,maxLoss:25000});
+  book.estimates=[
+    estimate('50部プラン',50,420,{supplierShipping:1200,fixedCost:3000,unsellable:2,packagingCost:40}),
+    estimate('100部プラン',100,330,{supplierShipping:1500,fixedCost:3000,unsellable:2,packagingCost:40})
+  ];
+  book.channels=[channel('イベント手売り','event',60),channel('BOOTH自宅発送（要公式確認）','boothHome',40,{feeRate:5.6,feeFixed:45,buyerShipping:370,actualShipping:370,feeBase:'priceShipping'})];
+  const handmade = blankProduct();
+  Object.assign(handmade,{name:'架空サンプル：ハンドメイド小物',type:'ハンドメイド',price:1500,priceCandidates:[1200,1500,1800],productionHours:10,targetHourly:1500,cashLimit:30000,maxLoss:10000});
+  handmade.estimates=[
+    estimate('20個プラン',20,600,{fixedCost:2000,unsellable:1,packagingCost:120}),
+    estimate('40個プラン',40,520,{fixedCost:2000,unsellable:1,packagingCost:120})
+  ];
+  handmade.channels=[channel('イベント手売り','event',40),channel('委託販売（架空例）','consignment',60,{consignmentRate:30,actualShipping:0})];
+  return [acrylic,book,handmade];
+}
+function initialState() {
+  const products = PAID ? sampleProducts() : [(() => { const p=sampleProducts()[0]; p.estimates=p.estimates.slice(0,2); p.channels=[channel('イベント手売り','event',100)]; return p; })()];
+  return {version:DoujinCore.DATA_VERSION,appVersion:DoujinCore.APP_VERSION,products,activeProductId:products[0].id};
+}
+let state;
+try { const saved=localStorage.getItem(STORAGE_KEY); state=saved?DoujinCore.migrateState(JSON.parse(saved)):initialState(); }
+catch(e){ state=initialState(); }
+if (!PAID) { state.products=state.products.slice(0,1); const p=state.products[0]; p.estimates=p.estimates.slice(0,2); p.channels=p.channels.slice(0,1); if(p.channels[0])p.channels[0].mix=100; p.scenarios=p.scenarios.slice(0,3); }
+let product = () => state.products.find(p=>p.id===state.activeProductId) || state.products[0];
+function save(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){} }
+function el(tag, cls, text){ const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; }
+function field(label, help, input){ const l=el('label','',label); if(help)l.append(el('span','',help)); l.append(input); return l; }
+function textInput(value,oninput,type='text'){ const i=el('input'); i.type=type; i.value=value??''; i.addEventListener('input',()=>oninput(i.value)); return i; }
+function numberInput(value,oninput,step='1'){ const i=textInput(value,v=>oninput(v===''?'':Number(v)),'number'); i.step=step; i.inputMode='decimal'; return i; }
+function selectInput(options,value,onchange){ const s=el('select'); options.forEach(([v,t])=>{const o=el('option','',t);o.value=v;s.append(o);}); s.value=value; s.addEventListener('change',()=>onchange(s.value)); return s; }
+function button(text,fn,cls=''){ const b=el('button',cls,text); b.type='button'; b.addEventListener('click',fn); return b; }
+function section(title, intro){
+  const s=el('section');
+  const m=/^(\d+)\./.exec(title);
+  if(title.startsWith('結果')){ s.className='results step-section'; s.dataset.step='5'; s.id='results'; }
+  else if(title.startsWith('はじめに')){ s.className='intro'; }
+  else if(m){ s.className='step-section'; s.dataset.step=m[1]; s.id='step'+m[1]; }
+  s.append(el('h2','',title)); if(intro)s.append(el('p','small',intro)); return s;
+}
+function changed(){ save(); renderResults(); }
+function structural(){ save(); renderForm(); renderResults(); }
+
+const app=document.getElementById('app');
+const formRoot=el('div'); const resultsRoot=el('div'); app.append(formRoot,resultsRoot);
+
+function renderForm(){
+  formRoot.replaceChildren(); const p=product(); if(!p)return;
+  const intro=section('はじめに', PAID?'複数商品・複数見積もり・販路ミックス・価格比較・保存／出力まで使えます。':'1商品・見積もり2件・販路1種で、損益分岐まで最後まで計算できます。');
+  intro.append(el('p','notice','入力順：商品と価格 → 発注見積もり → 販路と手数料 → 売れ行きシナリオ → 結果。サンプルはすべて架空の数字です。手数料の初期値は2026-12-21時点の確認用であり、出品・発注前に必ず公式ページで再確認してください。'));
+  const actions=el('div','actions');
+  actions.append(button('サンプルに戻す',()=>{ if(confirm('現在の入力をサンプルで置き換えますか？')){state=initialState();structural();} },'secondary'));
+  actions.append(button('空の商品から始める',()=>{ if(confirm('現在の入力を消して空の商品にしますか？')){const np=blankProduct();state={version:1,appVersion:DoujinCore.APP_VERSION,products:[np],activeProductId:np.id};structural();} },'secondary'));
+  actions.append(button('保存データを削除',()=>{ if(confirm('このブラウザに保存した入力を削除しますか？')){localStorage.removeItem(STORAGE_KEY);state=initialState();structural();} },'danger'));
+  intro.append(actions,el('p','small','データはこのブラウザ内だけに保存され、外部送信されません。ブラウザのデータを消すと入力も消えるため、有料版ではJSONバックアップを推奨します。これは税務・会計の助言ではなく、発注判断のための試算です。'));
+  formRoot.append(intro);
+
+  if(PAID){
+    const sec=section('商品を選ぶ','複数商品を保存できます。アーカイブした商品もここから選べます。');
+    const grid=el('div','grid');
+    grid.append(field('編集中の商品','',selectInput(state.products.map(x=>[x.id,(x.archived?'[保管] ':'')+x.name]),p.id,v=>{state.activeProductId=v;structural();})));
+    sec.append(grid);
+    const a=el('div','actions');
+    a.append(button('商品を追加',()=>{const np=blankProduct();state.products.push(np);state.activeProductId=np.id;structural();}));
+    a.append(button('複製',()=>{const cp=clone(p);cp.id=id('product');cp.name+='（コピー）';state.products.push(cp);state.activeProductId=cp.id;structural();},'secondary'));
+    a.append(button(p.archived?'保管を解除':'アーカイブ',()=>{p.archived=!p.archived;structural();},'secondary'));
+    a.append(button('この商品を削除',()=>{if(state.products.length<=1)return alert('最後の1商品は削除できません');if(confirm('この商品を削除しますか？')){state.products=state.products.filter(x=>x.id!==p.id);state.activeProductId=state.products[0].id;structural();}},'danger'));
+    sec.append(a); formRoot.append(sec);
+  }
+
+  const basic=section('1. 商品と販売価格');
+  const bg=el('div','grid');
+  bg.append(
+    field('商品名','',textInput(p.name,v=>{p.name=v;changed();})),
+    field('種類','例：アクスタ、同人誌、ステッカー',textInput(p.type,v=>{p.type=v;changed();})),
+    field('販売価格（円）','1個・1冊あたり',numberInput(p.price,v=>{p.price=v;changed();})),
+    field('制作時間（時間・任意）','価格ラダーの時間あたり残額に使用',numberInput(p.productionHours,v=>{p.productionHours=v;changed();},'0.1')),
+    field('目標時給（円・任意）','任意の目安',numberInput(p.targetHourly,v=>{p.targetHourly=v;changed();}))
+  );
+  if(PAID) bg.append(field('価格候補（カンマ区切り・最大8件）','例：800,1000,1200',textInput((p.priceCandidates||[]).join(','),v=>{p.priceCandidates=v.split(',').map(x=>Number(x.trim())).filter(x=>Number.isFinite(x)&&x>=0).slice(0,8);changed();})));
+  basic.append(bg); formRoot.append(basic);
+
+  const estSec=section('2. 発注見積もり', PAID?'最大5件まで比較できます。':'無料版は2件まで比較できます。');
+  const estGrid=el('div','grid2');
+  p.estimates.forEach((e,idx)=>{
+    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',e.label||('見積もり'+(idx+1))));
+    if(p.estimates.length>1)head.append(button('削除',()=>{p.estimates.splice(idx,1);structural();},'danger'));
+    box.append(head); const g=el('div','grid');
+    g.append(
+      field('見積もり名','',textInput(e.label,v=>{e.label=v;changed();})),
+      field('発注数','',numberInput(e.quantity,v=>{e.quantity=v;changed();})),
+      field('制作単価（円）','発注数すべてにかかる単価',numberInput(e.unitCost,v=>{e.unitCost=v;changed();})),
+      field('オプション費（円）','版代・特殊加工など',numberInput(e.optionCost,v=>{e.optionCost=v;changed();})),
+      field('制作先からの送料（円）','',numberInput(e.supplierShipping,v=>{e.supplierShipping=v;changed();})),
+      field('その他の固定費（円）','デザイン外注費など、今回の発注にかかる分',numberInput(e.fixedCost,v=>{e.fixedCost=v;changed();})),
+      field('販売できない個数','不良・展示・予備・サンプル',numberInput(e.unsellable,v=>{e.unsellable=v;changed();})),
+      field('梱包資材費（1個・円）','袋・台紙・緩衝材など。売れた分だけ計上',numberInput(e.packagingCost,v=>{e.packagingCost=v;changed();})),
+      field('納期メモ','計算には使いません',textInput(e.leadTimeMemo,v=>{e.leadTimeMemo=v;save();}))
+    ); box.append(g); estGrid.append(box);
+  });
+  estSec.append(estGrid);
+  if(p.estimates.length<LIMITS.estimates){const a=el('div','actions');a.append(button('見積もりを追加',()=>{p.estimates.push(estimate('見積もり'+(p.estimates.length+1),50,400));structural();}));estSec.append(a);}
+  formRoot.append(estSec);
+
+  const chSec=section('3. 販路と手数料', PAID?'販路ミックスの合計は100%にしてください。手数料は必ず公式情報で確認し、実態に合わせて編集してください。':'無料版は販路1種です。手数料は公式情報で確認し、実態に合わせて編集してください。');
+  const chGrid=el('div','grid2');
+  p.channels.forEach((ch,idx)=>{
+    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',ch.name||('販路'+(idx+1))));
+    if(PAID&&p.channels.length>1)head.append(button('削除',()=>{p.channels.splice(idx,1);structural();},'danger'));
+    box.append(head); const g=el('div','grid');
+    g.append(
+      field('販路名','',textInput(ch.name,v=>{ch.name=v;changed();})),
+      field('種類','初期値の目安。選んでも金額は自動確定しません',selectInput([['event','イベント手売り'],['boothHome','BOOTH自宅発送'],['boothWarehouse','BOOTH倉庫'],['consignment','委託販売'],['other','その他']],ch.type,v=>{ch.type=v;applyPreset(ch);structural();})),
+      field('手数料率（%）','',numberInput(ch.feeRate,v=>{ch.feeRate=v;changed();},'0.1')),
+      field('固定手数料（1件・円）','',numberInput(ch.feeFixed,v=>{ch.feeFixed=v;changed();})),
+      field('委託料率（%）','商品価格に対する率。不要なら0',numberInput(ch.consignmentRate,v=>{ch.consignmentRate=v;changed();},'0.1')),
+      field('購入者から受け取る送料（円）','',numberInput(ch.buyerShipping,v=>{ch.buyerShipping=v;changed();})),
+      field('実際の発送費（円）','',numberInput(ch.actualShipping,v=>{ch.actualShipping=v;changed();})),
+      field('手数料の対象額','ダウンロード販売と物販で対象が違う場合があります',selectInput([['price','商品価格のみ'],['priceShipping','商品価格＋購入者送料']],ch.feeBase,v=>{ch.feeBase=v;changed();}))
+    );
+    if(PAID)g.append(field('販路ミックス（%）','全販路の合計100%',numberInput(ch.mix,v=>{ch.mix=v;changed();},'0.1')));
+    box.append(g); chGrid.append(box);
+  });
+  chSec.append(chGrid);
+  if(PAID&&p.channels.length<LIMITS.channels){const a=el('div','actions');a.append(button('販路を追加',()=>{p.channels.push(channel('新しい販路','other',0));structural();}));chSec.append(a);}
+  formRoot.append(chSec);
+
+  const scSec=section('4. 売れ行きシナリオと上限','販売率は販売可能数に対する割合です。予約・内訳はメモと整合チェック用です。');
+  const scGrid=el('div','grid2');
+  p.scenarios.forEach((s,idx)=>{
+    const box=el('div','item'); const head=el('div','item-head'); head.append(el('h3','',s.name));
+    if(PAID&&p.scenarios.length>1)head.append(button('削除',()=>{p.scenarios.splice(idx,1);structural();},'danger'));
+    box.append(head); const g=el('div','grid');
+    g.append(
+      field('シナリオ名','',textInput(s.name,v=>{s.name=v;changed();})),
+      field('入力方法','',selectInput([['rate','販売率（%）'],['count','販売数（個）']],s.mode,v=>{s.mode=v;changed();})),
+      field('見込み','販売率なら%、販売数なら個数',numberInput(s.value,v=>{s.value=v;changed();},'0.1')),
+      field('うち予約数','',numberInput(s.reserved,v=>{s.reserved=v;changed();})),
+      field('うちイベント分','',numberInput(s.eventCount,v=>{s.eventCount=v;changed();})),
+      field('うち通販分','',numberInput(s.onlineCount,v=>{s.onlineCount=v;changed();}))
+    ); box.append(g); scGrid.append(box);
+  });
+  scSec.append(scGrid);
+  const lg=el('div','grid');
+  lg.append(field('現金支出上限（円・任意）','0なら判定しません',numberInput(p.cashLimit,v=>{p.cashLimit=v;changed();})),
+            field('許容できる最大損失（円・任意）','最悪シナリオで判定。0なら判定しません',numberInput(p.maxLoss,v=>{p.maxLoss=v;changed();})));
+  scSec.append(lg);
+  if(PAID&&p.scenarios.length<LIMITS.scenarios){const a=el('div','actions');a.append(button('シナリオを追加',()=>{p.scenarios.push({id:id('scenario'),name:'追加シナリオ',mode:'rate',value:50,reserved:0,eventCount:0,onlineCount:0});structural();}));scSec.append(a);}
+  formRoot.append(scSec);
+
+  if(PAID){
+    const memo=section('5. イベント当日メモ','印刷サマリーにも出ます。');
+    const g=el('div','grid'); const m=p.eventMemo||(p.eventMemo={});
+    [['carryOut','持ち出し数'],['display','展示数'],['sold','販売数'],['remaining','残数'],['cashMemo','現金メモ'],['electronicMemo','電子決済メモ'],['changeMemo','釣り銭メモ']].forEach(([k,label])=>{
+      g.append(field(label,'',textInput(m[k]||'',v=>{m[k]=v;save();})));
+    }); memo.append(g); formRoot.append(memo);
+
+    const data=section('6. データ管理','JSONはバックアップ用、CSVは表計算ソフト確認用です。');
+    const a=el('div','actions');
+    a.append(button('JSONを書き出す',exportJson));
+    const file=el('input'); file.type='file'; file.accept='application/json,.json'; file.style.display='none';
+    file.addEventListener('change',()=>importJson(file.files[0]));
+    a.append(button('JSONを読み込む',()=>file.click(),'secondary'),file);
+    a.append(button('CSVサマリーを書き出す',exportCsv,'secondary'));
+    a.append(button('印刷用サマリー',()=>{buildPrint();window.print();},'secondary'));
+    data.append(a,el('p','small','アプリ版 '+DoujinCore.APP_VERSION+' / データ形式 v'+DoujinCore.DATA_VERSION+'。読み込む前に現在のJSONバックアップを推奨します。'));
+    formRoot.append(data);
+  } else {
+    const up=section('無料版について','この無料版だけでも、1商品の発注候補2件と損益分岐を計算できます。有料版では複数商品、見積もり5件、複数販路、価格ラダー、感度表、JSON／CSV、印刷サマリーが使えます。');
+    formRoot.append(up);
+  }
+}
+function applyPreset(ch){
+  if(ch.type==='event')Object.assign(ch,{feeRate:0,feeFixed:0,consignmentRate:0,buyerShipping:0,actualShipping:0,feeBase:'price'});
+  if(ch.type==='boothHome')Object.assign(ch,{feeRate:5.6,feeFixed:45,consignmentRate:0,feeBase:'priceShipping'});
+  if(ch.type==='boothWarehouse')Object.assign(ch,{feeRate:5.6,feeFixed:45,consignmentRate:0,feeBase:'price'});
+  if(ch.type==='consignment')Object.assign(ch,{feeRate:0,feeFixed:0,consignmentRate:30,feeBase:'price'});
+}
+function table(headers,rows){
+  const wrap=el('div','table-wrap'); const t=el('table'); const thead=el('thead'); const hr=el('tr');
+  headers.forEach(h=>hr.append(el('th','',h))); thead.append(hr); t.append(thead);
+  const tb=el('tbody'); rows.forEach(row=>{const tr=el('tr');row.forEach((cell,i)=>{const td=el('td'); if(cell&&typeof cell==='object'&&cell.nodeType)td.append(cell);else td.textContent=cell??'—'; if(i>0&&typeof cell==='string'&&cell.startsWith('-'))td.className='neg'; tr.append(td);});tb.append(tr);});
+  t.append(tb); wrap.append(t); return wrap;
+}
+function pill(text,kind){return el('span','pill '+kind,text);}
+function flagCell(v){ if(v===null||v===undefined)return pill('未判定','warn'); return v?pill('条件内','ok'):pill('条件外','bad'); }
+function renderResults(){
+  resultsRoot.replaceChildren(); const p=product(); if(!p)return;
+  const calc=DoujinCore.calculateProduct(p);
+  const sec=section('結果ダッシュボード','売れ残り在庫の原価は、現金利益とは分けて表示します。在庫が残っても現金が戻ったわけではありません。');
+  if(calc.validation.errors.length){const d=el('div','errors');d.append(el('strong','','入力を確認してください'));const ul=el('ul');calc.validation.errors.forEach(e=>ul.append(el('li','',e)));d.append(ul);sec.append(d);}
+  if(calc.validation.warnings.length){const d=el('div','warnings');const ul=el('ul');calc.validation.warnings.forEach(e=>ul.append(el('li','',e)));d.append(ul);sec.append(d);}
+  const firstEst=calc.estimates[0];
+  if(firstEst){
+    const kpis=el('div','kpis');
+    const kpi=(label,value,cls)=>{const d=el('div','kpi '+(cls||''));d.append(el('span','',label),el('b','',value));return d;};
+    kpis.append(
+      kpi('損益分岐（'+firstEst.label+'）', firstEst.breakEven===null?'回収不可':numFmt(firstEst.breakEven)+'個','hero-kpi'),
+      kpi('販売可能数', numFmt(firstEst.sellable)+'個'),
+      kpi('初期現金支出', yen(firstEst.initialCash)),
+      kpi('完売時利益', yen(firstEst.selloutProfit), firstEst.selloutProfit!==null&&firstEst.selloutProfit<0?'bad-kpi':'good')
+    );
+    sec.append(kpis);
+  }
+  const rows=calc.estimates.map(r=>[
+    r.label, numFmt(r.quantity), numFmt(r.sellable), yen(r.initialCash), yen(r.unitEffectiveCost),
+    r.weighted===null?'販路ミックス要修正':yen(r.weighted),
+    r.breakEven===null?'回収不可／要修正':numFmt(r.breakEven)+'個',
+    r.breakEvenRate===null?'—':numFmt(r.breakEvenRate,1)+'%',
+    yen(r.selloutProfit), flagCell(r.withinCashLimit), flagCell(r.withinMaxLoss)
+  ]);
+  sec.append(table(['見積もり','発注数','販売可能数','初期現金支出','実質原価/個','1個あたり手残り','損益分岐','分岐販売率','完売時利益','現金上限','最大損失'],rows));
+  sec.append(el('p','small','「条件内」は入力した上限を満たす候補という意味で、発注の推奨や利益の保証ではありません。1個あたり手残り＝販売価格＋購入者送料−手数料−実発送費−梱包費の販路加重平均です。'));
+  calc.estimates.forEach(r=>{
+    sec.append(el('h3','',r.label+'：シナリオ別'));
+    sec.append(table(['シナリオ','販売数','売上目安','手数料目安','利益／損失','売れ残り','売れ残り原価（参考）'],
+      r.scenarios.map(s=>{const pf=el('span',s.profit!==null&&s.profit<0?'neg':'pos',yen(s.profit));return [s.name,numFmt(s.sales),yen(s.revenueApprox),yen(s.feesApprox),pf,numFmt(s.leftover),yen(s.leftoverCost)];})));
+    if(PAID){
+      sec.append(el('h3','',r.label+'：販売率感度表'));
+      sec.append(table(['販売率',...r.sensitivity.map(x=>x.rate+'%')],[
+        ['販売数',...r.sensitivity.map(x=>numFmt(x.sales))],
+        ['利益／損失',...r.sensitivity.map(x=>el('span',x.profit!==null&&x.profit<0?'neg':'pos',yen(x.profit)))]
+      ]));
+    }
+  });
+  if(PAID){
+    sec.append(el('h3','','販路別（最初の見積もりの梱包費で計算）'));
+    const first=calc.estimates[0];
+    if(first)sec.append(table(['販路','ミックス','手数料/個','1個あたり手残り'],first.channelCalc.details.map(d=>[d.name,numFmt(d.mix,1)+'%',yen(d.fee),yen(d.contribution)])));
+    sec.append(el('h3','','価格ラダー（最初の見積もり）'));
+    sec.append(table(['販売価格','1個あたり手残り','損益分岐','分岐販売率','標準シナリオ利益','制作時間あたり残額'],
+      calc.priceLadder.map(x=>[yen(x.price),yen(x.weighted),x.breakEven===null?'回収不可':numFmt(x.breakEven)+'個',x.breakEvenRate===null?'—':numFmt(x.breakEvenRate,1)+'%',yen(x.standardProfit),yen(x.hourlyResidual)])));
+    if(DoujinCore.num(p.targetHourly)>0)sec.append(el('p','small','目標時給は'+yen(p.targetHourly)+'です。制作時間あたり残額は、標準シナリオ利益を制作時間で割った参考値です。'));
+  }
+  resultsRoot.append(sec);
+}
+function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function exportJson(){download('doujin-simulator-backup.json',JSON.stringify(state,null,2),'application/json');}
+async function importJson(file){ if(!file)return; try{const text=await file.text();const imported=DoujinCore.migrateState(JSON.parse(text)); if(!Array.isArray(imported.products)||!imported.products.length)throw new Error('商品がありません'); state=imported; if(!state.products.some(p=>p.id===state.activeProductId))state.activeProductId=state.products[0].id; structural(); alert('読み込みました');}catch(e){alert('読み込めませんでした：'+e.message);} }
+function exportCsv(){
+  const rows=[['商品名','見積もり','発注数','販売可能数','販売価格','初期現金支出','実質原価/個','1個あたり手残り','損益分岐販売数','完売時利益']];
+  state.products.forEach(p=>{const calc=DoujinCore.calculateProduct(p);calc.estimates.forEach(r=>rows.push([p.name,r.label,r.quantity,r.sellable,p.price,Math.round(r.initialCash),r.unitEffectiveCost===null?'':Math.round(r.unitEffectiveCost),r.weighted===null?'':Math.round(r.weighted),r.breakEven??'',r.selloutProfit===null?'':Math.round(r.selloutProfit)]));});
+  download('doujin-simulator-summary.csv','\ufeff'+DoujinCore.toCsv(rows),'text/csv;charset=utf-8');
+}
+function buildPrint(){
+  const root=document.getElementById('print-area'); root.replaceChildren(); const p=product(); const calc=DoujinCore.calculateProduct(p);
+  root.append(el('h1','',p.name+' 発注・頒布価格サマリー'));
+  root.append(el('p','','販売価格 '+yen(p.price)+' / 種類 '+(p.type||'—')+' / サンプル・入力値は利用者確認が必要です。手数料は公式情報で再確認してください。'));
+  root.append(table(['見積もり','発注数','販売可能数','初期現金支出','損益分岐','完売時利益'],calc.estimates.map(r=>[r.label,numFmt(r.quantity),numFmt(r.sellable),yen(r.initialCash),r.breakEven===null?'回収不可／要修正':numFmt(r.breakEven)+'個',yen(r.selloutProfit)])));
+  calc.estimates.forEach(r=>{root.append(el('h2','',r.label+' シナリオ'));root.append(table(['シナリオ','販売数','利益／損失','売れ残り'],r.scenarios.map(s=>[s.name,numFmt(s.sales),yen(s.profit),numFmt(s.leftover)])));});
+  const m=p.eventMemo||{}; root.append(el('h2','','イベント当日メモ'));
+  root.append(table(['項目','記入'],[['持ち出し数',m.carryOut||''],['展示数',m.display||''],['販売数',m.sold||''],['残数',m.remaining||''],['現金メモ',m.cashMemo||''],['電子決済メモ',m.electronicMemo||''],['釣り銭メモ',m.changeMemo||'']]));
+  root.append(el('p','','これは発注判断のための試算であり、税務・会計の助言ではありません。売れ残り在庫の原価は現金利益に含めていません。'));
+}
+renderForm(); renderResults(); save();
+})();
+</script>
+</body>
+</html>
